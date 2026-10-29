@@ -1,8 +1,44 @@
-Reqs for the analytics page:
+# Analytics Page + Analytics in General
 
-- There must be some way to display certain analytics in different spots than just the analytics page itself. For example, there needs to be a way to analyze the reason that a specific target weight / reps / sets were chosen for a particular exercise. This might be visible from the mesocycle plan view, or from a popup that is available during a session. The goal is just to make sure this info somehow elegantly ends up visible but is used in more than 1 spot.
-- Generally, the goal with analytics is not to just see pretty colors, that is part of it, but the pages should actually be helpful. Info that you can't really get otherwise. Some thoughts are
-  - average sets / muscle group / microcycle over time (displays if the overall volume is going up for the user over multiple mesocycles)
-  - Patterns of relationships between bad fatigue scores and proximity to certain WorkoutExercises (indicating an exercise might be more taxing than initially thought)
-  - Other patterns such as exercises that only go up and haven't had any push-back in a long time, indicating perhaps they are doing good on one, but maybe that the load is a tad low, or exercises that repeatedly need recoveries.
-- Visually, for ultimate flexibility. Let's start with the idea that the analytics page will be a scrollable list of charts. Each chart may, or may not, have sub-charts. In the scrollable list, each chart will have a preview that is less detailed, but gives the general shape over a time axis of some kind (if that makes sense for the chart) basically a small preview that looks nice. If a chart is "favorited", it shows up at the top of the analytics page when they go there, and it shows up in full, where they can still scroll down to the rest of the charts on that page though.
+## Goal
+
+Analytics show information the user can't get anywhere else in the app. Looking good is part of it, but every chart has to be useful. Not fluff.
+
+## Access
+
+Supporter only (`WorkoutEntitlement.Supporter`), including the plan explanations shown during a session.
+
+## "Why this target" / plan explanations
+
+- For any planned set, the user can see the full chain of reasoning behind its planned weight, reps, and set count.
+- An explanation has two parts:
+  - the volume decision: set count per muscle group per microcycle
+  - the load decision: weight and reps per exercise
+- The planner (`WorkoutMesocycleService.generateOrUpdateMesocycle`, `WorkoutVolumePlanningService`) produces the explanation during generation. No separate service rebuilds it afterwards, so it always matches the algorithm.
+- The explanation is saved every time the plan is generated, and the latest one replaces the previous one. What the user sees always matches the values they were given, even if the algorithm code changes partway through a microcycle.
+- Shown in the mesocycle plan view, and during a session behind a popup button.
+- Must be able to include the per-muscle-group MRV adjustment, which comes after this work. That may not be relevant, but feels worth pointing out.
+
+## Data and computation
+
+- Domain logic lives in `core-ts-db-lib`. Heavy aggregation goes in `be-ts-db-lib`, which can query Mongo directly.
+- The client will stop loading all history on every app open (about 1 MB today for the main account). Chart data must not depend on the client holding full history.
+
+## Page layout
+
+- The page is a scrollable list of charts.
+- Each chart in the list shows a small preview: less detail, but the general shape over a time axis where one makes sense.
+- A chart can have sub-charts.
+- "Favorited" (actual term TBD) charts appear at the top of the page in full. The rest of the list follows below them.
+- Each chart decides its own time range if applicable, filters, etc.
+- With zero data points, a chart says there isn't enough data yet. With one or more, it shows the chart.
+
+### Initial charts
+
+1. Average sets per muscle group per microcycle over time, across mesocycles. Shows whether the user's overall volume is going up.
+2. Exercises that haven't deviated from the plan for more than 2 mesocycles, which may mean the load is too low. The exact heuristic is still to be decided.
+3. Exercise recovery rate: recovery sessions as a fraction of all sessions for that exercise.
+
+### Future charts
+
+- Relationship between poor fatigue scores and proximity to specific exercises, which would suggest an exercise is more taxing than expected. What "proximity" and "poor fatigue" mean needs exploring on real data first.
