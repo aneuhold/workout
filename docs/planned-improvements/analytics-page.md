@@ -16,6 +16,7 @@ Supporter only (`WorkoutEntitlement.Supporter`), including the plan explanations
   - the load decision: weight and reps per exercise
 - The planner (`WorkoutMesocycleService.generateOrUpdateMesocycle`, `WorkoutVolumePlanningService`) produces the explanation during generation. No separate service rebuilds it afterwards, so it always matches the algorithm.
 - The explanation is saved every time the plan is generated, and the latest one replaces the previous one. What the user sees always matches the values they were given, even if the algorithm code changes partway through a microcycle.
+  - This will be done via a common interface for portions of the calculation, where each must return the value, and the steps that it took to get there so they can be accumulated as it goes.
 - Shown in the mesocycle plan view, and during a session behind a popup button.
 - Must be able to include the per-muscle-group MRV adjustment, which comes after this work. That may not be relevant, but feels worth pointing out.
 
@@ -23,6 +24,7 @@ Supporter only (`WorkoutEntitlement.Supporter`), including the plan explanations
 
 - Domain logic lives in `core-ts-db-lib`. Heavy aggregation goes in `be-ts-db-lib`, which can query Mongo directly.
 - The client will stop loading all history on every app open (about 1 MB today for the main account). Chart data must not depend on the client holding full history.
+- The payload the charts require will come back from the same endpoint that is already being used for retrieving other data. It will work similar to the existing CTOs. They will just be CTOs for specific charts, possibly with extra GET parameters that specify a time range or something similar. Just depends on the chart.
 
 ## Page layout
 
