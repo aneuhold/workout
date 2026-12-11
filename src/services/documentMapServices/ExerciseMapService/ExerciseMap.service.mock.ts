@@ -1,7 +1,6 @@
 import {
   ExerciseProgressionType,
   ExerciseRepRange,
-  type Fatigue,
   type WorkoutEquipmentType,
   type WorkoutExercise,
   type WorkoutExerciseCalibration,
@@ -15,50 +14,19 @@ import {
 } from '@aneuhold/core-ts-db-lib';
 import type { UUID } from 'crypto';
 import MockUsers from '$util/MockUsers';
-import equipmentTypeMapServiceMock, {
-  MockDefaultEquipmentType
-} from './EquipmentTypeMap.service.mock';
+import equipmentTypeMapServiceMock from '../EquipmentTypeMapService/EquipmentTypeMap.service.mock';
+import { MockDefaultEquipmentType } from '../EquipmentTypeMapService/EquipmentTypeMap.service.mock.types';
+import muscleGroupMapServiceMock from '../MuscleGroupMapService/MuscleGroupMap.service.mock';
+import { MockDefaultMuscleGroup } from '../MuscleGroupMapService/MuscleGroupMap.service.mock.types';
+import sessionExerciseMapService from '../SessionExerciseMapService/SessionExerciseMap.service.svelte';
+import sessionMapService from '../SessionMapService/SessionMap.service.svelte';
+import setMapService from '../SetMapService/SetMap.service.svelte';
+import {
+  type AddMockExerciseInfo,
+  type DerivedExerciseCTOFields,
+  MockDefaultExercise
+} from './ExerciseMap.service.mock.types';
 import exerciseMapService from './ExerciseMap.service.svelte';
-import muscleGroupMapServiceMock, { MockDefaultMuscleGroup } from './MuscleGroupMap.service.mock';
-import sessionExerciseMapService from './SessionExerciseMap.service.svelte';
-import sessionMapService from './SessionMap.service.svelte';
-import setMapService from './SetMap.service.svelte';
-
-export enum MockDefaultExercise {
-  BarbellBenchPress = 'Barbell Bench Press',
-  PullUps = 'Pull-ups',
-  BarbellSquat = 'Barbell Squat',
-  DumbbellLateralRaise = 'Dumbbell Lateral Raise',
-  CableTricepPushdown = 'Cable Tricep Pushdown',
-  RomanianDeadlift = 'Romanian Deadlift',
-  InclineDumbbellPress = 'Incline Dumbbell Press',
-  BarbellRow = 'Barbell Row',
-  BulgarianSplitSquat = 'Bulgarian Split Squat',
-  BarbellCurl = 'Barbell Curl',
-  CableFacePull = 'Cable Face Pull',
-  HipThrust = 'Hip Thrust'
-}
-
-export type AddMockExerciseInfo = {
-  exerciseName: string;
-  workoutEquipmentTypeId: UUID;
-  repRange: ExerciseRepRange;
-  preferredProgressionType?: ExerciseProgressionType;
-  primaryMuscleGroups?: UUID[];
-  secondaryMuscleGroups?: UUID[];
-  restSeconds?: number;
-  notes?: string;
-  initialFatigueGuess?: Fatigue;
-};
-
-type DerivedExerciseCTOFields = Pick<
-  WorkoutExerciseCTO,
-  | 'bestSet'
-  | 'lastSessionExercise'
-  | 'lastSessionSets'
-  | 'lastAccumulationSessionExercise'
-  | 'lastAccumulationSessionSets'
->;
 
 class ExerciseMapServiceMock {
   #defaultExercises: Record<MockDefaultExercise, WorkoutExercise> | null = null;

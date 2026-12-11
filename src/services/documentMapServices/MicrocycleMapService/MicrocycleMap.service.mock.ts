@@ -1,14 +1,7 @@
 import { type WorkoutMicrocycle, WorkoutMicrocycleSchema } from '@aneuhold/core-ts-db-lib';
-import type { UUID } from 'crypto';
 import MockUsers from '$util/MockUsers';
+import type { AddMockMicrocycleInfo } from './MicrocycleMap.service.mock.types';
 import microcycleMapService from './MicrocycleMap.service.svelte';
-
-export type AddMockMicrocycleInfo = {
-  workoutMesocycleId?: UUID;
-  startDate: Date;
-  endDate: Date;
-  sessionOrder?: UUID[];
-};
 
 class MicrocycleMapServiceMock {
   reset(): void {

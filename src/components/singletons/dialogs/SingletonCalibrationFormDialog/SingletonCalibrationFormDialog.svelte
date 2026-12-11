@@ -24,7 +24,7 @@
     WorkoutExerciseCalibrationService
   } from '@aneuhold/core-ts-db-lib';
   import { untrack } from 'svelte';
-  import exerciseCalibrationMapService from '$services/documentMapServices/ExerciseCalibrationMap.service.svelte';
+  import exerciseCalibrationMapService from '$services/documentMapServices/ExerciseCalibrationMapService/ExerciseCalibrationMap.service.svelte';
   import stringFormatService from '$services/StringFormat.service';
   import { currentUserId } from '$stores/derived/currentUserId';
   import Button, { buttonVariants } from '$ui/Button/Button.svelte';

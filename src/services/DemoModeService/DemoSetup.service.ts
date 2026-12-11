@@ -1,7 +1,7 @@
-import equipmentTypeMapService from '$services/documentMapServices/EquipmentTypeMap.service.svelte';
-import exerciseCalibrationMapService from '$services/documentMapServices/ExerciseCalibrationMap.service.svelte';
-import exerciseMapServiceMock from '$services/documentMapServices/ExerciseMap.service.mock';
-import exerciseMapService from '$services/documentMapServices/ExerciseMap.service.svelte';
+import equipmentTypeMapService from '$services/documentMapServices/EquipmentTypeMapService/EquipmentTypeMap.service.svelte';
+import exerciseCalibrationMapService from '$services/documentMapServices/ExerciseCalibrationMapService/ExerciseCalibrationMap.service.svelte';
+import exerciseMapServiceMock from '$services/documentMapServices/ExerciseMapService/ExerciseMap.service.mock';
+import exerciseMapService from '$services/documentMapServices/ExerciseMapService/ExerciseMap.service.svelte';
 import mockBackendService from '$services/MockBackendService/MockBackend.service';
 import MockScenarioService from '$services/MockScenarioService/MockScenario.service';
 import { FullAppScenario } from '$services/MockScenarioService/types';

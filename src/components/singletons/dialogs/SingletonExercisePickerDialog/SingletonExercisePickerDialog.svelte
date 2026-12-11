@@ -36,9 +36,9 @@
   import { IconPlus, IconSearch, IconX } from '@tabler/icons-svelte';
   import { goto } from '$app/navigation';
   import CircleWithText from '$components/CircleWithText/CircleWithText.svelte';
-  import equipmentTypeMapService from '$services/documentMapServices/EquipmentTypeMap.service.svelte';
-  import exerciseMapService from '$services/documentMapServices/ExerciseMap.service.svelte';
-  import muscleGroupMapService from '$services/documentMapServices/MuscleGroupMap.service.svelte';
+  import equipmentTypeMapService from '$services/documentMapServices/EquipmentTypeMapService/EquipmentTypeMap.service.svelte';
+  import exerciseMapService from '$services/documentMapServices/ExerciseMapService/ExerciseMap.service.svelte';
+  import muscleGroupMapService from '$services/documentMapServices/MuscleGroupMapService/MuscleGroupMap.service.svelte';
   import stringFormatService from '$services/StringFormat.service';
   import Badge from '$ui/Badge/Badge.svelte';
   import Button from '$ui/Button/Button.svelte';

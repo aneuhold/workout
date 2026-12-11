@@ -9,9 +9,8 @@
   } from '@aneuhold/core-ts-db-lib';
   import { untrack } from 'svelte';
   import { SvelteSet } from 'svelte/reactivity';
-  import mesocycleMapServiceMock, {
-    type MockGeneratedMesocycleData
-  } from '$services/documentMapServices/MesocycleMap.service.mock';
+  import mesocycleMapServiceMock from '$services/documentMapServices/MesocycleMapService/MesocycleMap.service.mock';
+  import { type MockGeneratedMesocycleData } from '$services/documentMapServices/MesocycleMapService/MesocycleMap.service.mock.types';
   import MockDataService from '$services/MockDataService/MockData.service';
   import WorkoutMesocycleCalendar from './WorkoutMesocycleCalendar.svelte';
 

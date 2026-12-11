@@ -9,20 +9,8 @@ import {
 } from '@aneuhold/core-ts-db-lib';
 import type { UUID } from 'crypto';
 import MockUsers from '$util/MockUsers';
+import { MockDefaultMuscleGroup } from './MuscleGroupMap.service.mock.types';
 import muscleGroupMapService from './MuscleGroupMap.service.svelte';
-
-export enum MockDefaultMuscleGroup {
-  Chest = 'Chest',
-  Lats = 'Lats',
-  Quadriceps = 'Quadriceps',
-  Hamstrings = 'Hamstrings',
-  Glutes = 'Glutes',
-  FrontDelts = 'Front Delts',
-  SideDelts = 'Side Delts',
-  RearDelts = 'Rear Delts',
-  Triceps = 'Triceps',
-  Biceps = 'Biceps'
-}
 
 class MuscleGroupMapServiceMock {
   #defaultMuscleGroups: Record<MockDefaultMuscleGroup, WorkoutMuscleGroup> | null = null;

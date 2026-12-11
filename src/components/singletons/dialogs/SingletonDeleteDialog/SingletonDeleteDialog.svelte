@@ -23,12 +23,12 @@
 </script>
 
 <script lang="ts">
-  import equipmentTypeMapService from '$services/documentMapServices/EquipmentTypeMap.service.svelte';
-  import exerciseCalibrationMapService from '$services/documentMapServices/ExerciseCalibrationMap.service.svelte';
-  import exerciseMapService from '$services/documentMapServices/ExerciseMap.service.svelte';
-  import mesocycleMapService from '$services/documentMapServices/MesocycleMap.service.svelte';
-  import muscleGroupMapService from '$services/documentMapServices/MuscleGroupMap.service.svelte';
-  import sessionExerciseMapService from '$services/documentMapServices/SessionExerciseMap.service.svelte';
+  import equipmentTypeMapService from '$services/documentMapServices/EquipmentTypeMapService/EquipmentTypeMap.service.svelte';
+  import exerciseCalibrationMapService from '$services/documentMapServices/ExerciseCalibrationMapService/ExerciseCalibrationMap.service.svelte';
+  import exerciseMapService from '$services/documentMapServices/ExerciseMapService/ExerciseMap.service.svelte';
+  import mesocycleMapService from '$services/documentMapServices/MesocycleMapService/MesocycleMap.service.svelte';
+  import muscleGroupMapService from '$services/documentMapServices/MuscleGroupMapService/MuscleGroupMap.service.svelte';
+  import sessionExerciseMapService from '$services/documentMapServices/SessionExerciseMapService/SessionExerciseMap.service.svelte';
   import stringFormatService from '$services/StringFormat.service';
   import AlertDialog from '$ui/AlertDialog/AlertDialog.svelte';
   import AlertDialogAction from '$ui/AlertDialog/AlertDialogAction.svelte';

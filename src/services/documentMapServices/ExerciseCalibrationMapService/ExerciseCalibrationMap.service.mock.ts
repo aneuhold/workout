@@ -2,17 +2,11 @@ import {
   type WorkoutExerciseCalibration,
   WorkoutExerciseCalibrationSchema
 } from '@aneuhold/core-ts-db-lib';
-import type { UUID } from 'crypto';
 import MockUsers from '$util/MockUsers';
+import exerciseMapServiceMock from '../ExerciseMapService/ExerciseMap.service.mock';
+import { MockDefaultExercise } from '../ExerciseMapService/ExerciseMap.service.mock.types';
+import type { AddMockCalibrationInfo } from './ExerciseCalibrationMap.service.mock.types';
 import exerciseCalibrationMapService from './ExerciseCalibrationMap.service.svelte';
-import exerciseMapServiceMock, { MockDefaultExercise } from './ExerciseMap.service.mock';
-
-export type AddMockCalibrationInfo = {
-  workoutExerciseId: UUID;
-  reps: number;
-  weight: number;
-  dateRecorded?: Date;
-};
 
 class ExerciseCalibrationMapServiceMock {
   reset(): void {

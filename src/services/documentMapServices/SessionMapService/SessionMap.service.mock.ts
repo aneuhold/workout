@@ -2,30 +2,13 @@ import { type WorkoutSession, WorkoutSessionSchema } from '@aneuhold/core-ts-db-
 import type { UUID } from 'crypto';
 import { type MockBaseData } from '$services/MockDataService/types';
 import MockUsers from '$util/MockUsers';
-import sessionExerciseMapServiceMock from './SessionExerciseMap.service.mock';
+import sessionExerciseMapServiceMock from '../SessionExerciseMapService/SessionExerciseMap.service.mock';
+import setMapServiceMock from '../SetMapService/SetMap.service.mock';
+import type {
+  AddMockFreeFormSessionInfo,
+  AddMockSessionInfo
+} from './SessionMap.service.mock.types';
 import sessionMapService from './SessionMap.service.svelte';
-import setMapServiceMock from './SetMap.service.mock';
-
-export type AddMockSessionInfo = {
-  workoutMicrocycleId?: UUID;
-  title: string;
-  startTime: Date;
-  complete?: boolean;
-  sessionExerciseOrder?: UUID[];
-};
-
-export type AddMockFreeFormSessionInfo = {
-  title?: string;
-  startTime?: Date;
-  complete?: boolean;
-  exerciseCount: number;
-  setsPerExercise?: number;
-  loggedSetCount?: number;
-  /** When set, each set gets this planned rep count (no actual values needed). */
-  plannedRepsPerSet?: number;
-  /** When set, each set gets this planned weight (no actual values needed). */
-  plannedWeightPerSet?: number;
-};
 
 class SessionMapServiceMock {
   reset(): void {

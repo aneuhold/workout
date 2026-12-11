@@ -15,11 +15,11 @@
 <script lang="ts">
   import { IconBarbell, IconCalendar } from '@tabler/icons-svelte';
   import { untrack } from 'svelte';
-  import equipmentTypeMapServiceMock from '$services/documentMapServices/EquipmentTypeMap.service.mock';
-  import exerciseCalibrationMapServiceMock from '$services/documentMapServices/ExerciseCalibrationMap.service.mock';
-  import exerciseMapServiceMock from '$services/documentMapServices/ExerciseMap.service.mock';
-  import muscleGroupMapServiceMock from '$services/documentMapServices/MuscleGroupMap.service.mock';
-  import sessionMapServiceMock from '$services/documentMapServices/SessionMap.service.mock';
+  import equipmentTypeMapServiceMock from '$services/documentMapServices/EquipmentTypeMapService/EquipmentTypeMap.service.mock';
+  import exerciseCalibrationMapServiceMock from '$services/documentMapServices/ExerciseCalibrationMapService/ExerciseCalibrationMap.service.mock';
+  import exerciseMapServiceMock from '$services/documentMapServices/ExerciseMapService/ExerciseMap.service.mock';
+  import muscleGroupMapServiceMock from '$services/documentMapServices/MuscleGroupMapService/MuscleGroupMap.service.mock';
+  import sessionMapServiceMock from '$services/documentMapServices/SessionMapService/SessionMap.service.mock';
   import MockDataService from '$services/MockDataService/MockData.service';
   import OnboardingEmptyState from './OnboardingEmptyState.svelte';
 

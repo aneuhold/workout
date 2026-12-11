@@ -1,22 +1,10 @@
 import {
-  type Fatigue,
-  type RSM,
   type WorkoutSessionExercise,
   WorkoutSessionExerciseSchema
 } from '@aneuhold/core-ts-db-lib';
-import type { UUID } from 'crypto';
 import MockUsers from '$util/MockUsers';
+import type { AddMockSessionExerciseInfo } from './SessionExerciseMap.service.mock.types';
 import sessionExerciseMapService from './SessionExerciseMap.service.svelte';
-
-export type AddMockSessionExerciseInfo = {
-  workoutSessionId: UUID;
-  workoutExerciseId: UUID;
-  setOrder?: UUID[];
-  rsm?: RSM;
-  fatigue?: Fatigue;
-  sorenessScore?: number;
-  performanceScore?: number;
-};
 
 class SessionExerciseMapServiceMock {
   reset(): void {

@@ -13,8 +13,8 @@
   import SessionCard from '$components/SessionCard/SessionCard.svelte';
   import { SessionStatus } from '$components/SessionCard/sessionCardTypes';
   import { getSessionStatus } from '$components/SessionCard/sessionCardUtils';
-  import microcycleMapService from '$services/documentMapServices/MicrocycleMap.service.svelte';
-  import sessionMapService from '$services/documentMapServices/SessionMap.service.svelte';
+  import microcycleMapService from '$services/documentMapServices/MicrocycleMapService/MicrocycleMap.service.svelte';
+  import sessionMapService from '$services/documentMapServices/SessionMapService/SessionMap.service.svelte';
 
   let {
     microcycle,

@@ -1,13 +1,12 @@
 import type { UUID } from 'crypto';
 import { describe, expect, it } from 'vitest';
-import exerciseMapServiceMock, {
-  MockDefaultExercise
-} from '$services/documentMapServices/ExerciseMap.service.mock';
-import mesocycleMapServiceMock from '$services/documentMapServices/MesocycleMap.service.mock';
-import microcycleMapServiceMock from '$services/documentMapServices/MicrocycleMap.service.mock';
-import sessionExerciseMapServiceMock from '$services/documentMapServices/SessionExerciseMap.service.mock';
-import sessionMapServiceMock from '$services/documentMapServices/SessionMap.service.mock';
-import setMapServiceMock from '$services/documentMapServices/SetMap.service.mock';
+import exerciseMapServiceMock from '$services/documentMapServices/ExerciseMapService/ExerciseMap.service.mock';
+import { MockDefaultExercise } from '$services/documentMapServices/ExerciseMapService/ExerciseMap.service.mock.types';
+import mesocycleMapServiceMock from '$services/documentMapServices/MesocycleMapService/MesocycleMap.service.mock';
+import microcycleMapServiceMock from '$services/documentMapServices/MicrocycleMapService/MicrocycleMap.service.mock';
+import sessionExerciseMapServiceMock from '$services/documentMapServices/SessionExerciseMapService/SessionExerciseMap.service.mock';
+import sessionMapServiceMock from '$services/documentMapServices/SessionMapService/SessionMap.service.mock';
+import setMapServiceMock from '$services/documentMapServices/SetMapService/SetMap.service.mock';
 import MockDataService from '$services/MockDataService/MockData.service';
 import workoutMesocycleCalendarUtils from './workoutMesocycleCalendarUtils';
 

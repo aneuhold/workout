@@ -20,14 +20,14 @@ Not a training metric. In this codebase CTO is an internal data-bundle abstracti
 - `lastAccumulationSessionExercise` + `lastAccumulationSessionSets` (progression baseline).
 - `equipmentType`, plus all `WorkoutExercise` fields (name, muscle groups).
 
-Already loaded client-side: `src/services/documentMapServices/ExerciseMap.service.svelte.ts:32` (`exerciseCTOs`, all) and `:58` (`getCTO(exerciseId)`). Already surfaced piecemeal in `ExercisePageViewMode.svelte`, `SessionPageExerciseCard.svelte:45`, `LibraryPageExerciseCard.svelte:53`.
+Already loaded client-side: `src/services/documentMapServices/ExerciseMapService/ExerciseMap.service.svelte.ts:32` (`exerciseCTOs`, all) and `:58` (`getCTO(exerciseId)`). Already surfaced piecemeal in `ExercisePageViewMode.svelte`, `SessionPageExerciseCard.svelte:45`, `LibraryPageExerciseCard.svelte:53`.
 
 ### Per-muscle-group: `WorkoutMuscleGroupVolumeCTO`
 `~/.../core-ts-db-lib/src/ctos/workout/WorkoutMuscleGroupVolumeCTO.ts`:
 - `mesocycleHistory: MesocycleVolumeSummary[]` (last 10 mesocycles: set counts, RSM/soreness/performance averages, recovery counts).
 - Feeds `WorkoutVolumeLandmarkEstimate` (estimated MEV / MRV / MAV) via `WorkoutVolumePlanningService.estimateVolumeLandmarks(cto)` (static, already exported).
 
-Loaded via `ctoGet` in `src/util/workoutPersistenceUtils.ts:57` (`exerciseCTOs`, `muscleGroupVolumeCTOs`). App accessor: `src/services/documentMapServices/MuscleGroupMap.service.svelte.ts` (`allVolumeCTOs` / `getVolumeCTO(mgId)`).
+Loaded via `ctoGet` in `src/util/workoutPersistenceUtils.ts:57` (`exerciseCTOs`, `muscleGroupVolumeCTOs`). App accessor: `src/services/documentMapServices/MuscleGroupMapService/MuscleGroupMap.service.svelte.ts` (`allVolumeCTOs` / `getVolumeCTO(mgId)`).
 
 ## Since the data is already loaded, this is mostly a read-only presentation task.
 
@@ -39,7 +39,7 @@ Loaded via `ctoGet` in `src/util/workoutPersistenceUtils.ts:57` (`exerciseCTOs`,
 5. **Storybook** — add a story per repo conventions; if the page needs seeded CTO data, build a `SB<Name>Example.svelte` wrapper.
 
 ## Key files
-- App: `src/services/documentMapServices/ExerciseMap.service.svelte.ts`, `src/services/documentMapServices/MuscleGroupMap.service.svelte.ts`, `src/util/workoutPersistenceUtils.ts`, existing display refs `src/pages/ExercisePage/ExercisePageViewMode.svelte`, `src/pages/LibraryPage/LibraryPageExerciseCard.svelte`, plus new route under `src/routes/(app)/` and page under `src/pages/`.
+- App: `src/services/documentMapServices/ExerciseMapService/ExerciseMap.service.svelte.ts`, `src/services/documentMapServices/MuscleGroupMapService/MuscleGroupMap.service.svelte.ts`, `src/util/workoutPersistenceUtils.ts`, existing display refs `src/pages/ExercisePage/ExercisePageViewMode.svelte`, `src/pages/LibraryPage/LibraryPageExerciseCard.svelte`, plus new route under `src/routes/(app)/` and page under `src/pages/`.
 - Library (read-only reference): `ctos/workout/WorkoutExerciseCTO.ts`, `ctos/workout/WorkoutMuscleGroupVolumeCTO.ts`, `services/workout/util/VolumePlanning/WorkoutVolumePlanning.service.ts` (`estimateVolumeLandmarks`), `services/workout/WorkoutExerciseCalibration.service.ts` (`get1RM`), `embedded-types/workout/MesocycleVolumeSummary.ts`.
 
 ## Open questions to resolve during implementation
