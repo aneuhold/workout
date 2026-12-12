@@ -1,5 +1,5 @@
 import { type LogEntry, LogLevel } from '$services/LoggingService/types';
-import type { ConsoleFormat } from './ConsoleLogging.service.types';
+import type { ConsoleLogFormat } from './ConsoleLogging.service.types';
 
 /**
  * Writes log entries to the console, prefixed with a tag colored deterministically so that
@@ -33,7 +33,7 @@ class ConsoleLoggingService {
     this.#writeToConsole(level, prefix, message, args, format.labelStyle, format.resetStyle);
   }
 
-  #getFormatForTag(tag: string): ConsoleFormat {
+  #getFormatForTag(tag: string): ConsoleLogFormat {
     const colorCode = this.#pickDeterministicColorCode(tag);
 
     if (this.#isNodeRuntime) {

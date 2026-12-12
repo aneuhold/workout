@@ -1,4 +1,4 @@
-import type { ToneSpec } from './TimerSoundSynth.service.types';
+import type { TimerToneSpec } from './TimerSoundSynth.service.types';
 
 /**
  * Framework-agnostic sound synthesis for the timer. Contains no WebAudio APIs
@@ -30,7 +30,7 @@ class TimerSoundSynthService {
   readonly #RAMP_OUT_FLOOR = 0.001;
 
   /** Completion-tone pattern: short, short, long — identical to the legacy beep. */
-  readonly #COMPLETION_TONE_SCHEDULE: readonly ToneSpec[] = [
+  readonly #COMPLETION_TONE_SCHEDULE: readonly TimerToneSpec[] = [
     { frequencyHz: this.#COMPLETION_TONE_FREQUENCY_HZ, durationS: 0.12, startOffsetS: 0 },
     { frequencyHz: this.#COMPLETION_TONE_FREQUENCY_HZ, durationS: 0.12, startOffsetS: 0.2 },
     { frequencyHz: this.#COMPLETION_TONE_FREQUENCY_HZ, durationS: 0.45, startOffsetS: 0.4 }

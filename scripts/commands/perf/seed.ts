@@ -15,7 +15,7 @@ import mockBackendService from '$services/MockBackendService/MockBackend.service
 import MockScenarioService from '$services/MockScenarioService/MockScenario.service';
 import { FullAppScenario } from '$services/MockScenarioService/types';
 import currentUserMock from '$stores/local/currentUser/currentUser.mock';
-import perfTestUtils from '$testUtils/perfTestUtils';
+import perfTestUtils from '$testUtils/perf/perfTestUtils';
 import MockUsers from '$util/MockUsers';
 
 /**

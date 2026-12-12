@@ -1,7 +1,7 @@
 import { type Browser, expect, test } from '@playwright/test';
-import { PERF_TEST_CONSTANTS } from '$testUtils/perfTestConstants';
-import perfTestUtils from '$testUtils/perfTestUtils';
-import { PerfMode } from '$testUtils/types';
+import { PERF_TEST_CONSTANTS } from '$testUtils/perf/perfTestConstants';
+import perfTestUtils from '$testUtils/perf/perfTestUtils';
+import { PerfMode } from '$testUtils/perf/types';
 import { PerfMark } from '$util/perfMarks';
 
 /**

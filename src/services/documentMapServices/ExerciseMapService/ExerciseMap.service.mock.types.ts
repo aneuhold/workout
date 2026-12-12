@@ -33,7 +33,7 @@ export type AddMockExerciseInfo = {
   initialFatigueGuess?: Fatigue;
 };
 
-export type DerivedExerciseCTOFields = Pick<
+export type MockDerivedExerciseCTOFields = Pick<
   WorkoutExerciseCTO,
   | 'bestSet'
   | 'lastSessionExercise'

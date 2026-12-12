@@ -23,8 +23,8 @@ import sessionMapService from '../SessionMapService/SessionMap.service.svelte';
 import setMapService from '../SetMapService/SetMap.service.svelte';
 import {
   type AddMockExerciseInfo,
-  type DerivedExerciseCTOFields,
-  MockDefaultExercise
+  MockDefaultExercise,
+  type MockDerivedExerciseCTOFields
 } from './ExerciseMap.service.mock.types';
 import exerciseMapService from './ExerciseMap.service.svelte';
 
@@ -100,7 +100,7 @@ class ExerciseMapServiceMock {
     const hasSessionData = sessionMapService.allDocs.length > 0;
     const derivedFields = hasSessionData
       ? this.#deriveCTOFields()
-      : new Map<UUID, DerivedExerciseCTOFields>();
+      : new Map<UUID, MockDerivedExerciseCTOFields>();
 
     const exerciseCTOs = calibrations.map((cal) => {
       const exercise = exercises.find((e) => e._id === cal.workoutExerciseId);
@@ -323,7 +323,7 @@ class ExerciseMapServiceMock {
    *   sessions
    * - Sets arrays: all sets from each variant's setOrder
    */
-  #deriveCTOFields(): Map<UUID, DerivedExerciseCTOFields> {
+  #deriveCTOFields(): Map<UUID, MockDerivedExerciseCTOFields> {
     const completedSessionIds = new Set<UUID>();
     for (const session of sessionMapService.allDocs) {
       if (session.complete) {
@@ -382,7 +382,7 @@ class ExerciseMapServiceMock {
     };
 
     // Build result map
-    const result = new Map<UUID, DerivedExerciseCTOFields>();
+    const result = new Map<UUID, MockDerivedExerciseCTOFields>();
     const allExerciseIds = new Set([
       ...bestSetByExercise.keys(),
       ...exerciseToLastSEMap.keys(),
