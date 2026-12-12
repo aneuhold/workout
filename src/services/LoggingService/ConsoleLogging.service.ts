@@ -1,12 +1,5 @@
 import { type LogEntry, LogLevel } from '$services/LoggingService/types';
-
-/**
- * Per-tag console styling. Node terminals take ANSI escape codes, browser consoles take
- * CSS applied through `%c` substitutions.
- */
-type ConsoleFormat =
-  | { kind: 'node-ansi'; prefix: string; suffix: string }
-  | { kind: 'browser-css'; label: string; labelStyle: string; resetStyle: string };
+import type { ConsoleFormat } from './ConsoleLogging.service.types';
 
 /**
  * Writes log entries to the console, prefixed with a tag colored deterministically so that

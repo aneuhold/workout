@@ -2,14 +2,14 @@ import { FileSystemService } from '@aneuhold/core-ts-lib/node';
 import { spawnSync } from 'child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'fs';
 import { extname, resolve } from 'path';
+import { PERF_TEST_CONSTANTS } from '$testUtils/perfTestConstants';
 import {
   type AggregatedMode,
   type AggregatedResults,
-  PERF_TEST_CONSTANTS,
   PerfMode,
   type PerfResultsFile,
   type PerfSample
-} from '$testUtils/perfTestUtils';
+} from '$testUtils/types';
 import { PerfMark } from '$util/perfMarks';
 
 /**

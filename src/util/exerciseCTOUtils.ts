@@ -1,8 +1,8 @@
 import type { WorkoutExerciseCTO } from '@aneuhold/core-ts-db-lib';
 import type { UUID } from 'crypto';
 import { SvelteSet } from 'svelte/reactivity';
-import exerciseCalibrationMapService from '$services/documentMapServices/ExerciseCalibrationMap.service.svelte';
-import exerciseMapService from '$services/documentMapServices/ExerciseMap.service.svelte';
+import exerciseCalibrationMapService from '$services/documentMapServices/ExerciseCalibrationMapService/ExerciseCalibrationMap.service.svelte';
+import exerciseMapService from '$services/documentMapServices/ExerciseMapService/ExerciseMap.service.svelte';
 
 /**
  * Returns the CTOs for exercises referenced by the given calibration IDs.

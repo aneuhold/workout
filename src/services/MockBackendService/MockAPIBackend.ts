@@ -30,6 +30,30 @@ export default class MockAPIBackend implements IAPIBackend {
   )[] = [];
   #sentWorkoutApiRequests: ProjectWorkoutPrimaryEndpointOptions[] = [];
 
+  /**
+   * Creates a successful workout response.
+   *
+   * @param data The output of the request
+   */
+  static createWorkoutApiSuccessResponse(
+    data: ProjectWorkoutPrimaryOutput = {}
+  ): APIResponse<ProjectWorkoutPrimaryOutput> {
+    return MockAPIBackend.#createSuccessResponse(data);
+  }
+
+  /**
+   * Creates a failed workout response.
+   *
+   * @param errorCode The failure the response names
+   * @param statusCode The HTTP status the response is sent with
+   */
+  static createWorkoutApiFailureResponse(
+    errorCode: APIErrorCode,
+    statusCode: number
+  ): APIResponse<ProjectWorkoutPrimaryOutput> {
+    return { success: false, errors: ['Request failed'], data: {}, statusCode, errorCode };
+  }
+
   authValidateUser(): Promise<APIResponse<AuthValidateUserOutput>> {
     return this.#createResolvedSuccessResponse({});
   }
@@ -85,39 +109,6 @@ export default class MockAPIBackend implements IAPIBackend {
   }
 
   /**
-   * Creates a successful workout response.
-   *
-   * @param data The output of the request
-   */
-  static createWorkoutApiSuccessResponse(
-    data: ProjectWorkoutPrimaryOutput = {}
-  ): APIResponse<ProjectWorkoutPrimaryOutput> {
-    return MockAPIBackend.#createSuccessResponse(data);
-  }
-
-  /**
-   * Creates a failed workout response.
-   *
-   * @param errorCode The failure the response names
-   * @param statusCode The HTTP status the response is sent with
-   */
-  static createWorkoutApiFailureResponse(
-    errorCode: APIErrorCode,
-    statusCode: number
-  ): APIResponse<ProjectWorkoutPrimaryOutput> {
-    return { success: false, errors: ['Request failed'], data: {}, statusCode, errorCode };
-  }
-
-  /**
-   * Creates a successful response carrying `data`.
-   *
-   * @param data The payload of the response
-   */
-  static #createSuccessResponse<TData>(data: TData): APIResponse<TData> {
-    return { success: true, errors: [], data, statusCode: 200 };
-  }
-
-  /**
    * The options of every workout request, in the order they were sent.
    */
   get sentWorkoutApiRequests(): readonly ProjectWorkoutPrimaryEndpointOptions[] {
@@ -140,6 +131,15 @@ export default class MockAPIBackend implements IAPIBackend {
     )[]
   ): void {
     this.#queuedWorkoutApiResponses.push(...responses);
+  }
+
+  /**
+   * Creates a successful response carrying `data`.
+   *
+   * @param data The payload of the response
+   */
+  static #createSuccessResponse<TData>(data: TData): APIResponse<TData> {
+    return { success: true, errors: [], data, statusCode: 200 };
   }
 
   /**

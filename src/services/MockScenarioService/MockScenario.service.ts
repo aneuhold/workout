@@ -1,10 +1,10 @@
 import { CycleType, WorkoutEntitlement } from '@aneuhold/core-ts-db-lib';
 import { DateService } from '@aneuhold/core-ts-lib';
 import type { UUID } from 'crypto';
-import type { MockGeneratedMesocycleData } from '$services/documentMapServices/MesocycleMap.service.mock';
-import mesocycleMapServiceMock from '$services/documentMapServices/MesocycleMap.service.mock';
-import sessionMapServiceMock from '$services/documentMapServices/SessionMap.service.mock';
-import sessionMapService from '$services/documentMapServices/SessionMap.service.svelte';
+import mesocycleMapServiceMock from '$services/documentMapServices/MesocycleMapService/MesocycleMap.service.mock';
+import type { MockGeneratedMesocycleData } from '$services/documentMapServices/MesocycleMapService/MesocycleMap.service.mock.types';
+import sessionMapServiceMock from '$services/documentMapServices/SessionMapService/SessionMap.service.mock';
+import sessionMapService from '$services/documentMapServices/SessionMapService/SessionMap.service.svelte';
 import MockDataService from '$services/MockDataService/MockData.service';
 import { type MockBaseData } from '$services/MockDataService/types';
 import userConfigServiceMock from '$services/UserConfigService/UserConfig.service.mock';

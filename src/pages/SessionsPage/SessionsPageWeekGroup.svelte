@@ -17,8 +17,8 @@
   import { SessionStatus } from '$components/SessionCard/sessionCardTypes';
   import { getSessionStatus } from '$components/SessionCard/sessionCardUtils';
   import StaggerItem from '$components/StaggerItem/StaggerItem.svelte';
-  import microcycleMapService from '$services/documentMapServices/MicrocycleMap.service.svelte';
-  import sessionMapService from '$services/documentMapServices/SessionMap.service.svelte';
+  import microcycleMapService from '$services/documentMapServices/MicrocycleMapService/MicrocycleMap.service.svelte';
+  import sessionMapService from '$services/documentMapServices/SessionMapService/SessionMap.service.svelte';
   import stringFormatService from '$services/StringFormat.service';
 
   let {

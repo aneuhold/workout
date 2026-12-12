@@ -1,8 +1,4 @@
-type ToneSpec = {
-  frequencyHz: number;
-  durationS: number;
-  startOffsetS: number;
-};
+import type { ToneSpec } from './TimerSoundSynth.service.types';
 
 /**
  * Framework-agnostic sound synthesis for the timer. Contains no WebAudio APIs

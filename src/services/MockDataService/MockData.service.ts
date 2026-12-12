@@ -1,12 +1,12 @@
-import equipmentTypeMapServiceMock from '$services/documentMapServices/EquipmentTypeMap.service.mock';
-import exerciseCalibrationMapServiceMock from '$services/documentMapServices/ExerciseCalibrationMap.service.mock';
-import exerciseMapServiceMock from '$services/documentMapServices/ExerciseMap.service.mock';
-import mesocycleMapServiceMock from '$services/documentMapServices/MesocycleMap.service.mock';
-import microcycleMapServiceMock from '$services/documentMapServices/MicrocycleMap.service.mock';
-import muscleGroupMapServiceMock from '$services/documentMapServices/MuscleGroupMap.service.mock';
-import sessionExerciseMapServiceMock from '$services/documentMapServices/SessionExerciseMap.service.mock';
-import sessionMapServiceMock from '$services/documentMapServices/SessionMap.service.mock';
-import setMapServiceMock from '$services/documentMapServices/SetMap.service.mock';
+import equipmentTypeMapServiceMock from '$services/documentMapServices/EquipmentTypeMapService/EquipmentTypeMap.service.mock';
+import exerciseCalibrationMapServiceMock from '$services/documentMapServices/ExerciseCalibrationMapService/ExerciseCalibrationMap.service.mock';
+import exerciseMapServiceMock from '$services/documentMapServices/ExerciseMapService/ExerciseMap.service.mock';
+import mesocycleMapServiceMock from '$services/documentMapServices/MesocycleMapService/MesocycleMap.service.mock';
+import microcycleMapServiceMock from '$services/documentMapServices/MicrocycleMapService/MicrocycleMap.service.mock';
+import muscleGroupMapServiceMock from '$services/documentMapServices/MuscleGroupMapService/MuscleGroupMap.service.mock';
+import sessionExerciseMapServiceMock from '$services/documentMapServices/SessionExerciseMapService/SessionExerciseMap.service.mock';
+import sessionMapServiceMock from '$services/documentMapServices/SessionMapService/SessionMap.service.mock';
+import setMapServiceMock from '$services/documentMapServices/SetMapService/SetMap.service.mock';
 import userConfigServiceMock from '$services/UserConfigService/UserConfig.service.mock';
 import type { MockBaseData } from './types';
 

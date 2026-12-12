@@ -4,7 +4,8 @@ import { chromium, type FullConfig } from '@playwright/test';
 import { mkdirSync } from 'fs';
 import { dirname } from 'path';
 import { loadEnv } from 'vite';
-import perfTestUtils, { PERF_TEST_CONSTANTS } from './perfTestUtils';
+import { PERF_TEST_CONSTANTS } from './perfTestConstants';
+import perfTestUtils from './perfTestUtils';
 
 /**
  * Authenticates the perf test user and saves a Playwright storageState file

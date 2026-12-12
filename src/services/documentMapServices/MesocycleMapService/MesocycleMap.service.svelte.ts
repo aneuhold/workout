@@ -1,9 +1,7 @@
 import type { ProjectWorkoutPrimaryEndpointOptions } from '@aneuhold/core-ts-api-lib';
 import type {
-  WorkoutExerciseCTO,
   WorkoutMesocycle,
   WorkoutMicrocycle,
-  WorkoutMuscleGroupVolumeCTO,
   WorkoutSession,
   WorkoutSessionExercise,
   WorkoutSet
@@ -21,43 +19,16 @@ import WorkoutAPIService from '$services/WorkoutAPIService/WorkoutAPI.service';
 import { ctoGet } from '$util/ctoGet';
 import { getCTOsForCalibrationIds } from '$util/exerciseCTOUtils';
 import LocalData from '$util/LocalData/LocalData';
-import exerciseCalibrationMapService from './ExerciseCalibrationMap.service.svelte';
-import exerciseMapService from './ExerciseMap.service.svelte';
-import microcycleMapService from './MicrocycleMap.service.svelte';
-import muscleGroupMapService from './MuscleGroupMap.service.svelte';
-import sessionExerciseMapService from './SessionExerciseMap.service.svelte';
-import sessionMapService from './SessionMap.service.svelte';
-import setMapService from './SetMap.service.svelte';
-
-export type MesocycleChildDocs = {
-  microcycles: WorkoutMicrocycle[];
-  sessions: WorkoutSession[];
-  sessionExercises: WorkoutSessionExercise[];
-  sets: WorkoutSet[];
-};
-
-export type MesocycleAssociatedDocs = MesocycleChildDocs & {
-  exerciseCTOs: WorkoutExerciseCTO[];
-  volumeCTOs: WorkoutMuscleGroupVolumeCTO[];
-};
+import exerciseCalibrationMapService from '../ExerciseCalibrationMapService/ExerciseCalibrationMap.service.svelte';
+import exerciseMapService from '../ExerciseMapService/ExerciseMap.service.svelte';
+import microcycleMapService from '../MicrocycleMapService/MicrocycleMap.service.svelte';
+import muscleGroupMapService from '../MuscleGroupMapService/MuscleGroupMap.service.svelte';
+import sessionExerciseMapService from '../SessionExerciseMapService/SessionExerciseMap.service.svelte';
+import sessionMapService from '../SessionMapService/SessionMap.service.svelte';
+import setMapService from '../SetMapService/SetMap.service.svelte';
+import type { MesocycleAssociatedDocs, MesocycleChildDocs } from './types';
 
 class MesocycleDocumentMapService extends DocumentMapStoreService<WorkoutMesocycle> {
-  constructor() {
-    super({
-      workoutApiInsertKey: 'mesocycles',
-      persistToLocalData: (map) => {
-        void LocalData.setDocumentMap(LocalData.storedKeyNames.mesocycleMap, map);
-      },
-      loadFromLocalData: () =>
-        LocalData.getDocumentMap<WorkoutMesocycle>(LocalData.storedKeyNames.mesocycleMap),
-      handleApiOutput: (output, input) => {
-        if (output.mesocycles && input.get?.mesocycles?.all) {
-          this.setMap(this.convertDocumentArrayToMap(output.mesocycles));
-        }
-      }
-    });
-  }
-
   /**
    * Partitions all mesocycles into active, past, and future in a single pass.
    * - `active`: the first mesocycle without a `completedDate`
@@ -108,6 +79,22 @@ class MesocycleDocumentMapService extends DocumentMapStoreService<WorkoutMesocyc
       setMapService.getMap()
     );
   });
+
+  constructor() {
+    super({
+      workoutApiInsertKey: 'mesocycles',
+      persistToLocalData: (map) => {
+        void LocalData.setDocumentMap(LocalData.storedKeyNames.mesocycleMap, map);
+      },
+      loadFromLocalData: () =>
+        LocalData.getDocumentMap<WorkoutMesocycle>(LocalData.storedKeyNames.mesocycleMap),
+      handleApiOutput: (output, input) => {
+        if (output.mesocycles && input.get?.mesocycles?.all) {
+          this.setMap(this.convertDocumentArrayToMap(output.mesocycles));
+        }
+      }
+    });
+  }
 
   /**
    * Returns the effective start date of a mesocycle. Uses the mesocycle's own
