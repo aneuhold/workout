@@ -13,9 +13,8 @@
     IconCloudPause,
     IconCloudUp
   } from '@tabler/icons-svelte';
-  import apiActivityService, {
-    ApiActivityState
-  } from '$services/ApiActivityService/ApiActivity.service.svelte';
+  import apiActivityService from '$services/ApiActivityService/ApiActivity.service.svelte';
+  import { ApiActivityState } from '$services/ApiActivityService/types';
   import { cn } from '$util/svelte-shadcn-util';
 
   let { timerHighlight = false }: { timerHighlight?: boolean } = $props();

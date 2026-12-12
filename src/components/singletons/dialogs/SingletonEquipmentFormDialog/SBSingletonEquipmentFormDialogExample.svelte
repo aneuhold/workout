@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { WorkoutEquipmentType } from '@aneuhold/core-ts-db-lib';
   import { untrack } from 'svelte';
-  import equipmentTypeMapServiceMock from '$services/documentMapServices/EquipmentTypeMap.service.mock';
+  import equipmentTypeMapServiceMock from '$services/documentMapServices/EquipmentTypeMapService/EquipmentTypeMap.service.mock';
   import Button from '$ui/Button/Button.svelte';
   import { equipmentFormDialog } from './SingletonEquipmentFormDialog.svelte';
 

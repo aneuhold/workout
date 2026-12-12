@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import exerciseMapService from '$services/documentMapServices/ExerciseMap.service.svelte';
+import exerciseMapService from '$services/documentMapServices/ExerciseMapService/ExerciseMap.service.svelte';
 import { currentUser } from '$stores/local/currentUser/currentUser';
 import LocalData from '$util/LocalData/LocalData';
 import SessionStorageBackend from '$util/LocalData/SessionStorageBackend';

@@ -3,54 +3,22 @@ import {
   type WorkoutMesocycle,
   WorkoutMesocycleSchema,
   WorkoutMesocycleService,
-  type WorkoutMicrocycle,
-  type WorkoutSession,
-  type WorkoutSessionExercise,
-  type WorkoutSet
+  type WorkoutSessionExercise
 } from '@aneuhold/core-ts-db-lib';
 import type { UUID } from 'crypto';
 import { type MockBaseData } from '$services/MockDataService/types';
 import userConfigService from '$services/UserConfigService/UserConfig.service.svelte';
 import MockUsers from '$util/MockUsers';
+import microcycleMapServiceMock from '../MicrocycleMapService/MicrocycleMap.service.mock';
+import sessionExerciseMapServiceMock from '../SessionExerciseMapService/SessionExerciseMap.service.mock';
+import sessionMapServiceMock from '../SessionMapService/SessionMap.service.mock';
+import setMapServiceMock from '../SetMapService/SetMap.service.mock';
+import type {
+  AddMockMesocycleInfo,
+  MockGeneratedMesocycleData,
+  MockGenerateFullMesocycleConfig
+} from './MesocycleMap.service.mock.types';
 import mesocycleMapService from './MesocycleMap.service.svelte';
-import microcycleMapServiceMock from './MicrocycleMap.service.mock';
-import sessionExerciseMapServiceMock from './SessionExerciseMap.service.mock';
-import sessionMapServiceMock from './SessionMap.service.mock';
-import setMapServiceMock from './SetMap.service.mock';
-
-export type AddMockMesocycleInfo = {
-  cycleType?: CycleType;
-  plannedSessionCountPerMicrocycle?: number;
-  plannedMicrocycleLengthInDays?: number;
-  plannedMicrocycleRestDays?: number[];
-  plannedMicrocycleCount?: number;
-  calibratedExercises?: UUID[];
-  title?: string;
-};
-
-export type MockGenerateFullMesocycleConfig = {
-  title?: string;
-  cycleType?: CycleType;
-  microcycleCount?: number;
-  microcycleLengthInDays?: number;
-  restDays?: number[];
-  sessionsPerMicrocycle?: number;
-  /**
-   * Determines what the first microcycle will start at. Does not actually set the real startDate
-   * on the Mesocycle, because that indicates the user has started the cycle.
-   */
-  startDate: Date;
-  completedSessionCount?: number;
-  completedDate?: Date | null;
-};
-
-export type MockGeneratedMesocycleData = {
-  mesocycle: WorkoutMesocycle;
-  microcycles: WorkoutMicrocycle[];
-  sessions: WorkoutSession[];
-  sessionExercises: WorkoutSessionExercise[];
-  sets: WorkoutSet[];
-};
 
 class MesocycleMapServiceMock {
   reset(): void {

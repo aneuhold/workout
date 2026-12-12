@@ -1,9 +1,9 @@
 <script lang="ts">
   import { type DocumentMap, type WorkoutExerciseCalibration } from '@aneuhold/core-ts-db-lib';
   import { untrack } from 'svelte';
-  import exerciseCalibrationMapService from '$services/documentMapServices/ExerciseCalibrationMap.service.svelte';
-  import { MockDefaultExercise } from '$services/documentMapServices/ExerciseMap.service.mock';
-  import exerciseMapService from '$services/documentMapServices/ExerciseMap.service.svelte';
+  import exerciseCalibrationMapService from '$services/documentMapServices/ExerciseCalibrationMapService/ExerciseCalibrationMap.service.svelte';
+  import { MockDefaultExercise } from '$services/documentMapServices/ExerciseMapService/ExerciseMap.service.mock.types';
+  import exerciseMapService from '$services/documentMapServices/ExerciseMapService/ExerciseMap.service.svelte';
   import MockDataService from '$services/MockDataService/MockData.service';
   import LibraryPage from '../LibraryPage.svelte';
 

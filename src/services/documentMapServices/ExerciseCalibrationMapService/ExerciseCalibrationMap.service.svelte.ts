@@ -2,7 +2,7 @@ import type { WorkoutExerciseCalibration } from '@aneuhold/core-ts-db-lib';
 import DocumentMapStoreService from '$services/DocumentMapStoreService/DocumentMapStore.service.svelte';
 import { ctoGet } from '$util/ctoGet';
 import LocalData from '$util/LocalData/LocalData';
-import exerciseMapService from './ExerciseMap.service.svelte';
+import exerciseMapService from '../ExerciseMapService/ExerciseMap.service.svelte';
 
 class ExerciseCalibrationDocumentMapService extends DocumentMapStoreService<WorkoutExerciseCalibration> {
   constructor() {

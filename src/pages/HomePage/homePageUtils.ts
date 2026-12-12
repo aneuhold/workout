@@ -5,11 +5,11 @@ import type {
   WorkoutSet
 } from '@aneuhold/core-ts-db-lib';
 import { WorkoutMesocycleService, WorkoutSessionExerciseService } from '@aneuhold/core-ts-db-lib';
-import mesocycleMapService from '$services/documentMapServices/MesocycleMap.service.svelte';
-import microcycleMapService from '$services/documentMapServices/MicrocycleMap.service.svelte';
-import sessionExerciseMapService from '$services/documentMapServices/SessionExerciseMap.service.svelte';
-import sessionMapService from '$services/documentMapServices/SessionMap.service.svelte';
-import setMapService from '$services/documentMapServices/SetMap.service.svelte';
+import mesocycleMapService from '$services/documentMapServices/MesocycleMapService/MesocycleMap.service.svelte';
+import microcycleMapService from '$services/documentMapServices/MicrocycleMapService/MicrocycleMap.service.svelte';
+import sessionExerciseMapService from '$services/documentMapServices/SessionExerciseMapService/SessionExerciseMap.service.svelte';
+import sessionMapService from '$services/documentMapServices/SessionMapService/SessionMap.service.svelte';
+import setMapService from '$services/documentMapServices/SetMapService/SetMap.service.svelte';
 import userConfigService from '$services/UserConfigService/UserConfig.service.svelte';
 import WorkoutAPIService from '$services/WorkoutAPIService/WorkoutAPI.service';
 

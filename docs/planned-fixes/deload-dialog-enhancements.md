@@ -35,7 +35,7 @@ Completing any session (mesocycle or free-form) navigates to Home before the del
 - **Same behavior elsewhere:**
   - deload-trigger: Complete Session, then "Deload Recommended", then Start Deload. Result: "6 days late, scheduled Oct 23".
   - mid-training: Mesocycle page, then Options, then Start Deload, then "Start now". The deload lands on Oct 25 to 31.
-- **Cause:** `WorkoutMesocycleService.generateOrUpdateMesocycle` in ts-libs `WorkoutMesocycle.service.ts` (around L146 to 152) ignores `startDate` when microcycles already exist and continues from the last microcycle's `endDate`. Called from `initiateEarlyDeload` in `src/services/documentMapServices/MesocycleMap.service.svelte.ts`.
+- **Cause:** `WorkoutMesocycleService.generateOrUpdateMesocycle` in ts-libs `WorkoutMesocycle.service.ts` (around L146 to 152) ignores `startDate` when microcycles already exist and continues from the last microcycle's `endDate`. Called from `initiateEarlyDeload` in `src/services/documentMapServices/MesocycleMapService/MesocycleMap.service.svelte.ts`.
 
 The fix approach is still open: the dialog promises "today", but generation always appends the deload after the existing microcycles.
 
@@ -48,12 +48,12 @@ The fix approach is still open: the dialog promises "today", but generation alwa
 
 ### App
 4. `SingletonDeloadDialog.svelte`: add a "Don't ask again for this mesocycle" checkbox, gated to **fatigue-warning mode only** (`hasFatigueWarning`) — the manual and move-dialog call sites have no `severity`, so the checkbox should not appear there. Report the checkbox value whenever the dialog closes, whether the user confirms or cancels (for example an optional `onDontAskAgain` param). Checking the box and then cancelling is the main use case. The dialog already forwards `...restProps` through `AlertDialog` to the bits-ui `Root`, so `onOpenChange` is available.
-5. `src/services/documentMapServices/MesocycleMap.service.svelte.ts`: add `dismissDeloadPrompt(id)` using the base `updateDoc` (`doc.deloadPromptDismissed = true`).
+5. `src/services/documentMapServices/MesocycleMapService/MesocycleMap.service.svelte.ts`: add `dismissDeloadPrompt(id)` using the base `updateDoc` (`doc.deloadPromptDismissed = true`).
 6. Wire the checkbox to `dismissDeloadPrompt` in `SessionPage.service.svelte.ts` `handleCompleteSession` and in the `HomePageHeroCard.svelte` fatigue call sites. No navigation is needed on dismiss, since every fatigue-warning call site already runs on Home.
 7. Verify the existing manual "Start Deload" on `MesocyclePageActions.svelte:128-133` remains available for dismissed mesocycles.
 
 ## Key files
-- App: `src/components/singletons/dialogs/SingletonDeloadDialog/SingletonDeloadDialog.svelte`, `src/pages/SessionPage/SessionPage.service.svelte.ts`, `src/pages/HomePage/HomePageHeroCard/HomePageHeroCard.svelte`, `src/pages/MesocyclePage/MesocyclePageActions.svelte`, `src/services/documentMapServices/MesocycleMap.service.svelte.ts`.
+- App: `src/components/singletons/dialogs/SingletonDeloadDialog/SingletonDeloadDialog.svelte`, `src/pages/SessionPage/SessionPage.service.svelte.ts`, `src/pages/HomePage/HomePageHeroCard/HomePageHeroCard.svelte`, `src/pages/MesocyclePage/MesocyclePageActions.svelte`, `src/services/documentMapServices/MesocycleMapService/MesocycleMap.service.svelte.ts`.
 - Library: `documents/workout/WorkoutMesocycle.ts`, `services/workout/Mesocycle/WorkoutMesocycle.service.ts` (+ spec), `WorkoutMesocycle.service.types.ts`.
 
 ## Worktree note

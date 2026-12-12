@@ -1,7 +1,7 @@
 import { DocumentService, type WorkoutSessionExercise } from '@aneuhold/core-ts-db-lib';
 import type { UUID } from 'crypto';
 import { describe, expect, it } from 'vitest';
-import sessionExerciseMapServiceMock from '$services/documentMapServices/SessionExerciseMap.service.mock';
+import sessionExerciseMapServiceMock from '$services/documentMapServices/SessionExerciseMapService/SessionExerciseMap.service.mock';
 import { SessionPageExerciseCardState, SessionPageMode } from './sessionPageTypes';
 import { deriveCardState } from './sessionPageUtils';
 

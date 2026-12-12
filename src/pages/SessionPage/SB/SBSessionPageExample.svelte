@@ -25,11 +25,10 @@
   import { DateService } from '@aneuhold/core-ts-lib';
   import type { UUID } from 'crypto';
   import { untrack } from 'svelte';
-  import exerciseMapServiceMock from '$services/documentMapServices/ExerciseMap.service.mock';
-  import mesocycleMapServiceMock, {
-    type MockGeneratedMesocycleData
-  } from '$services/documentMapServices/MesocycleMap.service.mock';
-  import sessionMapServiceMock from '$services/documentMapServices/SessionMap.service.mock';
+  import exerciseMapServiceMock from '$services/documentMapServices/ExerciseMapService/ExerciseMap.service.mock';
+  import mesocycleMapServiceMock from '$services/documentMapServices/MesocycleMapService/MesocycleMap.service.mock';
+  import { type MockGeneratedMesocycleData } from '$services/documentMapServices/MesocycleMapService/MesocycleMap.service.mock.types';
+  import sessionMapServiceMock from '$services/documentMapServices/SessionMapService/SessionMap.service.mock';
   import MockDataService from '$services/MockDataService/MockData.service';
   import { type MockBaseData } from '$services/MockDataService/types';
   import timerService from '$services/TimerService';

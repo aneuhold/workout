@@ -8,7 +8,7 @@
   import type { WorkoutEquipmentType } from '@aneuhold/core-ts-db-lib';
   import { IconPencil, IconTrash } from '@tabler/icons-svelte';
   import type { UUID } from 'crypto';
-  import exerciseMapService from '$services/documentMapServices/ExerciseMap.service.svelte';
+  import exerciseMapService from '$services/documentMapServices/ExerciseMapService/ExerciseMap.service.svelte';
   import stringFormatService from '$services/StringFormat.service';
   import Button from '$ui/Button/Button.svelte';
   import LibraryPageCard from './LibraryPageCard.svelte';

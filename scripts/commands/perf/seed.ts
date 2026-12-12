@@ -1,21 +1,21 @@
 import { APIService, type ProjectWorkoutPrimaryEndpointOptions } from '@aneuhold/core-ts-api-lib';
 import { ProjectName } from '@aneuhold/core-ts-db-lib';
 import { test } from 'vitest';
-import equipmentTypeMapService from '$services/documentMapServices/EquipmentTypeMap.service.svelte';
-import exerciseCalibrationMapService from '$services/documentMapServices/ExerciseCalibrationMap.service.svelte';
-import exerciseMapService from '$services/documentMapServices/ExerciseMap.service.svelte';
-import mesocycleMapService from '$services/documentMapServices/MesocycleMap.service.svelte';
-import microcycleMapService from '$services/documentMapServices/MicrocycleMap.service.svelte';
-import muscleGroupMapService from '$services/documentMapServices/MuscleGroupMap.service.svelte';
-import sessionExerciseMapService from '$services/documentMapServices/SessionExerciseMap.service.svelte';
-import sessionMapService from '$services/documentMapServices/SessionMap.service.svelte';
-import setMapService from '$services/documentMapServices/SetMap.service.svelte';
+import equipmentTypeMapService from '$services/documentMapServices/EquipmentTypeMapService/EquipmentTypeMap.service.svelte';
+import exerciseCalibrationMapService from '$services/documentMapServices/ExerciseCalibrationMapService/ExerciseCalibrationMap.service.svelte';
+import exerciseMapService from '$services/documentMapServices/ExerciseMapService/ExerciseMap.service.svelte';
+import mesocycleMapService from '$services/documentMapServices/MesocycleMapService/MesocycleMap.service.svelte';
+import microcycleMapService from '$services/documentMapServices/MicrocycleMapService/MicrocycleMap.service.svelte';
+import muscleGroupMapService from '$services/documentMapServices/MuscleGroupMapService/MuscleGroupMap.service.svelte';
+import sessionExerciseMapService from '$services/documentMapServices/SessionExerciseMapService/SessionExerciseMap.service.svelte';
+import sessionMapService from '$services/documentMapServices/SessionMapService/SessionMap.service.svelte';
+import setMapService from '$services/documentMapServices/SetMapService/SetMap.service.svelte';
 import type { WorkoutApiInsertKey } from '$services/DocumentMapStoreService/types';
 import mockBackendService from '$services/MockBackendService/MockBackend.service';
 import MockScenarioService from '$services/MockScenarioService/MockScenario.service';
 import { FullAppScenario } from '$services/MockScenarioService/types';
 import currentUserMock from '$stores/local/currentUser/currentUser.mock';
-import perfTestUtils from '$testUtils/perfTestUtils';
+import perfTestUtils from '$testUtils/perf/perfTestUtils';
 import MockUsers from '$util/MockUsers';
 
 /**

@@ -18,7 +18,7 @@ import { SvelteMap } from 'svelte/reactivity';
 import DocumentMapStoreService from '$services/DocumentMapStoreService/DocumentMapStore.service.svelte';
 import { ctoGet } from '$util/ctoGet';
 import LocalData from '$util/LocalData/LocalData';
-import equipmentTypeMapService from './EquipmentTypeMap.service.svelte';
+import equipmentTypeMapService from '../EquipmentTypeMapService/EquipmentTypeMap.service.svelte';
 
 class ExerciseDocumentMapService extends DocumentMapStoreService<WorkoutExercise> {
   /** Keyed by exercise ID (same as the CTO's `_id`). */

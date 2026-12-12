@@ -1,6 +1,6 @@
 {
   "name": "workout",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "scripts": {
     "dev": "vite dev",
     "dev:android": "tsx scripts/commands/dev-android.ts",
@@ -39,7 +39,7 @@
     "@aneuhold/core-ts-api-lib": "^4.0.4",
     "@aneuhold/core-ts-db-lib": "^5.1.2",
     "@aneuhold/core-ts-lib": "^2.4.11",
-    "@aneuhold/eslint-config": "^3.0.3",
+    "@aneuhold/eslint-config": "^3.1.0",
     "@aneuhold/local-npm-registry": "^1.0.4",
     "@aneuhold/robot-instructions": "^0.4.2",
     "@capacitor-community/keep-awake": "^8.0.1",
@@ -125,7 +125,7 @@
   "devDependenciesComments": {
     "svg2vectordrawable": "Used by scripts/commands/generate-icons/generate-icons-android.ts to convert the splash logo SVG into an Android <vector> drawable for windowSplashScreenAnimatedIcon. Android's official converter (vd-tool) ships with Android Studio and requires the SDK; this is the practical npm equivalent. The alternative — rasterizing to multi-density PNGs via sharp — would force every icon-generation run to write out 6+ density variants, while a single vector drawable scales across all DPIs.",
     "culori": "Used by scripts/commands/generate-icons/generate-icons-utils.ts to convert the OKLCH --color-background tokens (light from @theme static, dark from .dark) in src/globalStyles/global.css into the sRGB hex values that Android's splash_screen_background color resource requires.",
-    "devtools-protocol": "Provides the `Protocol` namespace used in testUtils/perfTestUtils.ts to type the CDP throttling inputs (`Network.emulateNetworkConditionsRequest`, `Emulation.SetCPUThrottlingRateRequest`). Playwright depends on this transitively but doesn't re-export it."
+    "devtools-protocol": "Provides the `Protocol` namespace used in testUtils/perf/perfTestUtils.types.ts to type the CDP throttling inputs (`Network.emulateNetworkConditionsRequest`, `Emulation.SetCPUThrottlingRateRequest`). Playwright depends on this transitively but doesn't re-export it."
   },
   "madge": {
     "detectiveOptions": {

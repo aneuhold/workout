@@ -10,17 +10,7 @@ import LoggingService from '$services/LoggingService/Logging.service';
 import WebSocketService from '$services/WebSocket.service';
 import { currentUser } from '$stores/local/currentUser/currentUser';
 import LocalData from '$util/LocalData/LocalData';
-
-/**
- * Applies the output of a get request to app state.
- *
- * @param output The output of the get request
- * @param input The get request that was sent
- */
-type WorkoutAPIGetOutputHandler = (
-  output: ProjectWorkoutPrimaryOutput,
-  input: ProjectWorkoutPrimaryEndpointOptions
-) => void;
+import type { WorkoutAPIGetOutputHandler } from './WorkoutAPIQueue.service.types';
 
 /**
  * Sends workout API requests one at a time. Writes (insert / update / delete)

@@ -1,15 +1,8 @@
 import { type WorkoutEquipmentType, WorkoutEquipmentTypeSchema } from '@aneuhold/core-ts-db-lib';
 import type { UUID } from 'crypto';
 import MockUsers from '$util/MockUsers';
+import { MockDefaultEquipmentType } from './EquipmentTypeMap.service.mock.types';
 import equipmentTypeMapService from './EquipmentTypeMap.service.svelte';
-
-export enum MockDefaultEquipmentType {
-  Barbell = 'Barbell',
-  Dumbbells = 'Dumbbells',
-  CableMachine = 'Cable Machine',
-  Bodyweight = 'Bodyweight',
-  ResistanceBand = 'Resistance Band'
-}
 
 class EquipmentTypeMapServiceMock {
   #defaultEquipmentTypes: Record<MockDefaultEquipmentType, WorkoutEquipmentType> | null = null;

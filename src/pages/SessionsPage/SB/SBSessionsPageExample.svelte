@@ -15,8 +15,8 @@
   import { CycleType } from '@aneuhold/core-ts-db-lib';
   import { DateService } from '@aneuhold/core-ts-lib';
   import { untrack } from 'svelte';
-  import mesocycleMapServiceMock from '$services/documentMapServices/MesocycleMap.service.mock';
-  import sessionMapServiceMock from '$services/documentMapServices/SessionMap.service.mock';
+  import mesocycleMapServiceMock from '$services/documentMapServices/MesocycleMapService/MesocycleMap.service.mock';
+  import sessionMapServiceMock from '$services/documentMapServices/SessionMapService/SessionMap.service.mock';
   import MockDataService from '$services/MockDataService/MockData.service';
   import SessionsPage from '../SessionsPage.svelte';
 

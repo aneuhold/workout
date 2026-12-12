@@ -6,7 +6,7 @@
 -->
 <script lang="ts">
   import type { WorkoutSessionExercise } from '@aneuhold/core-ts-db-lib';
-  import sessionMapService from '$services/documentMapServices/SessionMap.service.svelte';
+  import sessionMapService from '$services/documentMapServices/SessionMapService/SessionMap.service.svelte';
   import stringFormatService from '$services/StringFormat.service';
   import Separator from '$ui/Separator/Separator.svelte';
   import sharedTextConstants from '$util/sharedTextConstants';

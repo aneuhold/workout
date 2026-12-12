@@ -12,10 +12,10 @@ import type { Updater } from 'svelte/store';
 import { goto } from '$app/navigation';
 import { deloadDialog } from '$components/singletons/dialogs/SingletonDeloadDialog/SingletonDeloadDialog.svelte';
 import { exercisePickerDialog } from '$components/singletons/dialogs/SingletonExercisePickerDialog/SingletonExercisePickerDialog.svelte';
-import mesocycleMapService from '$services/documentMapServices/MesocycleMap.service.svelte';
-import microcycleMapService from '$services/documentMapServices/MicrocycleMap.service.svelte';
-import sessionExerciseMapService from '$services/documentMapServices/SessionExerciseMap.service.svelte';
-import sessionMapService from '$services/documentMapServices/SessionMap.service.svelte';
+import mesocycleMapService from '$services/documentMapServices/MesocycleMapService/MesocycleMap.service.svelte';
+import microcycleMapService from '$services/documentMapServices/MicrocycleMapService/MicrocycleMap.service.svelte';
+import sessionExerciseMapService from '$services/documentMapServices/SessionExerciseMapService/SessionExerciseMap.service.svelte';
+import sessionMapService from '$services/documentMapServices/SessionMapService/SessionMap.service.svelte';
 import userConfigService from '$services/UserConfigService/UserConfig.service.svelte';
 import { SessionPageExerciseCardState, SessionPageMode } from './sessionPageTypes';
 import {
