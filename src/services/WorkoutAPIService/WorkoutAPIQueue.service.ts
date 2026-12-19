@@ -172,7 +172,7 @@ class WorkoutAPIQueueService {
    * Sends requests until none are left, a retry is scheduled, the device is
    * offline, the user has to log in, or the queue is reset. While offline,
    * nothing is sent or retried until the next
-   * {@link skipWaitsAndProcessRequestsNow}, such as on the `online` event. Resolves to `true` when it stopped
+   * {@link skipWaitsAndProcessRequestsNow}, such as on the `online` event. Returns `true` when it stopped
    * because nothing was left to send.
    */
   async #runLoop(): Promise<boolean> {
@@ -249,7 +249,7 @@ class WorkoutAPIQueueService {
   }
 
   /**
-   * Sends a request. Resolves to `null` when the request never reached the
+   * Sends a request. Returns `null` when the request never reached the
    * server or timed out.
    *
    * @param options The request to send
