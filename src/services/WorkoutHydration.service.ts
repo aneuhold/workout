@@ -10,8 +10,7 @@ export default class WorkoutHydrationService {
   /**
    * Populates every workout document map service from local storage. Safe
    * to call multiple times, since each service's `hydrate()` is a no-op when
-   * nothing is cached. Resolves to whether the cache held a complete snapshot,
-   * meaning every service found all of its data.
+   * nothing is cached. Returns true if every service found all it's data.
    */
   static async hydrateDocumentMaps(): Promise<boolean> {
     const cachedResults = await Promise.all(
@@ -22,12 +21,21 @@ export default class WorkoutHydrationService {
 
   /**
    * Writes every workout document map service's current documents to local
-   * storage, including documents added without persisting. The counterpart
-   * to {@link hydrateDocumentMaps}.
+   * storage.
    */
-  static persistDocumentMaps(): void {
+  static persistDocumentMapsToLocalData(): void {
     apiResponseHandlingOrder.forEach((service) => {
-      service.persistDocumentMap();
+      service.persistToLocalData();
+    });
+  }
+
+  /**
+   * Empties every workout document map service. Each map's `lastSyncDate` is
+   * cleared with it, so the next initial data fetch gets every document.
+   */
+  static clearDocumentMaps(): void {
+    apiResponseHandlingOrder.forEach((service) => {
+      service.setMap({});
     });
   }
 }

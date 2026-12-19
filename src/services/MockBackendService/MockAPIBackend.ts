@@ -85,14 +85,15 @@ export default class MockAPIBackend implements IAPIBackend {
   }
 
   /**
-   * Creates a successful workout response.
+   * Creates a successful workout response. Its `syncDate` is the current time
+   * unless `data` sets one.
    *
    * @param data The output of the request
    */
   static createWorkoutApiSuccessResponse(
-    data: ProjectWorkoutPrimaryOutput = {}
+    data: Partial<ProjectWorkoutPrimaryOutput> = {}
   ): APIResponse<ProjectWorkoutPrimaryOutput> {
-    return MockAPIBackend.#createSuccessResponse(data);
+    return MockAPIBackend.#createSuccessResponse({ syncDate: new Date(), ...data });
   }
 
   /**
@@ -105,7 +106,13 @@ export default class MockAPIBackend implements IAPIBackend {
     errorCode: APIErrorCode,
     statusCode: number
   ): APIResponse<ProjectWorkoutPrimaryOutput> {
-    return { success: false, errors: ['Request failed'], data: {}, statusCode, errorCode };
+    return {
+      success: false,
+      errors: ['Request failed'],
+      data: { syncDate: new Date() },
+      statusCode,
+      errorCode
+    };
   }
 
   /**
@@ -143,7 +150,7 @@ export default class MockAPIBackend implements IAPIBackend {
   }
 
   /**
-   * Resolves a successful response carrying `data`.
+   * Returns a successful response carrying `data`.
    *
    * @param data The payload of the response
    */

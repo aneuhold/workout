@@ -40,7 +40,7 @@ class DemoSetupService {
     MockScenarioService.setupScenario(FullAppScenario.MidTrainingWithHistory);
     this.#rebuildExerciseCTOs();
     // The scenario adds its documents without persisting them
-    WorkoutHydrationService.persistDocumentMaps();
+    WorkoutHydrationService.persistDocumentMapsToLocalData();
   }
 
   /**
