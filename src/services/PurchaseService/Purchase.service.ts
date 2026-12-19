@@ -7,7 +7,7 @@ import type { IPurchaseBackend } from './IPurchaseBackend';
 /**
  * Handles in-app purchases through a swappable {@link IPurchaseBackend}.
  * Purchased entitlements are written to the local config right away, until
- * the next initial data fetch replaces them with the server's values.
+ * the next refresh replaces them with the server's values.
  *
  * The backend is loaded with a dynamic `import()` on first use, so the
  * provider's SDKs stay out of the app's startup bundle (see "Selective

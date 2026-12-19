@@ -170,8 +170,8 @@ export default abstract class DocumentMapStoreService<
 
   /**
    * Replaces the whole map and its `lastSyncDate`, and persists both to local
-   * data, but not to the DB. Without a `lastSyncDate`, the next initial data
-   * fetch gets every document of this type.
+   * data, but not to the DB. Without a `lastSyncDate`, the next refresh gets
+   * every document of this type.
    *
    * @param newMap The new document map
    * @param lastSyncDate The `syncDate` of the API response the map is current
@@ -190,9 +190,7 @@ export default abstract class DocumentMapStoreService<
     });
   }
 
-  public override getInitialDataGetOptions(): NonNullable<
-    ProjectWorkoutPrimaryEndpointOptions['get']
-  > {
+  public override getRefreshGetOptions(): NonNullable<ProjectWorkoutPrimaryEndpointOptions['get']> {
     const key = this.workoutApiInsertKey;
     const lastSyncDate = this.#lastSyncDate;
     if (

@@ -9,6 +9,7 @@ import demoModeService from '$services/DemoModeService/DemoMode.service.svelte';
 import googleAuthService from '$services/GoogleAuth.service';
 import LoggingService from '$services/LoggingService/Logging.service';
 import WorkoutAPIService from '$services/WorkoutAPIService/WorkoutAPI.service';
+import WorkoutHydrationService from '$services/WorkoutHydration.service';
 import { currentUser } from '$stores/local/currentUser/currentUser';
 import { LoginState, loginState } from '$stores/session/loginState';
 import LocalData from '$util/LocalData/LocalData';
@@ -89,8 +90,7 @@ class AuthService {
   }
 
   /**
-   * Persists tokens, hydrates user state, kicks off the initial data
-   * fetch on success. On failure, drops back to `LoggedOut` so the login
+   * Persists tokens, hydrates user state, kicks off a refresh on success. On failure, drops back to `LoggedOut` so the login
    * UI can surface its own error.
    *
    * @param response - The response from `APIService.validateUser`.
@@ -111,6 +111,7 @@ class AuthService {
       // or cached documents.
       if (user._id !== currentUser.get().userId) {
         WorkoutAPIService.reset();
+        WorkoutHydrationService.clearDocumentMaps();
         await LocalData.clearWorkoutDocuments();
       }
 
@@ -121,7 +122,7 @@ class AuthService {
         accessToken: accessToken ?? null,
         refreshTokenString: refreshTokenString ?? null
       }));
-      WorkoutAPIService.getInitialDataForLogin();
+      WorkoutAPIService.refreshDataForLogin();
       loginState.set(LoginState.LoggedIn);
     } else if (!response.success) {
       loginState.set(LoginState.LoggedOut);
@@ -144,6 +145,7 @@ class AuthService {
     }
     currentUser.clear();
     WorkoutAPIService.reset();
+    WorkoutHydrationService.clearDocumentMaps();
     await LocalData.clearWorkoutDocuments();
     loginState.set(LoginState.LoggedOut);
     await googleAuthService.logout();

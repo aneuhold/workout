@@ -1,4 +1,7 @@
-import type { ProjectWorkoutPrimaryEndpointOptions } from '@aneuhold/core-ts-api-lib';
+import type {
+  ProjectWorkoutPrimaryEndpointOptions,
+  ProjectWorkoutPrimaryOutput
+} from '@aneuhold/core-ts-api-lib';
 import type {
   DocumentMap,
   WorkoutEquipmentType,
@@ -35,22 +38,17 @@ class ExerciseDocumentMapService extends DocumentMapStoreService<WorkoutExercise
   readonly hasAny: boolean = $derived(this.allDocs.length > 0);
 
   constructor() {
-    super({
-      workoutApiInsertKey: 'exercises',
-      persistToLocalData: (map) => {
-        void LocalData.setDocumentMap(LocalData.storedKeyNames.exerciseMap, map);
-      },
-      loadFromLocalData: () =>
-        LocalData.getDocumentMap<WorkoutExercise>(LocalData.storedKeyNames.exerciseMap),
-      handleApiOutput: (output, input) => {
-        if (output.exercises && input.get?.exercises?.all) {
-          this.setMap(this.convertDocumentArrayToMap(output.exercises));
-        }
-        if (output.exerciseCTOs && input.get?.exerciseCTOs?.all) {
-          this.setExerciseCTOs(output.exerciseCTOs);
-        }
-      }
-    });
+    super('exercises', 'exerciseMap');
+  }
+
+  override handleApiOutput(
+    output: ProjectWorkoutPrimaryOutput,
+    input: ProjectWorkoutPrimaryEndpointOptions
+  ): void {
+    this.applyApiGetOutput(output.exercises, input.get?.exercises, output.syncDate);
+    if (output.exerciseCTOs && input.get?.exerciseCTOs?.all) {
+      this.setExerciseCTOs(output.exerciseCTOs);
+    }
   }
 
   override async hydrate(): Promise<boolean> {
@@ -59,8 +57,12 @@ class ExerciseDocumentMapService extends DocumentMapStoreService<WorkoutExercise
       LocalData.getDocumentMap<WorkoutExerciseCTO>(LocalData.storedKeyNames.exerciseCTOMap)
     ]);
     if (!cachedCTOMap) return false;
-    this.#exerciseCTOMapState = cachedCTOMap;
+    this.#exerciseCTOMapState = cachedCTOMap.map;
     return exerciseMapCached;
+  }
+
+  override getRefreshGetOptions(): NonNullable<ProjectWorkoutPrimaryEndpointOptions['get']> {
+    return { ...super.getRefreshGetOptions(), exerciseCTOs: { all: true } };
   }
 
   /**
@@ -256,10 +258,9 @@ class ExerciseDocumentMapService extends DocumentMapStoreService<WorkoutExercise
   }
 
   #persistCTOMap(): void {
-    void LocalData.setDocumentMap(
-      LocalData.storedKeyNames.exerciseCTOMap,
-      this.#exerciseCTOMapState
-    );
+    void LocalData.setDocumentMap(LocalData.storedKeyNames.exerciseCTOMap, {
+      map: this.#exerciseCTOMapState
+    });
   }
 
   /**

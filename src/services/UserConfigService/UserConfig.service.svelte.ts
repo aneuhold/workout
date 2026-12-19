@@ -3,6 +3,7 @@ import type {
   ProjectWorkoutPrimaryOutput
 } from '@aneuhold/core-ts-api-lib';
 import {
+  type DocumentMap,
   WorkoutEntitlement,
   type WorkoutUserConfig,
   WorkoutUserConfigSchema
@@ -49,7 +50,7 @@ class UserConfigService extends AbstractDocumentMapStoreService {
    */
   setWithoutApiPersist(config: WorkoutUserConfig | null): void {
     this.#config = config;
-    this.persistDocumentMap();
+    this.persistToLocalData();
   }
 
   /**
@@ -78,8 +79,19 @@ class UserConfigService extends AbstractDocumentMapStoreService {
     this.setWithoutApiPersist(updater(config));
   }
 
-  public override persistDocumentMap(): void {
+  public override persistToLocalData(): void {
     void LocalData.setWorkoutUserConfig(this.#config);
+  }
+
+  /**
+   * Replaces the config with the one in the map, or clears it when the map is
+   * empty, and persists it to local data without sending it to the API. The
+   * config is always fetched in full, so it has no `lastSyncDate`.
+   *
+   * @param newMap A map holding at most the signed-in user's config
+   */
+  public override setMap(newMap: DocumentMap<WorkoutUserConfig>): void {
+    this.setWithoutApiPersist(Object.values(newMap)[0] ?? null);
   }
 
   public override handleApiOutput(
@@ -93,6 +105,10 @@ class UserConfigService extends AbstractDocumentMapStoreService {
       return;
     }
     this.setWithoutApiPersist(result.data);
+  }
+
+  public override getRefreshGetOptions(): NonNullable<ProjectWorkoutPrimaryEndpointOptions['get']> {
+    return { userConfig: true };
   }
 
   /**

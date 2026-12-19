@@ -65,7 +65,7 @@ describe('Unit Tests', () => {
   describe('handleApiOutput', () => {
     it('fills in a missing mesocyclePlanningSettings', () => {
       userConfigService.handleApiOutput(
-        { userConfig: createConfigWithoutPlanningSettings() },
+        { userConfig: createConfigWithoutPlanningSettings(), syncDate: new Date() },
         { get: { userConfig: true } }
       );
 

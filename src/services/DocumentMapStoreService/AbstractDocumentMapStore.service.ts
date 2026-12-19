@@ -14,8 +14,8 @@ import type { DocumentMap } from '@aneuhold/core-ts-db-lib';
 export default abstract class AbstractDocumentMapStoreService {
   /**
    * Replaces the whole map and its `lastSyncDate`, and persists both to local
-   * data, but not to the DB. Without a `lastSyncDate`, the next initial data
-   * fetch gets every document of this type.
+   * data, but not to the DB. Without a `lastSyncDate`, the next refresh gets
+   * every document of this type.
    *
    * Implementation note: The document type isn't known through this class, so `never` is used.
    *
@@ -31,11 +31,9 @@ export default abstract class AbstractDocumentMapStoreService {
   public abstract persistToLocalData(): void;
 
   /**
-   * This service's part of the get sent by the initial data fetch.
+   * This service's part of the get sent by a refresh.
    */
-  public abstract getInitialDataGetOptions(): NonNullable<
-    ProjectWorkoutPrimaryEndpointOptions['get']
-  >;
+  public abstract getRefreshGetOptions(): NonNullable<ProjectWorkoutPrimaryEndpointOptions['get']>;
 
   /**
    * Applies this map's part of the combined output of a processed batch of

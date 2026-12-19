@@ -77,7 +77,7 @@ function createLoginStateStore() {
           APIService.setRefreshTokenString(user.refreshTokenString);
         }
         setLoginState(LoginState.LoggedIn);
-        WorkoutAPIService.getInitialDataIfNeeded();
+        WorkoutAPIService.refreshDataIfNeeded();
       } else {
         log.info('No access token found, setting login state to LoggedOut');
         setLoginState(LoginState.LoggedOut);

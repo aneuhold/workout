@@ -31,7 +31,7 @@ export default class WorkoutHydrationService {
 
   /**
    * Empties every workout document map service. Each map's `lastSyncDate` is
-   * cleared with it, so the next initial data fetch gets every document.
+   * cleared with it, so the next refresh gets every document.
    */
   static clearDocumentMaps(): void {
     apiResponseHandlingOrder.forEach((service) => {

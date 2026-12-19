@@ -1,28 +1,24 @@
+import type {
+  ProjectWorkoutPrimaryEndpointOptions,
+  ProjectWorkoutPrimaryOutput
+} from '@aneuhold/core-ts-api-lib';
 import type { WorkoutSessionExercise, WorkoutSet } from '@aneuhold/core-ts-db-lib';
 import { WorkoutSetSchema } from '@aneuhold/core-ts-db-lib';
 import type { UUID } from 'crypto';
 import DocumentMapStoreService from '$services/DocumentMapStoreService/DocumentMapStore.service.svelte';
 import WorkoutAPIService from '$services/WorkoutAPIService/WorkoutAPI.service';
-import LocalData from '$util/LocalData/LocalData';
 import setMapService from './SetMap.service.svelte';
 
 class SessionExerciseDocumentMapService extends DocumentMapStoreService<WorkoutSessionExercise> {
   constructor() {
-    super({
-      workoutApiInsertKey: 'sessionExercises',
-      persistToLocalData: (map) => {
-        void LocalData.setDocumentMap(LocalData.storedKeyNames.sessionExerciseMap, map);
-      },
-      loadFromLocalData: () =>
-        LocalData.getDocumentMap<WorkoutSessionExercise>(
-          LocalData.storedKeyNames.sessionExerciseMap
-        ),
-      handleApiOutput: (output, input) => {
-        if (output.sessionExercises && input.get?.sessionExercises?.all) {
-          this.setMap(this.convertDocumentArrayToMap(output.sessionExercises));
-        }
-      }
-    });
+    super('sessionExercises', 'sessionExerciseMap');
+  }
+
+  override handleApiOutput(
+    output: ProjectWorkoutPrimaryOutput,
+    input: ProjectWorkoutPrimaryEndpointOptions
+  ): void {
+    this.applyApiGetOutput(output.sessionExercises, input.get?.sessionExercises, output.syncDate);
   }
 
   /**

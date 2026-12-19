@@ -380,7 +380,7 @@ describe('DocumentMapStoreService', () => {
 
       await service.hydrate();
 
-      expect(service.getInitialDataGetOptions()).toEqual({
+      expect(service.getRefreshGetOptions()).toEqual({
         [testKey]: { updatedAfter: lastSyncDate }
       });
     });
@@ -401,24 +401,24 @@ describe('DocumentMapStoreService', () => {
     });
   });
 
-  describe('getInitialDataGetOptions', () => {
+  describe('getRefreshGetOptions', () => {
     const dayMs = 24 * 60 * 60 * 1000;
 
     it('should get all documents before any sync', () => {
-      expect(service.getInitialDataGetOptions()).toEqual({ [testKey]: { all: true } });
+      expect(service.getRefreshGetOptions()).toEqual({ [testKey]: { all: true } });
     });
 
     it('should get only changed documents when the lastSyncDate is inside the window', () => {
       const syncDate = new Date(Date.now() - 30 * dayMs);
       service.setMap({}, syncDate);
 
-      expect(service.getInitialDataGetOptions()).toEqual({ [testKey]: { updatedAfter: syncDate } });
+      expect(service.getRefreshGetOptions()).toEqual({ [testKey]: { updatedAfter: syncDate } });
     });
 
     it('should get all documents when the lastSyncDate is outside the window', () => {
       service.setMap({}, new Date(Date.now() - 89 * dayMs));
 
-      expect(service.getInitialDataGetOptions()).toEqual({ [testKey]: { all: true } });
+      expect(service.getRefreshGetOptions()).toEqual({ [testKey]: { all: true } });
     });
   });
 
@@ -475,7 +475,7 @@ describe('DocumentMapStoreService', () => {
         map: { [set._id]: set },
         lastSyncDate: syncDate
       });
-      expect(service.getInitialDataGetOptions()).toEqual({ sets: { updatedAfter: syncDate } });
+      expect(service.getRefreshGetOptions()).toEqual({ sets: { updatedAfter: syncDate } });
     });
   });
 
@@ -485,7 +485,7 @@ describe('DocumentMapStoreService', () => {
 
       service.setMap({ [doc2._id]: doc2 });
 
-      expect(service.getInitialDataGetOptions()).toEqual({ [testKey]: { all: true } });
+      expect(service.getRefreshGetOptions()).toEqual({ [testKey]: { all: true } });
     });
 
     it('should persist the map together with the given lastSyncDate', () => {
@@ -497,7 +497,7 @@ describe('DocumentMapStoreService', () => {
         map: { [doc1._id]: doc1 },
         lastSyncDate
       });
-      expect(service.getInitialDataGetOptions()).toEqual({
+      expect(service.getRefreshGetOptions()).toEqual({
         [testKey]: { updatedAfter: lastSyncDate }
       });
     });

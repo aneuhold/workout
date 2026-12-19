@@ -21,7 +21,7 @@ describe('Unit Tests', () => {
       muscleGroupMapService.setVolumeCTOs([]);
       await LocalData.setDocumentMap(
         LocalData.storedKeyNames.muscleGroupVolumeCTOMap,
-        cachedCTOMap ?? {}
+        cachedCTOMap ?? { map: {} }
       );
 
       await muscleGroupMapService.hydrate();
@@ -32,11 +32,13 @@ describe('Unit Tests', () => {
 
     it('should report the cache complete only when the muscle group map and volume CTO map are cached', async () => {
       await LocalData.clearWorkoutDocuments();
-      await LocalData.setDocumentMap(LocalData.storedKeyNames.muscleGroupMap, {});
+      await LocalData.setDocumentMap(LocalData.storedKeyNames.muscleGroupMap, { map: {} });
 
       expect(await muscleGroupMapService.hydrate()).toBe(false);
 
-      await LocalData.setDocumentMap(LocalData.storedKeyNames.muscleGroupVolumeCTOMap, {});
+      await LocalData.setDocumentMap(LocalData.storedKeyNames.muscleGroupVolumeCTOMap, {
+        map: {}
+      });
 
       expect(await muscleGroupMapService.hydrate()).toBe(true);
     });

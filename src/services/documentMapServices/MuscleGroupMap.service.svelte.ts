@@ -1,4 +1,8 @@
 import type {
+  ProjectWorkoutPrimaryEndpointOptions,
+  ProjectWorkoutPrimaryOutput
+} from '@aneuhold/core-ts-api-lib';
+import type {
   DocumentMap,
   WorkoutExerciseCTO,
   WorkoutMuscleGroup,
@@ -21,22 +25,17 @@ class MuscleGroupDocumentMapService extends DocumentMapStoreService<WorkoutMuscl
   );
 
   constructor() {
-    super({
-      workoutApiInsertKey: 'muscleGroups',
-      persistToLocalData: (map) => {
-        void LocalData.setDocumentMap(LocalData.storedKeyNames.muscleGroupMap, map);
-      },
-      loadFromLocalData: () =>
-        LocalData.getDocumentMap<WorkoutMuscleGroup>(LocalData.storedKeyNames.muscleGroupMap),
-      handleApiOutput: (output, input) => {
-        if (output.muscleGroups && input.get?.muscleGroups?.all) {
-          this.setMap(this.convertDocumentArrayToMap(output.muscleGroups));
-        }
-        if (output.muscleGroupVolumeCTOs && input.get?.muscleGroupVolumeCTOs?.all) {
-          this.setVolumeCTOs(output.muscleGroupVolumeCTOs);
-        }
-      }
-    });
+    super('muscleGroups', 'muscleGroupMap');
+  }
+
+  override handleApiOutput(
+    output: ProjectWorkoutPrimaryOutput,
+    input: ProjectWorkoutPrimaryEndpointOptions
+  ): void {
+    this.applyApiGetOutput(output.muscleGroups, input.get?.muscleGroups, output.syncDate);
+    if (output.muscleGroupVolumeCTOs && input.get?.muscleGroupVolumeCTOs?.all) {
+      this.setVolumeCTOs(output.muscleGroupVolumeCTOs);
+    }
   }
 
   override async hydrate(): Promise<boolean> {
@@ -47,8 +46,12 @@ class MuscleGroupDocumentMapService extends DocumentMapStoreService<WorkoutMuscl
       )
     ]);
     if (!cachedVolumeCTOMap) return false;
-    this.#volumeCTOMapState = cachedVolumeCTOMap;
+    this.#volumeCTOMapState = cachedVolumeCTOMap.map;
     return muscleGroupMapCached;
+  }
+
+  override getRefreshGetOptions(): NonNullable<ProjectWorkoutPrimaryEndpointOptions['get']> {
+    return { ...super.getRefreshGetOptions(), muscleGroupVolumeCTOs: { all: true } };
   }
 
   /**
@@ -78,10 +81,9 @@ class MuscleGroupDocumentMapService extends DocumentMapStoreService<WorkoutMuscl
    */
   setVolumeCTOs(ctos: WorkoutMuscleGroupVolumeCTO[]): void {
     this.#volumeCTOMapState = this.convertDocumentArrayToMap(ctos);
-    void LocalData.setDocumentMap(
-      LocalData.storedKeyNames.muscleGroupVolumeCTOMap,
-      this.#volumeCTOMapState
-    );
+    void LocalData.setDocumentMap(LocalData.storedKeyNames.muscleGroupVolumeCTOMap, {
+      map: this.#volumeCTOMapState
+    });
   }
 
   /**
