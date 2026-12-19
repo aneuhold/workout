@@ -13,13 +13,17 @@ import workoutAPIQueueService from './WorkoutAPIQueue.service';
 export default class WorkoutAPIService {
   static readonly #log = LoggingService.createLogger('WorkoutAPIService.ts');
 
-  static readonly #secondsToWaitBeforeFetchingInitialData = 10;
+  static readonly #secondsToWaitBeforeRefreshing = 10;
 
-  static lastInitialDataFetchTime: number | null = null;
+  static #lastRefreshTime: number | null = null;
   /**
    * Determines if the initial hydration performance marker has been set yet.
    */
   static #initialHydrationMarked = false;
+  /**
+   * Whether a refresh was queued. The next get output will set this back to false.
+   */
+  static #pendingRefresh = false;
   /**
    * The document map services that handle API output, in the order in which
    * they are executed.
@@ -29,17 +33,18 @@ export default class WorkoutAPIService {
   static {
     workoutAPIQueueService.setGetOutputHandler((output, input) => {
       this.#handleOutput(output, input);
-      if (!this.#initialHydrationMarked && input.get?.mesocycles?.all) {
+      if (this.#pendingRefresh && !this.#initialHydrationMarked) {
         this.#initialHydrationMarked = true;
         performance.mark(PerfMark.HydrationNetworkComplete);
         workoutDataReady.set(true);
       }
+      this.#pendingRefresh = false;
     });
   }
 
   /**
    * Loads any persisted queue from `LocalData` without sending it. The
-   * initial data fetch after login sends it. Call once at app boot, after
+   * refresh after login sends it. Call once at app boot, after
    * `LocalData.init()`.
    */
   static async hydrate(): Promise<void> {
@@ -81,73 +86,48 @@ export default class WorkoutAPIService {
   }
 
   /**
-   * Fetches the initial data if
-   * - the app is visible and wasn't before
-   * - the user is logged in
-   * - the last initial data fetch was more than {@link WorkoutAPIService.secondsToWaitBeforeFetchingInitialData}
-   * ago or it hasn't been fetched yet.
+   * Refreshes the data when the user is logged in and there has been no
+   * refresh in the last {@link WorkoutAPIService.#secondsToWaitBeforeRefreshing}
+   * seconds.
    */
-  static getInitialDataIfNeeded(): void {
+  static refreshDataIfNeeded(): void {
     if (!currentUser.get().accessToken) return;
-
-    if (!this.lastInitialDataFetchTime) {
-      this.getInitialData();
-    } else if (
-      this.lastInitialDataFetchTime <
-      Date.now() - WorkoutAPIService.#secondsToWaitBeforeFetchingInitialData * 1000
-    ) {
-      this.#log.info(
-        'Fetching initial data because it has been more than',
-        WorkoutAPIService.#secondsToWaitBeforeFetchingInitialData,
-        'seconds since the last fetch and the user reopened the app.'
-      );
-      this.getInitialData();
-    }
+    const cutoff = Date.now() - WorkoutAPIService.#secondsToWaitBeforeRefreshing * 1000;
+    if (this.#lastRefreshTime && this.#lastRefreshTime >= cutoff) return;
+    this.refreshData();
   }
 
   /**
-   * Gets initial data as if the user is just logging in.
+   * Gets the latest data from the backend and applies it to the stores.
+   * Each API output handler contributes its part of the get, so a document
+   * type that has synced before only gets what changed since. The first
+   * refresh applied after startup or {@link reset} marks the {@link workoutDataReady}.
    */
-  static getInitialDataForLogin(): void {
-    this.lastInitialDataFetchTime = null;
-    this.getInitialData();
-  }
-
-  /**
-   * Gets the initial data from the backend and sets the stores accordingly.
-   */
-  static getInitialData(): void {
-    this.#log.info('Getting initial data...');
-    this.lastInitialDataFetchTime = Date.now();
+  static refreshData(): void {
+    this.#log.info('Refreshing data...');
+    this.#lastRefreshTime = Date.now();
     void updateCheckService.checkForUpdate();
 
-    this.queryApi({
-      get: {
-        mesocycles: { all: true },
-        microcycles: { all: true },
-        sessions: { all: true },
-        sessionExercises: { all: true },
-        sets: { all: true },
-        exercises: { all: true },
-        exerciseCalibrations: { all: true },
-        exerciseCTOs: { all: true },
-        muscleGroups: { all: true },
-        equipmentTypes: { all: true },
-        muscleGroupVolumeCTOs: { all: true },
-        userConfig: true
-      }
-    });
+    const get = this.#apiOutputHandlers.reduce<
+      NonNullable<ProjectWorkoutPrimaryEndpointOptions['get']>
+    >(
+      (merged, documentMapStore) => ({ ...merged, ...documentMapStore.getRefreshGetOptions() }),
+      {}
+    );
+    this.#pendingRefresh = true;
+    this.queryApi({ get });
   }
 
   /**
    * Clears in-memory state and the persisted queue, and marks the workout
-   * data as not ready until the next initial data response. Call on logout so
+   * data as not ready until the next refresh response. Call on logout so
    * a different user signing in on the same device doesn't inherit the
    * previous session's queue or see its data.
    */
   static reset(): void {
-    this.lastInitialDataFetchTime = null;
+    this.#lastRefreshTime = null;
     this.#initialHydrationMarked = false;
+    this.#pendingRefresh = false;
     workoutDataReady.set(false);
     void workoutAPIQueueService.reset();
   }

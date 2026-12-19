@@ -226,7 +226,7 @@ class WorkoutAPIQueueService {
           errorCode === APIErrorCode.Unauthorized ||
           errorCode === APIErrorCode.InvalidRefreshToken
         ) {
-          // The initial fetch after login queues a get, which resumes the queue
+          // The refresh after login queues a get, which resumes the queue
           apiActivityService.setPending();
           return false;
         }

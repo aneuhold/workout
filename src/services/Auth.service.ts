@@ -122,7 +122,7 @@ class AuthService {
         accessToken: accessToken ?? null,
         refreshTokenString: refreshTokenString ?? null
       }));
-      WorkoutAPIService.refreshDataForLogin();
+      WorkoutAPIService.refreshData();
       loginState.set(LoginState.LoggedIn);
     } else if (!response.success) {
       loginState.set(LoginState.LoggedOut);
