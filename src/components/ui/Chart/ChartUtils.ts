@@ -1,7 +1,7 @@
 // This file comes directly from svelte-shadcn
 
 import type { Tooltip } from 'layerchart';
-import { type Component, type ComponentProps, getContext, setContext, type Snippet } from 'svelte';
+import { type Component, getContext, setContext } from 'svelte';
 
 export enum ChartTheme {
   Light = 'Light',
@@ -20,11 +20,7 @@ export type ChartConfig = {
   } & ({ color?: string; theme?: never } | { color?: never; theme: Record<ChartTheme, string> });
 };
 
-export type ExtractSnippetParams<T> = T extends Snippet<[infer P]> ? P : never;
-
-export type TooltipPayload = ExtractSnippetParams<
-  ComponentProps<typeof Tooltip.Root>['children']
->['payload'][number];
+export type TooltipPayload = Tooltip.TooltipSeries;
 
 function isRecord(value: unknown): value is { [key: string]: unknown } {
   return typeof value === 'object' && value !== null;
@@ -40,23 +36,18 @@ function getStringProp(obj: unknown, key: string): string | undefined {
 export function getPayloadConfigFromPayload(
   config: ChartConfig,
   payload: TooltipPayload,
-  key: string
+  key: string,
+  data?: unknown
 ) {
-  if (typeof payload !== 'object') return undefined;
-
-  const payloadPayload =
-    'payload' in payload && typeof payload.payload === 'object' && payload.payload !== null
-      ? payload.payload
-      : undefined;
-
   let configLabelKey: string = key;
 
   if (payload.key === key) {
     configLabelKey = payload.key;
-  } else if (payload.name === key) {
-    configLabelKey = payload.name;
+  } else if (payload.label === key) {
+    configLabelKey = payload.label;
   } else {
-    const nested = getStringProp(payload, key) ?? getStringProp(payloadPayload ?? {}, key);
+    const nested =
+      getStringProp(payload, key) ?? getStringProp(payload.config, key) ?? getStringProp(data, key);
     if (nested !== undefined) {
       configLabelKey = nested;
     }

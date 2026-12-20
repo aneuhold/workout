@@ -62,8 +62,9 @@
               <div class="flex items-center gap-2 flex-wrap">
                 <h3 class="text-sm font-semibold">{session.title}</h3>
                 {#if showSourceLabels && session.isFreeForm}
-                  <Badge variant="secondary" class="bg-free-form/20 text-free-form">Free Form</Badge
-                  >
+                  <Badge variant="secondary" class="bg-free-form/20 text-free-form">
+                    Free Form
+                  </Badge>
                 {/if}
                 {#if session.completed}
                   <Badge>Completed</Badge>
@@ -99,22 +100,22 @@
                       {#if hasPlan}
                         <div class="contents text-muted-foreground text-[0.65rem]">
                           <span></span>
-                          <span
-                            >plan: {set.plannedReps != null
+                          <span>
+                            plan: {set.plannedReps != null
                               ? stringFormatService.pluralize(set.plannedReps, 'rep')
-                              : '— reps'}</span
-                          >
+                              : '— reps'}
+                          </span>
                           <span>{set.plannedWeight ?? '—'} lb</span>
                           <span>{set.plannedRir != null ? `${set.plannedRir} RIR` : ''}</span>
                         </div>
                       {/if}
                     {:else if hasPlan}
                       <div class="contents text-muted-foreground">
-                        <span
-                          >{set.plannedReps != null
+                        <span>
+                          {set.plannedReps != null
                             ? stringFormatService.pluralize(set.plannedReps, 'rep')
-                            : '— reps'}</span
-                        >
+                            : '— reps'}
+                        </span>
                         <span>{set.plannedWeight ?? '—'} lb</span>
                         <span>{set.plannedRir != null ? `${set.plannedRir} RIR` : ''}</span>
                       </div>

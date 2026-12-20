@@ -38,8 +38,8 @@
   <CardContent class="flex flex-col gap-2">
     <span class="text-sm font-medium">{state.session.title}</span>
     <Progress value={percent} max={100} class="h-1.5" />
-    <span class="text-xs text-muted-foreground"
-      >{completed}/{stringFormatService.pluralize(totalSets, 'set')} completed</span
-    >
+    <span class="text-xs text-muted-foreground">
+      {completed}/{stringFormatService.pluralize(totalSets, 'set')} completed
+    </span>
   </CardContent>
 </Card>

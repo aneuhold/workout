@@ -28,7 +28,7 @@ class BundleReportHtmlService {
   .card .value { font-size: 20px; font-weight: 600; }
   .pages { font-size: 13px; }
   .pages > * { border-bottom: 1px solid var(--border); }
-  .row { display: grid; grid-template-columns: minmax(0, 1fr) repeat(4, 6.5rem) 7rem; gap: 8px; padding: 6px 8px; }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) repeat(4, 8rem) 7rem; gap: 8px; padding: 6px 8px; }
   .row.head { color: var(--muted); font-weight: 600; }
   summary.row { cursor: pointer; }
   summary.row:hover { background: var(--panel); }
@@ -39,18 +39,22 @@ class BundleReportHtmlService {
   details[open] > summary.row .page { list-style-type: disclosure-open; }
   .changes { padding: 0 8px 10px calc(8px + 1.2em); }
   .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .brotli { display: block; }
+  .brotli::before { content: 'brotli: '; color: var(--muted); }
   .grew { color: var(--grew); font-weight: 600; } .shrank { color: var(--shrank); font-weight: 600; } .same { color: var(--muted); }
   details ul { margin: 6px 0 0; padding-left: 18px; }
   .shell-changes { margin-top: 10px; }
-  iframe { width: 100%; height: 90vh; min-height: 900px; border: 1px solid var(--border); border-radius: 6px; }
+  iframe { display: block; width: 100%; height: 90vh; min-height: 900px; margin-top: 12px; border: 1px solid var(--border); border-radius: 6px; box-sizing: border-box; }
   `;
 
   /**
-   * Overrides the color variables bundle-stats defines on `:root` and `body`
-   * when the reader prefers a dark color scheme. bundle-stats has no dark
-   * theme of its own, and every color in its UI comes from these variables.
+   * Overrides variables bundle-stats defines on `:root` and `body`: its
+   * content width, so the treemap uses the full width of the window, and its
+   * colors when the reader prefers a dark color scheme. bundle-stats has no
+   * dark theme of its own, and every color in its UI comes from these variables.
    */
-  static readonly #bundleStatsDarkCss = `
+  static readonly #bundleStatsCss = `
+  :root body { --max-width: none; }
   @media (prefers-color-scheme: dark) {
     :root {
       color-scheme: dark;
@@ -117,7 +121,7 @@ class BundleReportHtmlService {
     ).length;
     const bundleStats = report.bundleStatsHtml.replace(
       '</head>',
-      () => `<style>${BundleReportHtmlService.#bundleStatsDarkCss}</style></head>`
+      () => `<style>${BundleReportHtmlService.#bundleStatsCss}</style></head>`
     );
     return `<!doctype html>
 <html lang="en">
@@ -129,10 +133,10 @@ class BundleReportHtmlService {
 </head>
 <body><main>
 <h1>Bundle size report</h1>
-<p>Sizes match the bundle-stats report at the bottom. A page's first load is the JS and CSS in the <code>modulepreload</code> and <code>stylesheet</code> links of its prerendered HTML. Code loaded later with <code>import()</code> isn't counted.</p>
+<p>Sizes match the bundle-stats report at the bottom. Brotli sizes estimate what the site sends over the wire: each JS and CSS file compressed with brotli, as Netlify serves it. A page's first load is the JS and CSS in the <code>modulepreload</code> and <code>stylesheet</code> links of its prerendered HTML. Code loaded later with <code>import()</code> isn't counted.</p>
 <div class="cards">
-${this.#card('App shell JS', appShell.base?.js, appShell.head?.js)}
-${this.#card('App shell CSS', appShell.base?.css, appShell.head?.css)}
+${this.#card('App shell JS', appShell, 'js')}
+${this.#card('App shell CSS', appShell, 'css')}
 <div class="card"><div class="label">Pages whose first load changed</div><div class="value">${changedPages} of ${pages.length}</div></div>
 </div>
 <div class="shell-changes"><strong>What changed in the app shell:</strong> ${shellChanges ? `<details><summary>${this.#fileCount(appShell.sourceChanges.length)}</summary>${shellChanges}</details>` : '<span class="same">nothing</span>'}</div>
@@ -141,22 +145,29 @@ ${this.#card('App shell CSS', appShell.base?.css, appShell.head?.css)}
 <p>Keep in mind that all the below are for first load. They may load more after the page loads if async is used.</p>
 ${this.#pagesTable(pages)}
 <h2>Whole bundle (bundle-stats)</h2>
-<p>"Initial" in this report means the app shell.</p>
+<p>"Initial" in this report means the app shell. Sizes here are uncompressed.</p>
+</main>
 <iframe title="bundle-stats report" srcdoc="${this.#escape(bundleStats)}"></iframe>
-</main></body>
+</body>
 </html>
 `;
   }
 
   /**
-   * Renders one summary number with its change.
+   * Renders the size of one file type with its change, then the same after
+   * brotli compression.
    *
    * @param label Card heading.
-   * @param base Size in the base build.
-   * @param head Size in the head build.
+   * @param files Files compared across the two builds.
+   * @param type File type to show.
    */
-  #card(label: string, base: number | undefined, head: number | undefined): string {
-    return `<div class="card"><div class="label">${label}</div><div class="value">${this.#bytes(head)}</div><div>was ${this.#bytes(base)} · ${this.#delta(base, head)}</div></div>`;
+  #card(
+    label: string,
+    files: BundleAnalysisPageComparison,
+    type: keyof BundleAnalysisLoadSize
+  ): string {
+    const { base, head, brotli } = files;
+    return `<div class="card"><div class="label">${label}</div><div class="value">${this.#bytes(head?.[type])}</div><div>was ${this.#bytes(base?.[type])} · ${this.#delta(base?.[type], head?.[type])}</div><div class="brotli">${this.#bytes(brotli.head?.[type])} · ${this.#delta(brotli.base?.[type], brotli.head?.[type])}</div></div>`;
   }
 
   /**
@@ -178,12 +189,15 @@ ${pages.map((page) => this.#row(page)).join('\n')}
    * @param page Loaded files in both builds.
    */
   #row(page: BundleAnalysisPageComparison): string {
+    const { base, head, brotli } = page;
     const total = (size?: BundleAnalysisLoadSize) => size && size.js + size.css;
+    const cell = (size: string, brotliSize: string) =>
+      `<span class="num">${size}<span class="brotli">${brotliSize}</span></span>`;
     const cells = `<span class="page"><code>${this.#escape(page.page)}</code></span>
-<span class="num">${this.#bytes(page.head?.js)}</span>
-<span class="num">${this.#bytes(page.head?.css)}</span>
-<span class="num">${this.#bytes(total(page.head))}</span>
-<span class="num">${this.#delta(total(page.base), total(page.head))}</span>
+${cell(this.#bytes(head?.js), this.#bytes(brotli.head?.js))}
+${cell(this.#bytes(head?.css), this.#bytes(brotli.head?.css))}
+${cell(this.#bytes(total(head)), this.#bytes(total(brotli.head)))}
+${cell(this.#delta(total(base), total(head)), this.#delta(total(brotli.base), total(brotli.head)))}
 <span class="num">${this.#fileCount(page.sourceChanges.length)}</span>`;
     const changes = this.#changes(page);
     return changes

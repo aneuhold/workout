@@ -98,8 +98,13 @@ class BundleComparisonReportService {
   ): BundleAnalysisPageComparison {
     return {
       page,
-      base: baseFiles && this.#loadSize(base, baseFiles),
-      head: headFiles && this.#loadSize(head, headFiles),
+      base: baseFiles && this.#loadSize(baseFiles, (file) => this.#fileSize(base, file)),
+      head: headFiles && this.#loadSize(headFiles, (file) => this.#fileSize(head, file)),
+      brotli: {
+        base:
+          baseFiles && this.#loadSize(baseFiles, (file) => base.snapshot.brotliSizes[file] ?? 0),
+        head: headFiles && this.#loadSize(headFiles, (file) => head.snapshot.brotliSizes[file] ?? 0)
+      },
       ...this.#fileChanges(base, baseFiles ?? [], head, headFiles ?? [])
     };
   }
@@ -107,14 +112,14 @@ class BundleComparisonReportService {
   /**
    * Adds up the size of a set of output files by type.
    *
-   * @param build Build the files belong to.
    * @param files Output paths.
+   * @param sizeOf Size of one output file.
    */
-  #loadSize(build: BundleAnalysisBuild, files: string[]): BundleAnalysisLoadSize {
+  #loadSize(files: string[], sizeOf: (file: string) => number): BundleAnalysisLoadSize {
     const sum = (extension: string) =>
       files
         .filter((file) => file.endsWith(extension))
-        .reduce((total, file) => total + this.#fileSize(build, file), 0);
+        .reduce((total, file) => total + sizeOf(file), 0);
     return { js: sum('.js'), css: sum('.css') };
   }
 
@@ -131,7 +136,7 @@ class BundleComparisonReportService {
   /**
    * Lists the output files of one page whose size differs between the builds,
    * split by whether their source code changed. File names change whenever
-   * content changes, so each file is matched by {@link #fileKey}. A file with
+   * content changes, so each head file is paired by {@link #counterpartKey}. A file with
    * no match counts as added or removed, so the changes always add up to the
    * page's change.
    *
@@ -146,24 +151,34 @@ class BundleComparisonReportService {
     head: BundleAnalysisBuild,
     headFiles: string[]
   ): Pick<BundleAnalysisPageComparison, 'sourceChanges' | 'importChanges'> {
-    const describe = (build: BundleAnalysisBuild, files: string[]) => {
+    const describe = (
+      build: BundleAnalysisBuild,
+      files: string[],
+      keyOf: (file: string, modules: { name: string }[]) => string
+    ) => {
       const sizes = new Map<string, number>();
       const labels = new Map<string, string>();
       const sources = new Map<string, string>();
+      const modulesByKey = new Map<string, Set<string>>();
       for (const file of files) {
         const modules = this.#chunkModules(build.stats, file);
-        let key = this.#fileKey(file, modules);
+        let key = keyOf(file, modules);
         if (sizes.has(key)) key = file;
         sizes.set(key, this.#fileSize(build, file));
         labels.set(key, this.#fileLabel(build.stats, file));
         if (modules.length > 0) {
           sources.set(key, modules.map(({ name, size }) => `${name} ${size}`).join('\n'));
+          modulesByKey.set(key, new Set(modules.map(({ name }) => name)));
         }
       }
-      return { sizes, labels, sources };
+      return { sizes, labels, sources, modulesByKey };
     };
-    const before = describe(base, baseFiles);
-    const after = describe(head, headFiles);
+    const before = describe(base, baseFiles, (file) => this.#fileKey(file));
+    const after = describe(
+      head,
+      headFiles,
+      (file, modules) => this.#counterpartKey(modules, before.modulesByKey) ?? this.#fileKey(file)
+    );
     const labels = new Map([...before.labels, ...after.labels]);
     const changes = this.#sizeChanges(before.sizes, after.sizes);
     const isImportChange = ({ name }: BundleAnalysisSizeChange) =>
@@ -179,16 +194,35 @@ class BundleComparisonReportService {
   }
 
   /**
-   * Identifies an output file across builds. A JS file is identified by the
-   * source modules in it, because shared chunks are named only by their
-   * content hash. A CSS file keeps its name apart from the hash.
+   * Identifies an output file by its path. A CSS file drops its content hash,
+   * so it keeps its name across builds.
    *
    * @param file Output path.
-   * @param modules Source modules bundled into the file.
    */
-  #fileKey(file: string, modules: { name: string }[]): string {
-    if (file.endsWith('.css')) return file.replace(BundleComparisonReportService.#cssHash, '');
-    return modules.length > 0 ? modules.map(({ name }) => name).join('\n') : file;
+  #fileKey(file: string): string {
+    return file.endsWith('.css') ? file.replace(BundleComparisonReportService.#cssHash, '') : file;
+  }
+
+  /**
+   * Finds the key of the base file whose source modules are most like a head
+   * file's, scored by the share of their combined modules they have in common.
+   * This pairs a file with its counterpart even when its content hash or some
+   * of its modules changed.
+   *
+   * @param modules Source modules bundled into the head file.
+   * @param modulesByKey Source modules of each base file.
+   */
+  #counterpartKey(
+    modules: { name: string }[],
+    modulesByKey: Map<string, Set<string>>
+  ): string | undefined {
+    let best: { key: string; score: number } | undefined;
+    for (const [key, baseModules] of modulesByKey) {
+      const shared = modules.filter(({ name }) => baseModules.has(name)).length;
+      const score = shared / (modules.length + baseModules.size - shared);
+      if (shared > 0 && (!best || score > best.score)) best = { key, score };
+    }
+    return best?.key;
   }
 
   /**

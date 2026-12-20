@@ -95,13 +95,13 @@
             <div class="text-xs text-muted-foreground">
               <span>{stringFormatService.pluralize(exerciseCount, 'exercise')}</span>
               <span>·</span>
-              <span class="text-warning"
-                >{stringFormatService.pluralize(
+              <span class="text-warning">
+                {stringFormatService.pluralize(
                   exercisesNeedingReview,
                   'needs review',
                   'need review'
-                )}</span
-              >
+                )}
+              </span>
             </div>
           {:else if status === SessionStatus.Completed}
             <div class="flex items-center gap-2 text-xs text-muted-foreground">

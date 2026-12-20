@@ -77,7 +77,7 @@
       axis="x"
       {seriesLayout}
       legend={showLegend}
-      tooltip={false}
+      tooltipContext={false}
       series={[
         {
           key: 'desktop',

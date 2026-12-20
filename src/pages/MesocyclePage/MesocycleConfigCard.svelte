@@ -271,12 +271,12 @@
       <Select bind:value={cycleType} type="single" {disabled}>
         <SelectTrigger>{cycleTypeLabel}</SelectTrigger>
         <SelectContent>
-          <SelectItem value={CycleType.MuscleGain}
-            >{formatCycleType(CycleType.MuscleGain)}</SelectItem
-          >
-          <SelectItem value={CycleType.Resensitization}
-            >{formatCycleType(CycleType.Resensitization)}</SelectItem
-          >
+          <SelectItem value={CycleType.MuscleGain}>
+            {formatCycleType(CycleType.MuscleGain)}
+          </SelectItem>
+          <SelectItem value={CycleType.Resensitization}>
+            {formatCycleType(CycleType.Resensitization)}
+          </SelectItem>
           <SelectItem value={CycleType.Cut}>{formatCycleType(CycleType.Cut)}</SelectItem>
         </SelectContent>
       </Select>
