@@ -14,7 +14,7 @@
   import { IconPlus, IconSearch } from '@tabler/icons-svelte';
   import type { UUID } from 'crypto';
   import { SvelteSet } from 'svelte/reactivity';
-  import { goto, replaceState } from '$app/navigation';
+  import { goto } from '$app/navigation';
   import { calibrationFormDialog } from '$components/singletons/dialogs/SingletonCalibrationFormDialog/SingletonCalibrationFormDialog.svelte';
   import { deleteDialog } from '$components/singletons/dialogs/SingletonDeleteDialog/SingletonDeleteDialog.svelte';
   import { equipmentFormDialog } from '$components/singletons/dialogs/SingletonEquipmentFormDialog/SingletonEquipmentFormDialog.svelte';
@@ -71,7 +71,7 @@
   $effect(() => {
     const tab = activeTab;
     const params = tab === LibraryTab.All ? '' : `?tab=${tab}`;
-    replaceState(`/library${params}`, {});
+    goto(`/library${params}`, { shallow: true, replace: true });
   });
 
   let expandedIds = new SvelteSet<UUID>();

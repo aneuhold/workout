@@ -175,7 +175,7 @@
     if (isNew) {
       const doc = WorkoutExerciseSchema.parse(formData);
       exerciseMapService.createNewExercise(doc);
-      goto(`/exercise?exerciseId=${doc._id}`, { replaceState: true });
+      goto(`/exercise?exerciseId=${doc._id}`, { replace: true });
     } else if (exercise) {
       const parsed = WorkoutExerciseSchema.parse({ ...formData, _id: exercise._id });
       exerciseMapService.updateDoc(exercise._id, (doc) => {

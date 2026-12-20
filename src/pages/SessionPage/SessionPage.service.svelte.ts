@@ -484,7 +484,7 @@ class SessionPageService {
     sessionMapService.addDoc(draftSession);
     this.#draftSession = null;
     const planningParam = this.#planning ? '&planningMode=true' : '';
-    await goto(`/session?sessionId=${draftSession._id}${planningParam}`, { replaceState: true });
+    await goto(`/session?sessionId=${draftSession._id}${planningParam}`, { replace: true });
   }
 }
 

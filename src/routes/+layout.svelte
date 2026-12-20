@@ -14,7 +14,7 @@
   import '../globalStyles/global.css';
   import { ModeWatcher } from 'mode-watcher';
   import { onDestroy, onMount, type Snippet } from 'svelte';
-  import { browser } from '$app/environment';
+  import { browser } from '$app/env';
   import { onNavigate } from '$app/navigation';
   import { page } from '$app/state';
   import demoModeService from '$services/DemoModeService/DemoMode.service.svelte';
@@ -34,6 +34,8 @@
   let { children }: { children?: Snippet } = $props();
 
   onNavigate((navigation) => {
+    // Shallow routing (URL-only updates) doesn't change the page, so it skips the cross-fade
+    if (navigation.shallow) return;
     const transition = document.startViewTransition?.bind(document);
     if (!transition) return;
     return new Promise((resolve) => {

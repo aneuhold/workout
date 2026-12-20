@@ -46,8 +46,7 @@ A SvelteKit app (Svelte 5) using Tailwind CSS v4 and shadcn-svelte components, m
 
 - `package.json`: scripts, pnpm configuration
 - `README.md`: architecture notes, local development tips
-- `svelte.config.js`: adapter (static), path aliases (`$components`, `$stores`, `$services`, `$ui`)
-- `vite.config.ts`: Sentry integration, Tailwind, node polyfills for browser crypto, Vitest
+- `vite.config.ts`: SvelteKit plugin options (adapter (static), path aliases (`$components`, `$stores`, `$services`, `$ui`)), Sentry integration, Tailwind, node polyfills for browser crypto, Vitest
 - `src/globalStyles/global.css`: Tailwind v4 imports, CSS variables for theming (base-nova style)
 - `src/components/ui`: shadcn-svelte UI components (installed via CLI)
 - `src/stores`: Svelte stores (`writable`/`readable`/`derived` from `svelte/store`)

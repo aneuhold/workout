@@ -1,6 +1,6 @@
 import { APIService } from '@aneuhold/core-ts-api-lib';
 import { writable } from 'svelte/store';
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import appConfigService from '$services/AppConfigService/AppConfig.service';
 import LoggingService from '$services/LoggingService/Logging.service';
 import purchaseService from '$services/PurchaseService/Purchase.service';

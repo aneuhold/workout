@@ -1,5 +1,7 @@
 import { sentrySvelteKit } from '@sentry/sveltekit';
+import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
+import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import tailwindcss from '@tailwindcss/vite';
 import { fileURLToPath } from 'url';
 import { loadEnv, type UserConfig } from 'vite';
@@ -65,7 +67,36 @@ export const viteConfig: UserConfig = {
       }),
     tailwindcss(),
     browserSupportService.polyfillsPlugin(),
-    sveltekit(),
+    sveltekit({
+      // Consult https://kit.svelte.dev/docs/integrations#preprocessors
+      // for more information about preprocessors
+      preprocess: vitePreprocess({
+        script: true
+      }),
+      adapter: adapter({
+        pages: 'build',
+        assets: 'build',
+        fallback: 'app.html',
+        precompress: false
+      }),
+      // this will match a directory and its contents
+      // (`my-directory/x` resolves to `path/to/my-directory/x`)
+      // Prefix all of these with $ to avoid conflicts with built-in packages.
+      // Use a slash at the end if it doesn't automatically treat it like a
+      // directory (the built tsconfig doesn't have a dir/* alias)
+      alias: {
+        $routes: 'src/routes',
+        $components: 'src/components',
+        $ui: 'src/components/ui',
+        $util: 'src/util',
+        $actions: 'src/actions',
+        $stores: 'src/stores',
+        $services: 'src/services',
+        $pages: 'src/pages',
+        $storybook: '.storybook/',
+        $testUtils: 'testUtils/'
+      }
+    }),
     // Added so that certain node packages work in the browser. The below
     // 3 are needed specifically for crypto it seems.
     nodePolyfills({
