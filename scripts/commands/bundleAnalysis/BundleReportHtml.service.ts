@@ -28,7 +28,7 @@ class BundleReportHtmlService {
   .card .value { font-size: 20px; font-weight: 600; }
   .pages { font-size: 13px; }
   .pages > * { border-bottom: 1px solid var(--border); }
-  .row { display: grid; grid-template-columns: minmax(0, 1fr) repeat(5, 6.5rem) 7rem; gap: 8px; padding: 6px 8px; }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) repeat(4, 8rem) 7rem; gap: 8px; padding: 6px 8px; }
   .row.head { color: var(--muted); font-weight: 600; }
   summary.row { cursor: pointer; }
   summary.row:hover { background: var(--panel); }
@@ -39,6 +39,8 @@ class BundleReportHtmlService {
   details[open] > summary.row .page { list-style-type: disclosure-open; }
   .changes { padding: 0 8px 10px calc(8px + 1.2em); }
   .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .brotli { display: block; }
+  .brotli::before { content: 'brotli: '; color: var(--muted); }
   .grew { color: var(--grew); font-weight: 600; } .shrank { color: var(--shrank); font-weight: 600; } .same { color: var(--muted); }
   details ul { margin: 6px 0 0; padding-left: 18px; }
   .shell-changes { margin-top: 10px; }
@@ -165,7 +167,7 @@ ${this.#pagesTable(pages)}
     type: keyof BundleAnalysisLoadSize
   ): string {
     const { base, head, brotli } = files;
-    return `<div class="card"><div class="label">${label}</div><div class="value">${this.#bytes(head?.[type])}</div><div>was ${this.#bytes(base?.[type])} · ${this.#delta(base?.[type], head?.[type])}</div><div>brotli ${this.#bytes(brotli.head?.[type])} · ${this.#delta(brotli.base?.[type], brotli.head?.[type])}</div></div>`;
+    return `<div class="card"><div class="label">${label}</div><div class="value">${this.#bytes(head?.[type])}</div><div>was ${this.#bytes(base?.[type])} · ${this.#delta(base?.[type], head?.[type])}</div><div class="brotli">${this.#bytes(brotli.head?.[type])} · ${this.#delta(brotli.base?.[type], brotli.head?.[type])}</div></div>`;
   }
 
   /**
@@ -176,7 +178,7 @@ ${this.#pagesTable(pages)}
    */
   #pagesTable(pages: BundleAnalysisPageComparison[]): string {
     return `<div class="pages">
-<div class="row head"><span>Page</span><span class="num">JS</span><span class="num">CSS</span><span class="num">Total</span><span class="num">Change</span><span class="num">Brotli change</span><span class="num">Changed files</span></div>
+<div class="row head"><span>Page</span><span class="num">JS</span><span class="num">CSS</span><span class="num">Total</span><span class="num">Change</span><span class="num">Changed files</span></div>
 ${pages.map((page) => this.#row(page)).join('\n')}
 </div>`;
   }
@@ -187,13 +189,15 @@ ${pages.map((page) => this.#row(page)).join('\n')}
    * @param page Loaded files in both builds.
    */
   #row(page: BundleAnalysisPageComparison): string {
+    const { base, head, brotli } = page;
     const total = (size?: BundleAnalysisLoadSize) => size && size.js + size.css;
+    const cell = (size: string, brotliSize: string) =>
+      `<span class="num">${size}<span class="brotli">${brotliSize}</span></span>`;
     const cells = `<span class="page"><code>${this.#escape(page.page)}</code></span>
-<span class="num">${this.#bytes(page.head?.js)}</span>
-<span class="num">${this.#bytes(page.head?.css)}</span>
-<span class="num">${this.#bytes(total(page.head))}</span>
-<span class="num">${this.#delta(total(page.base), total(page.head))}</span>
-<span class="num">${this.#delta(total(page.brotli.base), total(page.brotli.head))}</span>
+${cell(this.#bytes(head?.js), this.#bytes(brotli.head?.js))}
+${cell(this.#bytes(head?.css), this.#bytes(brotli.head?.css))}
+${cell(this.#bytes(total(head)), this.#bytes(total(brotli.head)))}
+${cell(this.#delta(total(base), total(head)), this.#delta(total(brotli.base), total(brotli.head)))}
 <span class="num">${this.#fileCount(page.sourceChanges.length)}</span>`;
     const changes = this.#changes(page);
     return changes
