@@ -131,9 +131,9 @@
       <span class="flex flex-col gap-0.5">
         Start Deload
         {#if hasInProgressSession}
-          <span class="text-xs text-muted-foreground"
-            >Cannot start deload while session is still in-progress</span
-          >
+          <span class="text-xs text-muted-foreground">
+            Cannot start deload while session is still in-progress
+          </span>
         {/if}
       </span>
     </DropdownMenuItem>

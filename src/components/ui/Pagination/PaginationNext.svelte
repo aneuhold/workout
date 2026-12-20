@@ -25,5 +25,5 @@
   {...restProps}
 >
   <span class="hidden sm:block">Next</span>
-  <IconChevronRight data-icon="inline-end" size={16} /></PaginationPrimitive.NextButton
->
+  <IconChevronRight data-icon="inline-end" size={16} />
+</PaginationPrimitive.NextButton>

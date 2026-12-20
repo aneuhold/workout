@@ -65,9 +65,9 @@
     {#if showTimerHighlight}
       <div class="flex items-center gap-1.5">
         <IconStopwatch size={18} stroke={1.5} />
-        <span class="font-mono text-sm"
-          >{stringFormatService.formatTime(timerService.remainingSeconds)}</span
-        >
+        <span class="font-mono text-sm">
+          {stringFormatService.formatTime(timerService.remainingSeconds)}
+        </span>
       </div>
     {/if}
 

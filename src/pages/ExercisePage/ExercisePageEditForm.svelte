@@ -341,18 +341,18 @@
     {#if formPrimary.size > 0 || formSecondary.size > 0}
       <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
         {#if formPrimary.size > 0}
-          <span
-            >Primary: {[...formPrimary]
+          <span>
+            Primary: {[...formPrimary]
               .map((id) => muscleGroupMapService.getMuscleGroupName(id))
-              .join(', ')}</span
-          >
+              .join(', ')}
+          </span>
         {/if}
         {#if formSecondary.size > 0}
-          <span
-            >Secondary: {[...formSecondary]
+          <span>
+            Secondary: {[...formSecondary]
               .map((id) => muscleGroupMapService.getMuscleGroupName(id))
-              .join(', ')}</span
-          >
+              .join(', ')}
+          </span>
         {/if}
       </div>
     {/if}

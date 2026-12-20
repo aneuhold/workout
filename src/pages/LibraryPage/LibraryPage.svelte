@@ -238,12 +238,12 @@
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
           <DropdownMenuItem onclick={handleAddExercise}>Exercise</DropdownMenuItem>
-          <DropdownMenuItem onclick={() => muscleGroupFormDialog.openNew()}
-            >Muscle Group</DropdownMenuItem
-          >
-          <DropdownMenuItem onclick={() => equipmentFormDialog.openNew()}
-            >Equipment</DropdownMenuItem
-          >
+          <DropdownMenuItem onclick={() => muscleGroupFormDialog.openNew()}>
+            Muscle Group
+          </DropdownMenuItem>
+          <DropdownMenuItem onclick={() => equipmentFormDialog.openNew()}>
+            Equipment
+          </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
     {:else}
@@ -267,9 +267,9 @@
     <TabsList class="w-full">
       <TabsTrigger value={LibraryTab.All}>All</TabsTrigger>
       <TabsTrigger value={LibraryTab.Exercise}>Exercises ({filteredExercises.length})</TabsTrigger>
-      <TabsTrigger value={LibraryTab.MuscleGroup}
-        >M.Groups ({filteredMuscleGroups.length})</TabsTrigger
-      >
+      <TabsTrigger value={LibraryTab.MuscleGroup}>
+        M.Groups ({filteredMuscleGroups.length})
+      </TabsTrigger>
       <TabsTrigger value={LibraryTab.Equipment}>Equip. ({filteredEquipment.length})</TabsTrigger>
     </TabsList>
 

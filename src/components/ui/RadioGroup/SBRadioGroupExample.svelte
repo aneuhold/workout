@@ -32,34 +32,34 @@
     <div class="flex items-center gap-2">
       <RadioGroupItem value="option-1" id="sb-complex-1" />
       <Label for="sb-complex-1" class="flex items-start flex-col gap-0.5">
-        <span class="flex items-center gap-1.5 font-medium"
-          ><IconFlame size={16} /> High Intensity</span
-        >
-        <span class="text-xs text-muted-foreground"
-          >Push sets closer to failure with heavier loads</span
-        >
+        <span class="flex items-center gap-1.5 font-medium">
+          <IconFlame size={16} /> High Intensity
+        </span>
+        <span class="text-xs text-muted-foreground">
+          Push sets closer to failure with heavier loads
+        </span>
       </Label>
     </div>
     <div class="flex items-center gap-2">
       <RadioGroupItem value="option-2" id="sb-complex-2" />
       <Label for="sb-complex-2" class="flex items-start flex-col gap-0.5">
-        <span class="flex items-center gap-1.5 font-medium"
-          ><IconTrophy size={16} /> Peak Performance</span
-        >
-        <span class="text-xs text-muted-foreground"
-          >Optimize for strength and progressive overload</span
-        >
+        <span class="flex items-center gap-1.5 font-medium">
+          <IconTrophy size={16} /> Peak Performance
+        </span>
+        <span class="text-xs text-muted-foreground">
+          Optimize for strength and progressive overload
+        </span>
       </Label>
     </div>
     <div class="flex items-center gap-2">
       <RadioGroupItem value="option-3" id="sb-complex-3" />
       <Label for="sb-complex-3" class="flex items-start flex-col gap-0.5">
-        <span class="flex items-center gap-1.5 font-medium"
-          ><IconMoon size={16} /> Recovery Focus</span
-        >
-        <span class="text-xs text-muted-foreground"
-          >Reduce volume and intensity for active recovery</span
-        >
+        <span class="flex items-center gap-1.5 font-medium">
+          <IconMoon size={16} /> Recovery Focus
+        </span>
+        <span class="text-xs text-muted-foreground">
+          Reduce volume and intensity for active recovery
+        </span>
       </Label>
     </div>
   </RadioGroup>

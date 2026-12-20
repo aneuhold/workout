@@ -259,12 +259,12 @@
           ? 'col-span-6'
           : 'col-span-8'} flex gap-3 text-xs text-muted-foreground"
     >
-      {#if lastSet?.actualWeight && lastSet.actualReps}<span
-          >Last: {lastSet.actualWeight}lb x {lastSet.actualReps}</span
-        >{/if}
-      {#if bestSet?.actualWeight && bestSet.actualReps}<span
-          >Best: {bestSet.actualWeight}lb x {bestSet.actualReps}</span
-        >{/if}
+      {#if lastSet?.actualWeight && lastSet.actualReps}<span>
+          Last: {lastSet.actualWeight}lb x {lastSet.actualReps}
+        </span>{/if}
+      {#if bestSet?.actualWeight && bestSet.actualReps}<span>
+          Best: {bestSet.actualWeight}lb x {bestSet.actualReps}
+        </span>{/if}
     </div>
   </div>
 {/if}

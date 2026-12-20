@@ -25,5 +25,5 @@
   {...restProps}
 >
   <IconChevronLeft data-icon="inline-start" size={16} />
-  <span class="hidden sm:block">Previous</span></PaginationPrimitive.PrevButton
->
+  <span class="hidden sm:block">Previous</span>
+</PaginationPrimitive.PrevButton>
