@@ -98,8 +98,13 @@ class BundleComparisonReportService {
   ): BundleAnalysisPageComparison {
     return {
       page,
-      base: baseFiles && this.#loadSize(base, baseFiles),
-      head: headFiles && this.#loadSize(head, headFiles),
+      base: baseFiles && this.#loadSize(baseFiles, (file) => this.#fileSize(base, file)),
+      head: headFiles && this.#loadSize(headFiles, (file) => this.#fileSize(head, file)),
+      brotli: {
+        base:
+          baseFiles && this.#loadSize(baseFiles, (file) => base.snapshot.brotliSizes[file] ?? 0),
+        head: headFiles && this.#loadSize(headFiles, (file) => head.snapshot.brotliSizes[file] ?? 0)
+      },
       ...this.#fileChanges(base, baseFiles ?? [], head, headFiles ?? [])
     };
   }
@@ -107,14 +112,14 @@ class BundleComparisonReportService {
   /**
    * Adds up the size of a set of output files by type.
    *
-   * @param build Build the files belong to.
    * @param files Output paths.
+   * @param sizeOf Size of one output file.
    */
-  #loadSize(build: BundleAnalysisBuild, files: string[]): BundleAnalysisLoadSize {
+  #loadSize(files: string[], sizeOf: (file: string) => number): BundleAnalysisLoadSize {
     const sum = (extension: string) =>
       files
         .filter((file) => file.endsWith(extension))
-        .reduce((total, file) => total + this.#fileSize(build, file), 0);
+        .reduce((total, file) => total + sizeOf(file), 0);
     return { js: sum('.js'), css: sum('.css') };
   }
 

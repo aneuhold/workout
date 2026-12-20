@@ -7,6 +7,8 @@ export type BundleAnalysisBuild = {
     pages: BundleAnalysisPageLoad[];
     /** Files every page loads: the SvelteKit runtime, the root layout, and their imports and CSS. */
     appShell: string[];
+    /** Size of each JS and CSS output file after brotli compression, by output path. */
+    brotliSizes: Record<string, number>;
   };
   /** Stats after the SvelteKit corrections. Asset sizes are sizes on disk. */
   stats: WebpackStatsFiltered;
@@ -25,6 +27,8 @@ export type BundleAnalysisPageComparison = {
   page: string;
   base?: BundleAnalysisLoadSize;
   head?: BundleAnalysisLoadSize;
+  /** The same sizes after brotli compression, which estimates what the site sends over the wire. */
+  brotli: { base?: BundleAnalysisLoadSize; head?: BundleAnalysisLoadSize };
   /** Output files whose source code changed, or that were added or removed, largest change first. */
   sourceChanges: BundleAnalysisSizeChange[];
   /**

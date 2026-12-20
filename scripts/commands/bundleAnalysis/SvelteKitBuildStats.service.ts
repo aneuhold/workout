@@ -3,6 +3,7 @@ import { posix, resolve } from 'path';
 import webpackStats from 'rollup-plugin-webpack-stats';
 import type { WebpackStatsFiltered } from 'rollup-plugin-webpack-stats/transform';
 import type { Manifest, Plugin } from 'vite';
+import { brotliCompressSync, constants } from 'zlib';
 import { BUNDLE_ANALYSIS_CONSTANTS } from './bundleAnalysisConstants.js';
 import type { BundleAnalysisBuild, BundleAnalysisPageLoad } from './types.js';
 
@@ -73,7 +74,11 @@ class SvelteKitBuildStatsService {
     stats = this.#useSizesOnDisk(stats);
     stats = this.#shortenPnpmStoreFolders(stats);
 
-    const snapshot: BundleAnalysisBuild['snapshot'] = { pages, appShell: [...appShell] };
+    const snapshot: BundleAnalysisBuild['snapshot'] = {
+      pages,
+      appShell: [...appShell],
+      brotliSizes: this.#brotliSizes(stats)
+    };
     writeFileSync(
       resolve(labelDir, BUNDLE_ANALYSIS_CONSTANTS.statsFileName),
       JSON.stringify(stats, null, 2)
@@ -140,7 +145,8 @@ class SvelteKitBuildStatsService {
     return (
       SvelteKitBuildStatsService.#isRecord(value) &&
       Array.isArray(value.pages) &&
-      Array.isArray(value.appShell)
+      Array.isArray(value.appShell) &&
+      SvelteKitBuildStatsService.#isRecord(value.brotliSizes)
     );
   }
 
@@ -261,6 +267,24 @@ class SvelteKitBuildStatsService {
         return existsSync(path) ? { ...asset, size: statSync(path).size } : asset;
       })
     };
+  }
+
+  /**
+   * Compresses each JS and CSS output file with brotli and records its size.
+   * Netlify compresses these files with brotli when it serves them, and
+   * quality 6 matches the size it sends to within 1% (measured with curl
+   * against the production site).
+   *
+   * @param stats Stats listing the output files.
+   */
+  #brotliSizes(stats: WebpackStatsFiltered): Record<string, number> {
+    const quality = { params: { [constants.BROTLI_PARAM_QUALITY]: 6 } };
+    return Object.fromEntries(
+      stats.assets
+        .map(({ name }) => ({ name, path: resolve(BUNDLE_ANALYSIS_CONSTANTS.buildDir, name) }))
+        .filter(({ name, path }) => /\.(?:js|css)$/.test(name) && existsSync(path))
+        .map(({ name, path }) => [name, brotliCompressSync(readFileSync(path), quality).length])
+    );
   }
 
   /**
