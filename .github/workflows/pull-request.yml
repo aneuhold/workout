@@ -143,6 +143,7 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '21'
+          cache: 'gradle'
 
       - name: Bundle the signed release
         if: steps.version.outputs.changed == 'true'
