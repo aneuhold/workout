@@ -5,6 +5,7 @@ import { fileURLToPath } from 'url';
 import { loadEnv, type UserConfig } from 'vite';
 import { nodePolyfills } from 'vite-plugin-node-polyfills';
 import { defineConfig, mergeConfig } from 'vitest/config';
+import svelteKitBuildStatsService from './scripts/commands/bundleAnalysis/SvelteKitBuildStats.service.js';
 import browserSupportService from './scripts/services/BrowserSupport.service.js';
 
 // Setup the environment file if it exists. Update the list of prefixes as needed to be used either
@@ -75,7 +76,8 @@ export const viteConfig: UserConfig = {
       // This needs to be true for web environments, because we use process.env in the web
       // environment.
       globals: { process: !process.env.VITEST }
-    })
+    }),
+    svelteKitBuildStatsService.clientStatsPlugin()
   ],
   build: {
     target: browserSupportService.buildTarget

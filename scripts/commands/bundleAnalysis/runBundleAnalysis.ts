@@ -10,8 +10,8 @@ const isCompare = process.argv.includes('--compare');
 const { labelDir, statsFileName, tempDir } = BUNDLE_ANALYSIS_CONSTANTS;
 
 if (isCompare) {
-  const base = labelDir('before');
-  const head = labelDir('after');
+  const base = labelDir('main');
+  const head = labelDir('pr');
   // bundle-stats treats the first file as the current build and the rest as baselines.
   scriptCLIService.run(
     `pnpm exec bundle-stats --no-compare --html --out-dir ${tempDir} ${head}/${statsFileName} ${base}/${statsFileName}`,
@@ -19,15 +19,11 @@ if (isCompare) {
   );
   bundleComparisonReportService.writeReport(base, head);
 } else if (labelArg) {
-  scriptCLIService.run(
-    'pnpm exec vite build -c scripts/commands/bundleAnalysis/vite.bundleAnalysis.config.ts',
-    PROJECT_ROOT
-  );
   mkdirSync(labelDir(labelArg), { recursive: true });
   svelteKitBuildStatsService.recordBuild(labelDir(labelArg));
 } else {
   console.error(
-    'Pass --label=<name> to analyze the current build, or --compare to build the report.'
+    'Pass --label=main or --label=pr to record the current build, or --compare to write the report.'
   );
   process.exit(1);
 }

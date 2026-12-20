@@ -17,7 +17,7 @@ export const BUNDLE_ANALYSIS_CONSTANTS = {
   /** Vite manifest of the client build. */
   viteManifestPath: resolve(PROJECT_ROOT, '.svelte-kit/output/client/.vite/manifest.json'),
   /** Stats of the latest build as `rollup-plugin-webpack-stats` writes them, before the SvelteKit corrections. */
-  pluginStatsPath: resolve(tempDir, 'webpack-stats.plugin.json'),
+  pluginStatsPath: resolve(PROJECT_ROOT, '.svelte-kit/webpack-stats.plugin.json'),
   /** Corrected stats that bundle-stats reads. */
   statsFileName: 'webpack-stats.json',
   /** What each prerendered page loads up front. */

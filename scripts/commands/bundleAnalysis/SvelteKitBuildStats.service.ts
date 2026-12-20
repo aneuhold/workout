@@ -1,7 +1,8 @@
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'fs';
 import { posix, resolve } from 'path';
+import webpackStats from 'rollup-plugin-webpack-stats';
 import type { WebpackStatsFiltered } from 'rollup-plugin-webpack-stats/transform';
-import type { Manifest } from 'vite';
+import type { Manifest, Plugin } from 'vite';
 import { BUNDLE_ANALYSIS_CONSTANTS } from './bundleAnalysisConstants.js';
 import type { BundleAnalysisBuild, BundleAnalysisPageLoad } from './types.js';
 
@@ -23,9 +24,25 @@ class SvelteKitBuildStatsService {
   static readonly #linkTag = /<link\b[^>]*>/g;
 
   /**
-   * Reads the current build output and writes the corrected stats and the
-   * build snapshot into a label's folder. Run right after the build, before
-   * another build replaces its output.
+   * Vite plugin that writes webpack-format stats of the client build for
+   * {@link recordBuild}. SvelteKit also runs a server build, which the static
+   * adapter never ships to the browser, so the plugin skips it.
+   */
+  clientStatsPlugin(): Plugin {
+    // Typed by name only: the plugin's hook types are written against Rollup
+    // rather than Vite's bundler, so the full object isn't assignable to `Plugin`.
+    const plugin: { name: string } = webpackStats({
+      fileName: BUNDLE_ANALYSIS_CONSTANTS.pluginStatsPath
+    });
+    return {
+      ...plugin,
+      applyToEnvironment: (environment) => environment.config.consumer === 'client'
+    };
+  }
+
+  /**
+   * Reads the build in `build/` and `.svelte-kit/` and writes the corrected
+   * stats and the build snapshot into a label's folder.
    *
    * @param labelDir Folder holding the analysis outputs for one label.
    */
