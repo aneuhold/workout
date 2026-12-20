@@ -14,8 +14,8 @@
 <script lang="ts" module>
   import { WorkoutDeloadSeverity, WorkoutDeloadTriggerRule } from '@aneuhold/core-ts-db-lib';
   import type { UUID } from 'crypto';
-  import mesocycleMapService from '$services/documentMapServices/MesocycleMap.service.svelte';
-  import microcycleMapService from '$services/documentMapServices/MicrocycleMap.service.svelte';
+  import mesocycleMapService from '$services/documentMapServices/MesocycleMapService/MesocycleMap.service.svelte';
+  import microcycleMapService from '$services/documentMapServices/MicrocycleMapService/MicrocycleMap.service.svelte';
 
   type DeloadChoice = 'now' | 'scheduled';
 

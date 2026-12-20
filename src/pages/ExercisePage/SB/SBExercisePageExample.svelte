@@ -2,10 +2,10 @@
   import { type DocumentMap, type WorkoutExerciseCalibration } from '@aneuhold/core-ts-db-lib';
   import type { UUID } from 'crypto';
   import { untrack } from 'svelte';
-  import exerciseCalibrationMapService from '$services/documentMapServices/ExerciseCalibrationMap.service.svelte';
-  import exerciseMapServiceMock from '$services/documentMapServices/ExerciseMap.service.mock';
-  import exerciseMapService from '$services/documentMapServices/ExerciseMap.service.svelte';
-  import mesocycleMapServiceMock from '$services/documentMapServices/MesocycleMap.service.mock';
+  import exerciseCalibrationMapService from '$services/documentMapServices/ExerciseCalibrationMapService/ExerciseCalibrationMap.service.svelte';
+  import exerciseMapServiceMock from '$services/documentMapServices/ExerciseMapService/ExerciseMap.service.mock';
+  import exerciseMapService from '$services/documentMapServices/ExerciseMapService/ExerciseMap.service.svelte';
+  import mesocycleMapServiceMock from '$services/documentMapServices/MesocycleMapService/MesocycleMap.service.mock';
   import MockDataService from '$services/MockDataService/MockData.service';
   import ExercisePage from '../ExercisePage.svelte';
 

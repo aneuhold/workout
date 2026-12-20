@@ -30,6 +30,37 @@ export default class MockAPIBackend implements IAPIBackend {
   )[] = [];
   #sentWorkoutApiRequests: ProjectWorkoutPrimaryEndpointOptions[] = [];
 
+  /**
+   * Creates a successful workout response. Its `syncDate` is the current time
+   * unless `data` sets one.
+   *
+   * @param data The output of the request
+   */
+  static createWorkoutApiSuccessResponse(
+    data: Partial<ProjectWorkoutPrimaryOutput> = {}
+  ): APIResponse<ProjectWorkoutPrimaryOutput> {
+    return MockAPIBackend.#createSuccessResponse({ syncDate: new Date(), ...data });
+  }
+
+  /**
+   * Creates a failed workout response.
+   *
+   * @param errorCode The failure the response names
+   * @param statusCode The HTTP status the response is sent with
+   */
+  static createWorkoutApiFailureResponse(
+    errorCode: APIErrorCode,
+    statusCode: number
+  ): APIResponse<ProjectWorkoutPrimaryOutput> {
+    return {
+      success: false,
+      errors: ['Request failed'],
+      data: { syncDate: new Date() },
+      statusCode,
+      errorCode
+    };
+  }
+
   authValidateUser(): Promise<APIResponse<AuthValidateUserOutput>> {
     return this.#createResolvedSuccessResponse({});
   }
@@ -85,46 +116,6 @@ export default class MockAPIBackend implements IAPIBackend {
   }
 
   /**
-   * Creates a successful workout response. Its `syncDate` is the current time
-   * unless `data` sets one.
-   *
-   * @param data The output of the request
-   */
-  static createWorkoutApiSuccessResponse(
-    data: Partial<ProjectWorkoutPrimaryOutput> = {}
-  ): APIResponse<ProjectWorkoutPrimaryOutput> {
-    return MockAPIBackend.#createSuccessResponse({ syncDate: new Date(), ...data });
-  }
-
-  /**
-   * Creates a failed workout response.
-   *
-   * @param errorCode The failure the response names
-   * @param statusCode The HTTP status the response is sent with
-   */
-  static createWorkoutApiFailureResponse(
-    errorCode: APIErrorCode,
-    statusCode: number
-  ): APIResponse<ProjectWorkoutPrimaryOutput> {
-    return {
-      success: false,
-      errors: ['Request failed'],
-      data: { syncDate: new Date() },
-      statusCode,
-      errorCode
-    };
-  }
-
-  /**
-   * Creates a successful response carrying `data`.
-   *
-   * @param data The payload of the response
-   */
-  static #createSuccessResponse<TData>(data: TData): APIResponse<TData> {
-    return { success: true, errors: [], data, statusCode: 200 };
-  }
-
-  /**
    * The options of every workout request, in the order they were sent.
    */
   get sentWorkoutApiRequests(): readonly ProjectWorkoutPrimaryEndpointOptions[] {
@@ -150,7 +141,16 @@ export default class MockAPIBackend implements IAPIBackend {
   }
 
   /**
-   * Returns a successful response carrying `data`.
+   * Creates a successful response carrying `data`.
+   *
+   * @param data The payload of the response
+   */
+  static #createSuccessResponse<TData>(data: TData): APIResponse<TData> {
+    return { success: true, errors: [], data, statusCode: 200 };
+  }
+
+  /**
+   * Resolves a successful response carrying `data`.
    *
    * @param data The payload of the response
    */

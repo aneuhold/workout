@@ -22,10 +22,10 @@ import DocumentMapStoreService from '$services/DocumentMapStoreService/DocumentM
 import WorkoutAPIService from '$services/WorkoutAPIService/WorkoutAPI.service';
 import { currentUser } from '$stores/local/currentUser/currentUser';
 import { ctoGet } from '$util/ctoGet';
-import exerciseCalibrationMapService from './ExerciseCalibrationMap.service.svelte';
-import exerciseMapService from './ExerciseMap.service.svelte';
-import sessionExerciseMapService from './SessionExerciseMap.service.svelte';
-import setMapService from './SetMap.service.svelte';
+import exerciseCalibrationMapService from '../ExerciseCalibrationMapService/ExerciseCalibrationMap.service.svelte';
+import exerciseMapService from '../ExerciseMapService/ExerciseMap.service.svelte';
+import sessionExerciseMapService from '../SessionExerciseMapService/SessionExerciseMap.service.svelte';
+import setMapService from '../SetMapService/SetMap.service.svelte';
 
 class SessionDocumentMapService extends DocumentMapStoreService<WorkoutSession> {
   /**

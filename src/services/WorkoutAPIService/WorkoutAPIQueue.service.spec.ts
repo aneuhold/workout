@@ -16,11 +16,10 @@ import {
   type MockInstance,
   vi
 } from 'vitest';
-import apiActivityService, {
-  ApiActivityState
-} from '$services/ApiActivityService/ApiActivity.service.svelte';
-import setMapServiceMock from '$services/documentMapServices/SetMap.service.mock';
-import setMapService from '$services/documentMapServices/SetMap.service.svelte';
+import apiActivityService from '$services/ApiActivityService/ApiActivity.service.svelte';
+import { ApiActivityState } from '$services/ApiActivityService/types';
+import setMapServiceMock from '$services/documentMapServices/SetMapService/SetMap.service.mock';
+import setMapService from '$services/documentMapServices/SetMapService/SetMap.service.svelte';
 import MockAPIBackend from '$services/MockBackendService/MockAPIBackend';
 import { currentUser } from '$stores/local/currentUser/currentUser';
 import { ctoGet } from '$util/ctoGet';

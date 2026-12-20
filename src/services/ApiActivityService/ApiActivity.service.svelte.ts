@@ -1,11 +1,4 @@
-export enum ApiActivityState {
-  Idle = 'idle',
-  Syncing = 'syncing',
-  Success = 'success',
-  Error = 'error',
-  Offline = 'offline',
-  Pending = 'pending'
-}
+import { ApiActivityState } from './types';
 
 /**
  * Singleton service that tracks the current state of API activity so the UI

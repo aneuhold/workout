@@ -1,19 +1,7 @@
 import { type WorkoutSet, WorkoutSetSchema } from '@aneuhold/core-ts-db-lib';
-import type { UUID } from 'crypto';
 import MockUsers from '$util/MockUsers';
+import type { AddMockSetInfo } from './SetMap.service.mock.types';
 import setMapService from './SetMap.service.svelte';
-
-export type AddMockSetInfo = {
-  workoutExerciseId: UUID;
-  workoutSessionId: UUID;
-  workoutSessionExerciseId: UUID;
-  plannedReps?: number;
-  plannedWeight?: number;
-  plannedRir?: number | null;
-  actualReps?: number;
-  actualWeight?: number;
-  rir?: number;
-};
 
 class SetMapServiceMock {
   reset(): void {

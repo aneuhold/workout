@@ -13,9 +13,9 @@
     WorkoutSetService
   } from '@aneuhold/core-ts-db-lib';
   import { IconExternalLink } from '@tabler/icons-svelte';
-  import exerciseMapService from '$services/documentMapServices/ExerciseMap.service.svelte';
-  import sessionExerciseMapService from '$services/documentMapServices/SessionExerciseMap.service.svelte';
-  import setMapService from '$services/documentMapServices/SetMap.service.svelte';
+  import exerciseMapService from '$services/documentMapServices/ExerciseMapService/ExerciseMap.service.svelte';
+  import sessionExerciseMapService from '$services/documentMapServices/SessionExerciseMapService/SessionExerciseMap.service.svelte';
+  import setMapService from '$services/documentMapServices/SetMapService/SetMap.service.svelte';
   import Button from '$ui/Button/Button.svelte';
   import Separator from '$ui/Separator/Separator.svelte';
   import { cn } from '$util/svelte-shadcn-util';

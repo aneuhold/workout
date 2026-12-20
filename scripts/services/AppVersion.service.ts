@@ -1,18 +1,8 @@
 import { readFileSync, writeFileSync } from 'fs';
 import { join } from 'path';
 import { PROJECT_ROOT } from '../constants/projectRoot';
+import type { AppVersion } from './AppVersion.service.types';
 import gitService from './Git.service';
-
-/**
- * The combined Android app version. `version` is the semver string, held in
- * `package.json` `version` and mirrored to `android/app/build.gradle`
- * `versionName`. `versionCode` is the integer Play orders uploads by, and lives
- * only in `build.gradle`.
- */
-type AppVersion = {
-  version: string;
-  versionCode: number;
-};
 
 /**
  * The authority on the app's version, which lives in `package.json` `version`

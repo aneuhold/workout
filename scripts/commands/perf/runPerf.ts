@@ -2,14 +2,14 @@ import { FileSystemService } from '@aneuhold/core-ts-lib/node';
 import { spawnSync } from 'child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'fs';
 import { extname, resolve } from 'path';
+import { PERF_TEST_CONSTANTS } from '$testUtils/perf/perfTestConstants';
 import {
-  type AggregatedMode,
-  type AggregatedResults,
-  PERF_TEST_CONSTANTS,
+  type PerfAggregatedMode,
+  type PerfAggregatedResults,
   PerfMode,
   type PerfResultsFile,
   type PerfSample
-} from '$testUtils/perfTestUtils';
+} from '$testUtils/perf/types';
 import { PerfMark } from '$util/perfMarks';
 
 /**
@@ -123,8 +123,8 @@ function runPlaywrightSuite(): void {
  * Reads every raw sample file the spec wrote and groups them by throttling
  * mode and metric name, computing the median per metric.
  */
-function aggregateRawSamples(): AggregatedResults {
-  const aggregated: AggregatedResults = {
+function aggregateRawSamples(): PerfAggregatedResults {
+  const aggregated: PerfAggregatedResults = {
     [PerfMode.Fast]: {},
     [PerfMode.Slow]: {}
   };
@@ -158,7 +158,7 @@ function aggregateRawSamples(): AggregatedResults {
  *
  * @param path Path to a {@link PerfResultsFile} on disk.
  */
-function readResultsFile(path: string): AggregatedResults {
+function readResultsFile(path: string): PerfAggregatedResults {
   if (!existsSync(path)) {
     return { [PerfMode.Fast]: {}, [PerfMode.Slow]: {} };
   }
@@ -173,7 +173,7 @@ function readResultsFile(path: string): AggregatedResults {
  * @param path Destination path.
  * @param results Aggregated medians to persist.
  */
-function writeResultsFile(path: string, results: AggregatedResults): void {
+function writeResultsFile(path: string, results: PerfAggregatedResults): void {
   const file: PerfResultsFile = { timestamp: new Date().toISOString(), results };
   mkdirSync(resolve(path, '..'), { recursive: true });
   writeFileSync(path, JSON.stringify(file, null, 2));
@@ -190,8 +190,8 @@ function writeResultsFile(path: string, results: AggregatedResults): void {
  * @param prevLabel Column header for `prev`.
  */
 function reportComparison(
-  current: AggregatedResults,
-  prev: AggregatedResults,
+  current: PerfAggregatedResults,
+  prev: PerfAggregatedResults,
   currentLabel = 'Current',
   prevLabel = 'Baseline'
 ): void {
@@ -217,8 +217,8 @@ function reportComparison(
  * @param prevLabel Column header for `prev`.
  */
 function renderComment(
-  current: AggregatedResults,
-  prev: AggregatedResults,
+  current: PerfAggregatedResults,
+  prev: PerfAggregatedResults,
   currentLabel: string,
   prevLabel: string
 ): string {
@@ -244,8 +244,8 @@ function renderComment(
 
 function renderTable(
   title: string,
-  current: AggregatedMode,
-  prev: AggregatedMode,
+  current: PerfAggregatedMode,
+  prev: PerfAggregatedMode,
   currentLabel: string,
   prevLabel: string
 ): string {
@@ -272,7 +272,7 @@ function renderTable(
  * @param current Aggregated results from this run.
  * @param prev Committed baseline to compare against.
  */
-function detectRegressions(current: AggregatedResults, prev: AggregatedResults): string[] {
+function detectRegressions(current: PerfAggregatedResults, prev: PerfAggregatedResults): string[] {
   const failures: string[] = [];
   for (const [name, metric] of Object.entries(current[PerfMode.Slow])) {
     if (!metric) continue;

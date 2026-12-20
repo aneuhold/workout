@@ -18,9 +18,9 @@
     IconTrash
   } from '@tabler/icons-svelte';
   import type { UUID } from 'crypto';
-  import equipmentTypeMapService from '$services/documentMapServices/EquipmentTypeMap.service.svelte';
-  import exerciseMapService from '$services/documentMapServices/ExerciseMap.service.svelte';
-  import muscleGroupMapService from '$services/documentMapServices/MuscleGroupMap.service.svelte';
+  import equipmentTypeMapService from '$services/documentMapServices/EquipmentTypeMapService/EquipmentTypeMap.service.svelte';
+  import exerciseMapService from '$services/documentMapServices/ExerciseMapService/ExerciseMap.service.svelte';
+  import muscleGroupMapService from '$services/documentMapServices/MuscleGroupMapService/MuscleGroupMap.service.svelte';
   import stringFormatService from '$services/StringFormat.service';
   import Alert from '$ui/Alert/Alert.svelte';
   import AlertDescription from '$ui/Alert/AlertDescription.svelte';

@@ -7,7 +7,7 @@ import { WorkoutSetSchema } from '@aneuhold/core-ts-db-lib';
 import type { UUID } from 'crypto';
 import DocumentMapStoreService from '$services/DocumentMapStoreService/DocumentMapStore.service.svelte';
 import WorkoutAPIService from '$services/WorkoutAPIService/WorkoutAPI.service';
-import setMapService from './SetMap.service.svelte';
+import setMapService from '../SetMapService/SetMap.service.svelte';
 
 class SessionExerciseDocumentMapService extends DocumentMapStoreService<WorkoutSessionExercise> {
   constructor() {

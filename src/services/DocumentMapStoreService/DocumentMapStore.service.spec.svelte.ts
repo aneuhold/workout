@@ -5,9 +5,8 @@ import type {
 import { DocumentService, type WorkoutSet } from '@aneuhold/core-ts-db-lib';
 import { flushSync } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, type MockInstance, vi } from 'vitest';
-import setMapServiceMock, {
-  type AddMockSetInfo
-} from '$services/documentMapServices/SetMap.service.mock';
+import setMapServiceMock from '$services/documentMapServices/SetMapService/SetMap.service.mock';
+import type { AddMockSetInfo } from '$services/documentMapServices/SetMapService/SetMap.service.mock.types';
 import WorkoutAPIService from '$services/WorkoutAPIService/WorkoutAPI.service';
 import LocalData from '$util/LocalData/LocalData';
 import DocumentMapStoreService from './DocumentMapStore.service.svelte';

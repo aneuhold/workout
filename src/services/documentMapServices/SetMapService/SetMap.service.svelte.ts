@@ -7,7 +7,7 @@ import type { UUID } from 'crypto';
 import type { Updater } from 'svelte/store';
 import DocumentMapStoreService from '$services/DocumentMapStoreService/DocumentMapStore.service.svelte';
 import { ctoGet } from '$util/ctoGet';
-import exerciseMapService from './ExerciseMap.service.svelte';
+import exerciseMapService from '../ExerciseMapService/ExerciseMap.service.svelte';
 
 class SetDocumentMapService extends DocumentMapStoreService<WorkoutSet> {
   constructor() {

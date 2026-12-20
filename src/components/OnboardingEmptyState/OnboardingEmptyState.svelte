@@ -8,9 +8,9 @@
 <script lang="ts">
   import { IconChevronRight } from '@tabler/icons-svelte';
   import type { Snippet } from 'svelte';
-  import exerciseCalibrationMapService from '$services/documentMapServices/ExerciseCalibrationMap.service.svelte';
-  import mesocycleMapService from '$services/documentMapServices/MesocycleMap.service.svelte';
-  import sessionMapService from '$services/documentMapServices/SessionMap.service.svelte';
+  import exerciseCalibrationMapService from '$services/documentMapServices/ExerciseCalibrationMapService/ExerciseCalibrationMap.service.svelte';
+  import mesocycleMapService from '$services/documentMapServices/MesocycleMapService/MesocycleMap.service.svelte';
+  import sessionMapService from '$services/documentMapServices/SessionMapService/SessionMap.service.svelte';
   import stringFormatService from '$services/StringFormat.service';
   import Button from '$ui/Button/Button.svelte';
   import OnboardingChecklist from './OnboardingChecklist.svelte';

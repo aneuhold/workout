@@ -17,10 +17,10 @@ import { getCTOsForCalibrationIds } from '$util/exerciseCTOUtils';
 import LocalData from '$util/LocalData/LocalData';
 import SessionStorageBackend from '$util/LocalData/SessionStorageBackend';
 import MockUsers from '$util/MockUsers';
-import exerciseCalibrationMapServiceMock from './ExerciseCalibrationMap.service.mock';
+import exerciseCalibrationMapServiceMock from '../ExerciseCalibrationMapService/ExerciseCalibrationMap.service.mock';
+import mesocycleMapServiceMock from '../MesocycleMapService/MesocycleMap.service.mock';
 import exerciseMapServiceMock from './ExerciseMap.service.mock';
 import exerciseMapService from './ExerciseMap.service.svelte';
-import mesocycleMapServiceMock from './MesocycleMap.service.mock';
 
 describe('exerciseMapService CTO update methods', () => {
   beforeEach(() => {

@@ -10,7 +10,7 @@ import {
 } from '@aneuhold/core-ts-db-lib';
 import type { UUID } from 'crypto';
 import DocumentMapStoreService from '$services/DocumentMapStoreService/DocumentMapStore.service.svelte';
-import sessionMapService from './SessionMap.service.svelte';
+import sessionMapService from '../SessionMapService/SessionMap.service.svelte';
 
 class MicrocycleDocumentMapService extends DocumentMapStoreService<WorkoutMicrocycle> {
   constructor() {

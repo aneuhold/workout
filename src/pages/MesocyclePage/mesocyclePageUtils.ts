@@ -7,11 +7,10 @@ import type {
 import { WorkoutMesocycleSchema, WorkoutMesocycleService } from '@aneuhold/core-ts-db-lib';
 import { DateService } from '@aneuhold/core-ts-lib';
 import type { UUID } from 'crypto';
-import mesocycleMapService, {
-  type MesocycleChildDocs
-} from '$services/documentMapServices/MesocycleMap.service.svelte';
-import microcycleMapService from '$services/documentMapServices/MicrocycleMap.service.svelte';
-import muscleGroupMapService from '$services/documentMapServices/MuscleGroupMap.service.svelte';
+import mesocycleMapService from '$services/documentMapServices/MesocycleMapService/MesocycleMap.service.svelte';
+import type { MesocycleChildDocs } from '$services/documentMapServices/MesocycleMapService/types';
+import microcycleMapService from '$services/documentMapServices/MicrocycleMapService/MicrocycleMap.service.svelte';
+import muscleGroupMapService from '$services/documentMapServices/MuscleGroupMapService/MuscleGroupMap.service.svelte';
 import userConfigService from '$services/UserConfigService/UserConfig.service.svelte';
 import WorkoutAPIService from '$services/WorkoutAPIService/WorkoutAPI.service';
 import { getCTOsForCalibrationIds } from '$util/exerciseCTOUtils';

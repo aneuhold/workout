@@ -10,9 +10,9 @@
   import { goto } from '$app/navigation';
   import { equipmentFormDialog } from '$components/singletons/dialogs/SingletonEquipmentFormDialog/SingletonEquipmentFormDialog.svelte';
   import { muscleGroupDefaultsDialog } from '$components/singletons/dialogs/SingletonMuscleGroupDefaultsDialog/SingletonMuscleGroupDefaultsDialog.svelte';
-  import equipmentTypeMapService from '$services/documentMapServices/EquipmentTypeMap.service.svelte';
-  import exerciseMapService from '$services/documentMapServices/ExerciseMap.service.svelte';
-  import muscleGroupMapService from '$services/documentMapServices/MuscleGroupMap.service.svelte';
+  import equipmentTypeMapService from '$services/documentMapServices/EquipmentTypeMapService/EquipmentTypeMap.service.svelte';
+  import exerciseMapService from '$services/documentMapServices/ExerciseMapService/ExerciseMap.service.svelte';
+  import muscleGroupMapService from '$services/documentMapServices/MuscleGroupMapService/MuscleGroupMap.service.svelte';
   import Button from '$ui/Button/Button.svelte';
   import Card from '$ui/Card/Card.svelte';
   import CardContent from '$ui/Card/CardContent.svelte';

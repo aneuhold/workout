@@ -16,12 +16,11 @@
   import { goto } from '$app/navigation';
   import BackButton from '$components/BackButton/BackButton.svelte';
   import { formatCycleType } from '$pages/MesocyclesPage/mesocyclesPageUtils';
-  import exerciseMapService from '$services/documentMapServices/ExerciseMap.service.svelte';
-  import mesocycleMapService, {
-    type MesocycleChildDocs
-  } from '$services/documentMapServices/MesocycleMap.service.svelte';
-  import microcycleMapService from '$services/documentMapServices/MicrocycleMap.service.svelte';
-  import muscleGroupMapService from '$services/documentMapServices/MuscleGroupMap.service.svelte';
+  import exerciseMapService from '$services/documentMapServices/ExerciseMapService/ExerciseMap.service.svelte';
+  import mesocycleMapService from '$services/documentMapServices/MesocycleMapService/MesocycleMap.service.svelte';
+  import type { MesocycleChildDocs } from '$services/documentMapServices/MesocycleMapService/types';
+  import microcycleMapService from '$services/documentMapServices/MicrocycleMapService/MicrocycleMap.service.svelte';
+  import muscleGroupMapService from '$services/documentMapServices/MuscleGroupMapService/MuscleGroupMap.service.svelte';
   import stringFormatService from '$services/StringFormat.service';
   import { currentUserId } from '$stores/derived/currentUserId';
   import { getCTOsForCalibrationIds } from '$util/exerciseCTOUtils';

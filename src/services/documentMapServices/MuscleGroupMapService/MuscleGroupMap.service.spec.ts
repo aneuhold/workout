@@ -1,7 +1,8 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import LocalData from '$util/LocalData/LocalData';
 import SessionStorageBackend from '$util/LocalData/SessionStorageBackend';
-import muscleGroupMapServiceMock, { MockDefaultMuscleGroup } from './MuscleGroupMap.service.mock';
+import muscleGroupMapServiceMock from './MuscleGroupMap.service.mock';
+import { MockDefaultMuscleGroup } from './MuscleGroupMap.service.mock.types';
 import muscleGroupMapService from './MuscleGroupMap.service.svelte';
 
 describe('Unit Tests', () => {
