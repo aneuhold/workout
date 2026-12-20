@@ -75,10 +75,14 @@ class MesocycleDocumentMapService extends DocumentMapStoreService<WorkoutMesocyc
     const activeMesocycle = this.categorizedMesocycles.active;
     if (!activeMesocycle) return { inProgressSession: null, nextUpSession: null } as const;
     const docs = this.getAssociatedDocsAndCTOsForMesocycle(activeMesocycle._id);
+    // Snapshots only the active mesocycle's documents, so the service gets copies
+    // and this re-runs only when one of them changes
+    const sessionExercises = $state.snapshot(docs.sessionExercises);
+    const sets = $state.snapshot(docs.sets);
     return WorkoutSessionService.getActiveAndNextSessions(
-      docs.sessions,
-      sessionExerciseMapService.getMap(),
-      setMapService.getMap()
+      $state.snapshot(docs.sessions),
+      new Map(sessionExercises.map((sessionExercise) => [sessionExercise._id, sessionExercise])),
+      new Map(sets.map((set) => [set._id, set]))
     );
   });
 
