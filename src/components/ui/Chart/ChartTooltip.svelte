@@ -49,9 +49,11 @@
   const chart = useChart();
   const chartCtx = getChartContext();
 
-  // Only series with a defined value, since item-based charts (such as Pie / Arc) only give the
-  // hovered item a value
-  const visibleSeries = $derived(chartCtx.tooltip.series.filter((s) => s.value !== undefined));
+  // Only series that are shown and have a value, since a series can be hidden from the legend and
+  // item-based charts (such as Pie / Arc) only give the hovered item a value
+  const visibleSeries = $derived(
+    chartCtx.tooltip.series.filter((s) => s.visible && s.value != null)
+  );
 
   const formattedLabel = $derived.by(() => {
     if (hideLabel || !visibleSeries.length) return null;
@@ -59,8 +61,12 @@
     const [item] = visibleSeries;
     const tooltipData: unknown = chartCtx.tooltip.data;
 
-    // The x-axis value of the hovered data point (such as a Date or month string)
-    const dataLabel: unknown = tooltipData != null ? chartCtx.x(tooltipData) : undefined;
+    // The category of the hovered data point (such as a Date or month string), which is on the
+    // axis opposite the value axis
+    let dataLabel: unknown;
+    if (tooltipData != null) {
+      dataLabel = chartCtx.valueAxis === 'y' ? chartCtx.x(tooltipData) : chartCtx.y(tooltipData);
+    }
 
     const key = labelKey ?? item.label;
     const itemConfig = getPayloadConfigFromPayload(chart.config, item, key, tooltipData);
@@ -122,7 +128,7 @@
             indicator === 'dot' && 'items-center'
           )}
         >
-          {#if formatter && item.value !== undefined && item.label}
+          {#if formatter && item.value != null && item.label}
             {@render formatter({
               value: item.value,
               name: item.label,
@@ -161,7 +167,7 @@
                   {itemConfig?.label || item.label}
                 </span>
               </div>
-              {#if item.value !== undefined}
+              {#if item.value != null}
                 <span class="text-foreground font-mono font-medium tabular-nums">
                   {item.value.toLocaleString()}
                 </span>
