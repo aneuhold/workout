@@ -110,14 +110,14 @@ importers:
   .:
     devDependencies:
       '@aneuhold/core-ts-api-lib':
-        specifier: ^4.0.4
-        version: 4.0.4
+        specifier: ^4.0.6
+        version: 4.0.6
       '@aneuhold/core-ts-db-lib':
-        specifier: ^5.1.2
-        version: 5.1.2
+        specifier: ^6.0.0
+        version: 6.0.0
       '@aneuhold/core-ts-lib':
-        specifier: ^2.4.11
-        version: 2.4.11
+        specifier: ^2.4.12
+        version: 2.4.12
       '@aneuhold/eslint-config':
         specifier: ^3.0.3
         version: 3.0.3(@angular/cli@21.0.3(@types/node@26.2.0)(supports-color@10.2.2))(eslint@10.8.0(jiti@2.7.0)(supports-color@10.2.2))(prettier@3.9.6)(supports-color@10.2.2)(svelte@5.56.8(@typescript-eslint/types@8.67.0))(ts-node@10.9.2(@types/node@26.2.0)(typescript@6.0.3))(typescript@6.0.3)
@@ -426,14 +426,14 @@ packages:
     resolution: {integrity: sha512-H1gYPojO6krWHnUXu/T44DrEun/Wl95PJzMXRcM/szstNQczSbwq6wIFJPI9nyE95tarZfUNU3rgorT+wZ6iCQ==}
     engines: {node: '>= 14.0.0'}
 
-  '@aneuhold/core-ts-api-lib@4.0.4':
-    resolution: {integrity: sha512-vcqm1rrVZJMKcQqtrX4GEzcqi7KXHQEIbaRB7XqB5jg1HaPfc3IV8uNK1G4V8noMgBrDU/TCql7kDJac43uFxA==}
+  '@aneuhold/core-ts-api-lib@4.0.6':
+    resolution: {integrity: sha512-YLY0GPNugQiHiS8m5xI0zJ3yrGfJKc094UdAlqMDQx6+M9Cc78NBEhxl0/dmo4s4GUlF+iilK5efGl39GyhIPA==}
 
-  '@aneuhold/core-ts-db-lib@5.1.2':
-    resolution: {integrity: sha512-o2/iTIPlS7fUrjK1tt300/ynGQsjoVOElVLu6O8HfFXlsR9ZVJ3vlYikfva4kGyJf6rQvPSNC+MUJbz0CKMkAg==}
+  '@aneuhold/core-ts-db-lib@6.0.0':
+    resolution: {integrity: sha512-KllGssKH/3ix0WmWPrR2ww6+x0M8vtTRA8R9gtJDKLqfyJqMmAFZEHRLS3z0ngN+GeLzZvVW5Zg2MW9vYXYpWA==}
 
-  '@aneuhold/core-ts-lib@2.4.11':
-    resolution: {integrity: sha512-sYgAGyK45bvKZX/eigrR4CoVndSdZxZmsqL9Q7DGf37LfNglPYBPOTk2vsd/Jb+ejVs6iK5/d++TZvIsD63T1A==}
+  '@aneuhold/core-ts-lib@2.4.12':
+    resolution: {integrity: sha512-TPpnX4mDTCGTb20kUeU5ARp5pkcq+tCq254TlFP+n4Gch1geTl5saml59DGZS/Jait5KdgjEr39kYgKH/ipezA==}
 
   '@aneuhold/eslint-config@3.0.3':
     resolution: {integrity: sha512-jfjaXO5iC4VZGDtCKTBm1hHf6dn2nNeqa+aHe6o7sUo81+tQXnIlv65S3PScGwh2VIDCAaj8ACpPO11vu/sLLQ==}
@@ -9396,19 +9396,19 @@ snapshots:
     dependencies:
       '@algolia/client-common': 5.40.1
 
-  '@aneuhold/core-ts-api-lib@4.0.4':
+  '@aneuhold/core-ts-api-lib@4.0.6':
     dependencies:
-      '@aneuhold/core-ts-db-lib': 5.1.2
-      '@aneuhold/core-ts-lib': 2.4.11
+      '@aneuhold/core-ts-db-lib': 6.0.0
+      '@aneuhold/core-ts-lib': 2.4.12
       bson: 7.3.2
 
-  '@aneuhold/core-ts-db-lib@5.1.2':
+  '@aneuhold/core-ts-db-lib@6.0.0':
     dependencies:
-      '@aneuhold/core-ts-lib': 2.4.11
+      '@aneuhold/core-ts-lib': 2.4.12
       uuid: 14.0.2
       zod: 4.4.3
 
-  '@aneuhold/core-ts-lib@2.4.11': {}
+  '@aneuhold/core-ts-lib@2.4.12': {}
 
   '@aneuhold/eslint-config@3.0.3(@angular/cli@21.0.3(@types/node@26.2.0)(supports-color@10.2.2))(eslint@10.8.0(jiti@2.7.0)(supports-color@10.2.2))(prettier@3.9.6)(supports-color@10.2.2)(svelte@5.56.8(@typescript-eslint/types@8.67.0))(ts-node@10.9.2(@types/node@26.2.0)(typescript@6.0.3))(typescript@6.0.3)':
     dependencies:
@@ -9448,7 +9448,7 @@ snapshots:
 
   '@aneuhold/local-npm-registry@1.0.4(encoding@0.1.13)(supports-color@10.2.2)(typanion@3.14.0)':
     dependencies:
-      '@aneuhold/core-ts-lib': 2.4.11
+      '@aneuhold/core-ts-lib': 2.4.12
       commander: 15.0.0
       execa: 10.0.1
       fs-extra: 11.4.0
