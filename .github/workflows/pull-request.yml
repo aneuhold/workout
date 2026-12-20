@@ -143,6 +143,7 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '21'
+          cache: 'gradle'
 
       - name: Bundle the signed release
         if: steps.version.outputs.changed == 'true'
@@ -235,3 +236,53 @@ jobs:
         with:
           header: '🚦 Perf Results'
           path: scripts/commands/perf/perfTemp/results/pr-comment.md
+
+  # Compares the web bundle of the PR against main from the builds and publishes it as a pull
+  # request artifact
+  bundleSize:
+    name: 'Bundle Size'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: build
+    permissions:
+      pull-requests: write
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up pnpm, Node.js, and install dependencies
+        uses: pnpm/setup@v2
+        with:
+          runtime: node@lts
+          cache: true
+
+      - name: Download main build
+        uses: actions/download-artifact@v8
+        with:
+          name: buildAndTypes-main
+
+      - name: Record main build
+        run: pnpm tsx scripts/commands/bundleAnalysis/runBundleAnalysis.ts --label=main
+
+      # Output file names contain content hashes, so clear main's files rather
+      # than letting the PR build download over them.
+      - name: Clear main build
+        run: rm -rf build .svelte-kit
+
+      - name: Download PR build
+        uses: actions/download-artifact@v8
+        with:
+          name: buildAndTypes-pr
+
+      - name: Record PR build
+        run: pnpm tsx scripts/commands/bundleAnalysis/runBundleAnalysis.ts --label=pr
+
+      - name: Write the report
+        run: pnpm tsx scripts/commands/bundleAnalysis/runBundleAnalysis.ts --compare
+
+      - name: Publish the report
+        run: |
+          gh extension install github/gh-pr-artifact
+          gh pr-artifact publish ${{ github.event.pull_request.number }} scripts/commands/bundleAnalysis/bundleAnalysisTemp/bundle-size-comparison.html
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
