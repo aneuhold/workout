@@ -191,7 +191,8 @@ export default abstract class DocumentMapStoreService<
   }
 
   public override clearLastSyncDate(): void {
-    this.setMap(this.#mapState);
+    this.#lastSyncDate = undefined;
+    this.persistToLocalData();
   }
 
   public override getRefreshGetOptions(): NonNullable<ProjectWorkoutPrimaryEndpointOptions['get']> {
