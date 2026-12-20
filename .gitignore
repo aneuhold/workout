@@ -25,3 +25,6 @@ storybook-static
 
 # Perf-test scratch outputs
 /scripts/commands/perf/perfTemp/
+
+# Bundle analysis scratch outputs
+/scripts/commands/bundleAnalysis/bundleAnalysisTemp/
