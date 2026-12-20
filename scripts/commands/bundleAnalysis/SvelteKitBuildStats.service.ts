@@ -24,6 +24,14 @@ class SvelteKitBuildStatsService {
   static readonly #linkTag = /<link\b[^>]*>/g;
 
   /**
+   * Matches the pnpm store folder before a package in a module path, such as
+   * `node_modules/.pnpm/runed@0.35.1_svelte@5.61.0/node_modules/runed/`, capturing
+   * the folder and the package name.
+   */
+  static readonly #pnpmStorePackage =
+    /node_modules\/\.pnpm\/([^/]+)\/node_modules\/((?:@[^/]+\/)?[^/]+)\//g;
+
+  /**
    * Vite plugin that writes webpack-format stats of the client build for
    * {@link recordBuild}. SvelteKit also runs a server build, which the static
    * adapter never ships to the browser, so the plugin skips it.
@@ -63,6 +71,7 @@ class SvelteKitBuildStatsService {
       )
     );
     stats = this.#useSizesOnDisk(stats);
+    stats = this.#shortenPnpmStoreFolders(stats);
 
     const snapshot: BundleAnalysisBuild['snapshot'] = { pages, appShell: [...appShell] };
     writeFileSync(
@@ -251,6 +260,57 @@ class SvelteKitBuildStatsService {
         const path = resolve(BUNDLE_ANALYSIS_CONSTANTS.buildDir, asset.name);
         return existsSync(path) ? { ...asset, size: statSync(path).size } : asset;
       })
+    };
+  }
+
+  /**
+   * Shortens the pnpm store folder in module paths. Its name holds the versions
+   * of the package and its peers, so without this any of them changing reads as
+   * every module of the package being removed and added. A package bundled from
+   * one folder drops the folder. A package bundled from several, a duplicate,
+   * keeps each folder's own version so its copies stay apart, and drops the
+   * peers when that still tells the copies apart.
+   *
+   * @param stats Stats to correct.
+   */
+  #shortenPnpmStoreFolders(stats: WebpackStatsFiltered): WebpackStatsFiltered {
+    const storePackage = SvelteKitBuildStatsService.#pnpmStorePackage;
+    const foldersByPackage = new Map<string, Set<string>>();
+    for (const { name } of stats.modules) {
+      for (const [, folder, packageName] of name.matchAll(storePackage)) {
+        foldersByPackage.set(
+          packageName,
+          (foldersByPackage.get(packageName) ?? new Set()).add(folder)
+        );
+      }
+    }
+
+    // Folder names start with the package and its version, then `_` and each peer.
+    const withoutPeers = (folder: string) =>
+      /^(?:@[^+]+\+)?[^@]+@[^_]+/.exec(folder)?.[0] ?? folder;
+    const shortPaths = new Map<string, string>();
+    for (const [packageName, folders] of foldersByPackage) {
+      const keepsCopiesApart = new Set([...folders].map(withoutPeers)).size === folders.size;
+      for (const folder of folders) {
+        const shortFolder = keepsCopiesApart ? withoutPeers(folder) : folder;
+        shortPaths.set(
+          folder,
+          folders.size === 1
+            ? `node_modules/${packageName}/`
+            : `node_modules/.pnpm/${shortFolder}/node_modules/${packageName}/`
+        );
+      }
+    }
+
+    return {
+      ...stats,
+      modules: stats.modules.map((module) => ({
+        ...module,
+        name: module.name.replace(
+          storePackage,
+          (path, folder: string) => shortPaths.get(folder) ?? path
+        )
+      }))
     };
   }
 
