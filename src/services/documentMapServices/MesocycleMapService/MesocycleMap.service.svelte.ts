@@ -1,4 +1,7 @@
-import type { ProjectWorkoutPrimaryEndpointOptions } from '@aneuhold/core-ts-api-lib';
+import type {
+  ProjectWorkoutPrimaryEndpointOptions,
+  ProjectWorkoutPrimaryOutput
+} from '@aneuhold/core-ts-api-lib';
 import type {
   WorkoutMesocycle,
   WorkoutMicrocycle,
@@ -18,7 +21,6 @@ import userConfigService from '$services/UserConfigService/UserConfig.service.sv
 import WorkoutAPIService from '$services/WorkoutAPIService/WorkoutAPI.service';
 import { ctoGet } from '$util/ctoGet';
 import { getCTOsForCalibrationIds } from '$util/exerciseCTOUtils';
-import LocalData from '$util/LocalData/LocalData';
 import exerciseCalibrationMapService from '../ExerciseCalibrationMapService/ExerciseCalibrationMap.service.svelte';
 import exerciseMapService from '../ExerciseMapService/ExerciseMap.service.svelte';
 import microcycleMapService from '../MicrocycleMapService/MicrocycleMap.service.svelte';
@@ -81,19 +83,14 @@ class MesocycleDocumentMapService extends DocumentMapStoreService<WorkoutMesocyc
   });
 
   constructor() {
-    super({
-      workoutApiInsertKey: 'mesocycles',
-      persistToLocalData: (map) => {
-        void LocalData.setDocumentMap(LocalData.storedKeyNames.mesocycleMap, map);
-      },
-      loadFromLocalData: () =>
-        LocalData.getDocumentMap<WorkoutMesocycle>(LocalData.storedKeyNames.mesocycleMap),
-      handleApiOutput: (output, input) => {
-        if (output.mesocycles && input.get?.mesocycles?.all) {
-          this.setMap(this.convertDocumentArrayToMap(output.mesocycles));
-        }
-      }
-    });
+    super('mesocycles', 'mesocycleMap');
+  }
+
+  override handleApiOutput(
+    output: ProjectWorkoutPrimaryOutput,
+    input: ProjectWorkoutPrimaryEndpointOptions
+  ): void {
+    this.applyApiGetOutput(output.mesocycles, input.get?.mesocycles, output.syncDate);
   }
 
   /**

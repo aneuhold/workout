@@ -1,4 +1,7 @@
-import type { ProjectWorkoutPrimaryEndpointOptions } from '@aneuhold/core-ts-api-lib';
+import type {
+  ProjectWorkoutPrimaryEndpointOptions,
+  ProjectWorkoutPrimaryOutput
+} from '@aneuhold/core-ts-api-lib';
 import type {
   WorkoutExerciseCTO,
   WorkoutSession,
@@ -19,7 +22,6 @@ import DocumentMapStoreService from '$services/DocumentMapStoreService/DocumentM
 import WorkoutAPIService from '$services/WorkoutAPIService/WorkoutAPI.service';
 import { currentUser } from '$stores/local/currentUser/currentUser';
 import { ctoGet } from '$util/ctoGet';
-import LocalData from '$util/LocalData/LocalData';
 import exerciseCalibrationMapService from '../ExerciseCalibrationMapService/ExerciseCalibrationMap.service.svelte';
 import exerciseMapService from '../ExerciseMapService/ExerciseMap.service.svelte';
 import sessionExerciseMapService from '../SessionExerciseMapService/SessionExerciseMap.service.svelte';
@@ -61,19 +63,14 @@ class SessionDocumentMapService extends DocumentMapStoreService<WorkoutSession> 
   });
 
   constructor() {
-    super({
-      workoutApiInsertKey: 'sessions',
-      persistToLocalData: (map) => {
-        void LocalData.setDocumentMap(LocalData.storedKeyNames.sessionMap, map);
-      },
-      loadFromLocalData: () =>
-        LocalData.getDocumentMap<WorkoutSession>(LocalData.storedKeyNames.sessionMap),
-      handleApiOutput: (output, input) => {
-        if (output.sessions && input.get?.sessions?.all) {
-          this.setMap(this.convertDocumentArrayToMap(output.sessions));
-        }
-      }
-    });
+    super('sessions', 'sessionMap');
+  }
+
+  override handleApiOutput(
+    output: ProjectWorkoutPrimaryOutput,
+    input: ProjectWorkoutPrimaryEndpointOptions
+  ): void {
+    this.applyApiGetOutput(output.sessions, input.get?.sessions, output.syncDate);
   }
 
   override updateDoc(docId: UUID, mutator: Updater<WorkoutSession>): void {

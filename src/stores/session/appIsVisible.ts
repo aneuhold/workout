@@ -12,7 +12,7 @@ function createAppIsVisibleStore() {
         _appIsVisible = isVisible;
         set(_appIsVisible);
         if (_appIsVisible) {
-          WorkoutAPIService.getInitialDataIfNeeded();
+          WorkoutAPIService.refreshDataIfNeeded();
         }
       }
     },

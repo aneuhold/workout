@@ -8,8 +8,8 @@ class SetMapServiceMock {
     setMapService.setMap({});
   }
 
-  addSet(config: AddMockSetInfo): WorkoutSet {
-    const doc = WorkoutSetSchema.parse({
+  createSet(config: AddMockSetInfo): WorkoutSet {
+    return WorkoutSetSchema.parse({
       userId: MockUsers.currentUserCto._id,
       workoutExerciseId: config.workoutExerciseId,
       workoutSessionId: config.workoutSessionId,
@@ -21,6 +21,10 @@ class SetMapServiceMock {
       actualWeight: config.actualWeight,
       rir: config.rir
     });
+  }
+
+  addSet(config: AddMockSetInfo): WorkoutSet {
+    const doc = this.createSet(config);
     setMapService.addDocWithoutPersist(doc);
     return doc;
   }

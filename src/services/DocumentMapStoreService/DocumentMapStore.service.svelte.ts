@@ -1,29 +1,42 @@
 import type {
-  ProjectWorkoutPrimaryEndpointOptions,
-  ProjectWorkoutPrimaryOutput
+  ProjectWorkoutPrimaryEndpointGetOptionsBase,
+  ProjectWorkoutPrimaryEndpointOptions
 } from '@aneuhold/core-ts-api-lib';
-import { type BaseDocument, type DocumentMap, DocumentService } from '@aneuhold/core-ts-db-lib';
+import {
+  type BaseDocument,
+  type BaseDocumentWithAuditDates,
+  type DocumentMap,
+  DocumentService
+} from '@aneuhold/core-ts-db-lib';
 import type { UUID } from 'crypto';
 import type { Updater } from 'svelte/store';
 import LoggingService from '$services/LoggingService/Logging.service';
 import WorkoutAPIService from '$services/WorkoutAPIService/WorkoutAPI.service';
+import LocalData from '$util/LocalData/LocalData';
 import AbstractDocumentMapStoreService from './AbstractDocumentMapStore.service';
-import type { DocumentInsertOrUpdateInfo, DocumentMapStoreConfig, UpsertManyInfo } from './types';
+import type { DocumentInsertOrUpdateInfo, UpsertManyInfo, WorkoutApiInsertKey } from './types';
 
 /**
  * A service which manages a Svelte reactive store that directly maps to a
  * document type in the database. Handles CRUD operations with automatic
  * dual persistence to both local storage and the backend API.
- *
- * Configure via constructor and export the instance as a default export
- * for singleton behavior.
  */
-export default class DocumentMapStoreService<
-  T extends BaseDocument
+export default abstract class DocumentMapStoreService<
+  T extends BaseDocument & BaseDocumentWithAuditDates
 > extends AbstractDocumentMapStoreService {
+  /**
+   * How old a `lastSyncDate` can be and still be sent as `updatedAfter`. Older
+   * maps do a full sync instead. This must stay below the TTL of the Atlas
+   * index on `deletedDate` (90 days), so a diff never misses a deletion whose
+   * soft-deleted document has already expired.
+   *
+   * 85 days.
+   */
+  static readonly #diffSyncWindowMs = 85 * 24 * 60 * 60 * 1000;
+
   readonly #log = LoggingService.createLogger('DocumentMapStoreService.ts');
   #mapState: DocumentMap<T> = $state({});
-  #config: DocumentMapStoreConfig<T>;
+  #lastSyncDate: Date | undefined;
 
   /**
    * A derived array of all documents in the map. Only recomputes when
@@ -34,9 +47,17 @@ export default class DocumentMapStoreService<
     Object.values(this.#mapState).filter((doc): doc is T => doc !== undefined)
   );
 
-  constructor(config: DocumentMapStoreConfig<T>) {
+  /**
+   * @param workoutApiInsertKey The API key this document type's get / insert /
+   *   update / delete operations are staged under (e.g. 'mesocycles')
+   * @param localDataKey The `LocalData.storedKeyNames` entry the map and its
+   *   `lastSyncDate` are stored under
+   */
+  constructor(
+    private readonly workoutApiInsertKey: WorkoutApiInsertKey,
+    private readonly localDataKey: keyof typeof LocalData.storedKeyNames
+  ) {
     super();
-    this.#config = config;
   }
 
   /**
@@ -92,7 +113,7 @@ export default class DocumentMapStoreService<
     docs.forEach((doc) => {
       this.addDocWithoutPersist(doc);
     });
-    this.#config.persistToLocalData(this.#mapState);
+    this.persistToLocalData();
     this.#persistToDb({ insert: docs, get });
   }
 
@@ -110,7 +131,7 @@ export default class DocumentMapStoreService<
     get?: ProjectWorkoutPrimaryEndpointOptions['get']
   ): void {
     const docsToUpdate = this.#updateManyDocsWithoutPersist(filterOrDocIds, mutator);
-    this.#config.persistToLocalData(this.#mapState);
+    this.persistToLocalData();
     this.#persistToDb({ update: docsToUpdate, get });
   }
 
@@ -126,7 +147,7 @@ export default class DocumentMapStoreService<
       }
       delete this.#mapState[id];
     });
-    this.#config.persistToLocalData(this.#mapState);
+    this.persistToLocalData();
     this.#persistToDb({ delete: docIds, get });
   }
 
@@ -139,7 +160,7 @@ export default class DocumentMapStoreService<
       this.addDocWithoutPersist(doc);
     });
     const docsToUpdate = this.#updateManyDocsWithoutPersist(filter, mutator);
-    this.#config.persistToLocalData(this.#mapState);
+    this.persistToLocalData();
     this.#persistToDb({
       insert: newDocs,
       update: docsToUpdate,
@@ -148,32 +169,49 @@ export default class DocumentMapStoreService<
   }
 
   /**
-   * Initializes or replaces the entire map. Persists to local data but
-   * not to the DB (used when loading data from the API).
+   * Replaces the whole map and its `lastSyncDate`, and persists both to local
+   * data, but not to the DB. Without a `lastSyncDate`, the next refresh gets
+   * every document of this type.
    *
    * @param newMap The new document map
+   * @param lastSyncDate The `syncDate` of the API response the map is current
+   *   to, if any
    */
-  public setMap(newMap: DocumentMap<T>): void {
+  public override setMap(newMap: DocumentMap<T>, lastSyncDate?: Date): void {
     this.#mapState = newMap;
-    this.#config.persistToLocalData(this.#mapState);
+    this.#lastSyncDate = lastSyncDate;
+    this.persistToLocalData();
   }
 
-  public override persistDocumentMap(): void {
-    this.setMap(this.convertDocumentArrayToMap(this.allDocs));
+  public override persistToLocalData(): void {
+    void LocalData.setDocumentMap(LocalData.storedKeyNames[this.localDataKey], {
+      map: this.#mapState,
+      lastSyncDate: this.#lastSyncDate
+    });
   }
 
-  public override handleApiOutput(
-    output: ProjectWorkoutPrimaryOutput,
-    input: ProjectWorkoutPrimaryEndpointOptions
-  ): void {
-    this.#config.handleApiOutput(output, input);
+  public override clearLastSyncDate(): void {
+    this.#lastSyncDate = undefined;
+    this.persistToLocalData();
+  }
+
+  public override getRefreshGetOptions(): NonNullable<ProjectWorkoutPrimaryEndpointOptions['get']> {
+    const key = this.workoutApiInsertKey;
+    const lastSyncDate = this.#lastSyncDate;
+    if (
+      lastSyncDate &&
+      Date.now() - lastSyncDate.getTime() < DocumentMapStoreService.#diffSyncWindowMs
+    ) {
+      return { [key]: { updatedAfter: lastSyncDate } };
+    }
+    return { [key]: { all: true } };
   }
 
   public override async hydrate(): Promise<boolean> {
-    if (!this.#config.loadFromLocalData) return false;
-    const cached = await this.#config.loadFromLocalData();
+    const cached = await LocalData.getDocumentMap<T>(LocalData.storedKeyNames[this.localDataKey]);
     if (!cached) return false;
-    this.#mapState = cached;
+    this.#mapState = cached.map;
+    this.#lastSyncDate = cached.lastSyncDate;
     return true;
   }
 
@@ -196,9 +234,39 @@ export default class DocumentMapStoreService<
     if (info.delete) {
       info.delete.forEach((id) => delete this.#mapState[id]);
     }
-    this.#config.persistToLocalData(this.#mapState);
+    this.persistToLocalData();
     this.#prepareForSave(apiOptions, info);
     return apiOptions;
+  }
+
+  /**
+   * Applies the documents a get returned for this type.
+   *
+   * @param docs The documents of this type in the output
+   * @param getOptions The get options that were sent for this type
+   * @param syncDate The `syncDate` of the output
+   */
+  protected applyApiGetOutput(
+    docs: T[] | undefined,
+    getOptions: ProjectWorkoutPrimaryEndpointGetOptionsBase | undefined,
+    syncDate: Date
+  ): void {
+    if (!docs || !getOptions) return;
+    if (getOptions.all) {
+      this.setMap(this.convertDocumentArrayToMap(docs), syncDate);
+      return;
+    }
+    if (getOptions.updatedAfter) {
+      docs.forEach((doc) => {
+        if (doc.deletedDate) {
+          delete this.#mapState[doc._id];
+        } else {
+          this.#mapState[doc._id] = doc;
+        }
+      });
+    }
+    this.#lastSyncDate = syncDate;
+    this.persistToLocalData();
   }
 
   /**
@@ -260,7 +328,7 @@ export default class DocumentMapStoreService<
     options: ProjectWorkoutPrimaryEndpointOptions,
     info: DocumentInsertOrUpdateInfo<T>
   ): void {
-    const { workoutApiInsertKey: key } = this.#config;
+    const key = this.workoutApiInsertKey;
     if (info.insert) {
       // Looks complicated, but it just makes it so the things are additive in the arrrays, and
       // don't overwrite. The info wins over options.

@@ -118,26 +118,33 @@ export default class LocalData {
   }
 
   /**
-   * Persists a document map under the given key.
+   * Persists a document map and its `lastSyncDate` under the given key in one
+   * write, so the two always match.
    *
    * @param key The storage key to persist under (from `storedKeyNames`)
-   * @param newMap The document map to persist
+   * @param storedMap The data for the map
+   * @param storedMap.map The document map
+   * @param storedMap.lastSyncDate The `syncDate` of the last API response whose
+   *   documents were applied to the map. Absent for maps that are always
+   *   fetched in full.
    */
   static async setDocumentMap<T extends BaseDocument>(
     key: string,
-    newMap: DocumentMap<T>
+    storedMap: { map: DocumentMap<T>; lastSyncDate?: Date }
   ): Promise<void> {
-    await this.#storeValue(key, JSON.stringify(newMap));
+    await this.#storeValue(key, JSON.stringify(storedMap));
   }
 
   /**
-   * Reads a previously persisted document map for the given key, or `null`
-   * if no cached value is found.
+   * Reads a previously persisted document map and its `lastSyncDate` for the
+   * given key, or `null` if no cached value is found.
    *
    * @param key The storage key to read from (from `storedKeyNames`)
    */
-  static async getDocumentMap<T extends BaseDocument>(key: string): Promise<DocumentMap<T> | null> {
-    return this.#getStoredObject<DocumentMap<T>>(key);
+  static async getDocumentMap<T extends BaseDocument>(
+    key: string
+  ): Promise<{ map: DocumentMap<T>; lastSyncDate?: Date } | null> {
+    return this.#getStoredObject<{ map: DocumentMap<T>; lastSyncDate?: Date }>(key);
   }
 
   /**

@@ -27,7 +27,7 @@ describe('DemoModeService', () => {
 
       const storedSessionMap = await LocalData.getDocumentMap(LocalData.storedKeyNames.sessionMap);
       expect(demoModeService.isEnabled).toBe(true);
-      expect(Object.keys(storedSessionMap ?? {}).length).toBeGreaterThan(0);
+      expect(Object.keys(storedSessionMap?.map ?? {}).length).toBeGreaterThan(0);
       expect(exerciseMapService.exerciseCTOs.length).toBeGreaterThan(0);
       // A freshly seeded demo derives the same exercise history a resumed one has
       expect(exerciseMapService.exerciseCTOs.every((cto) => cto.bestSet !== null)).toBe(true);

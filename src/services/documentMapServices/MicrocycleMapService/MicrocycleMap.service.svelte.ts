@@ -1,4 +1,7 @@
-import type { ProjectWorkoutPrimaryEndpointOptions } from '@aneuhold/core-ts-api-lib';
+import type {
+  ProjectWorkoutPrimaryEndpointOptions,
+  ProjectWorkoutPrimaryOutput
+} from '@aneuhold/core-ts-api-lib';
 import {
   type WorkoutMesocycle,
   type WorkoutMicrocycle,
@@ -7,24 +10,18 @@ import {
 } from '@aneuhold/core-ts-db-lib';
 import type { UUID } from 'crypto';
 import DocumentMapStoreService from '$services/DocumentMapStoreService/DocumentMapStore.service.svelte';
-import LocalData from '$util/LocalData/LocalData';
 import sessionMapService from '../SessionMapService/SessionMap.service.svelte';
 
 class MicrocycleDocumentMapService extends DocumentMapStoreService<WorkoutMicrocycle> {
   constructor() {
-    super({
-      workoutApiInsertKey: 'microcycles',
-      persistToLocalData: (map) => {
-        void LocalData.setDocumentMap(LocalData.storedKeyNames.microcycleMap, map);
-      },
-      loadFromLocalData: () =>
-        LocalData.getDocumentMap<WorkoutMicrocycle>(LocalData.storedKeyNames.microcycleMap),
-      handleApiOutput: (output, input) => {
-        if (output.microcycles && input.get?.microcycles?.all) {
-          this.setMap(this.convertDocumentArrayToMap(output.microcycles));
-        }
-      }
-    });
+    super('microcycles', 'microcycleMap');
+  }
+
+  override handleApiOutput(
+    output: ProjectWorkoutPrimaryOutput,
+    input: ProjectWorkoutPrimaryEndpointOptions
+  ): void {
+    this.applyApiGetOutput(output.microcycles, input.get?.microcycles, output.syncDate);
   }
 
   /**

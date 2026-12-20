@@ -42,6 +42,20 @@ describe('LocalData', () => {
     });
   });
 
+  describe('getDocumentMap', () => {
+    it('returns a map together with the lastSyncDate it was stored with', async () => {
+      const docId = DocumentService.generateID();
+      const storedMap = {
+        map: { [docId]: { _id: docId } },
+        lastSyncDate: new Date('2026-01-02T03:04:05.000Z')
+      };
+
+      await LocalData.setDocumentMap(LocalData.storedKeyNames.setMap, storedMap);
+
+      expect(await LocalData.getDocumentMap(LocalData.storedKeyNames.setMap)).toEqual(storedMap);
+    });
+  });
+
   describe('clearWorkoutDocuments', () => {
     it('removes workout document keys but leaves the current user alone', async () => {
       const docId = DocumentService.generateID();
@@ -49,8 +63,8 @@ describe('LocalData', () => {
       const user = createCurrentUser();
 
       await LocalData.setCurrentUser(user);
-      await LocalData.setDocumentMap(LocalData.storedKeyNames.mesocycleMap, map);
-      await LocalData.setDocumentMap(LocalData.storedKeyNames.setMap, map);
+      await LocalData.setDocumentMap(LocalData.storedKeyNames.mesocycleMap, { map });
+      await LocalData.setDocumentMap(LocalData.storedKeyNames.setMap, { map });
       await LocalData.setWorkoutUserConfig(WorkoutUserConfigSchema.parse({ userId: user.userId }));
 
       await LocalData.clearWorkoutDocuments();

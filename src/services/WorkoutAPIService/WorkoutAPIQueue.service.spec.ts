@@ -31,6 +31,7 @@ describe('Unit Tests', () => {
     const fullSetGet: ProjectWorkoutPrimaryEndpointOptions = { get: { sets: { all: true } } };
     let apiBackend: MockAPIBackend;
     let onGetOutput: Mock<(...args: unknown[]) => void>;
+    let onFailedWrite: Mock<() => void>;
     let consoleErrorSpy: MockInstance<typeof console.error>;
 
     /**
@@ -60,6 +61,8 @@ describe('Unit Tests', () => {
       currentUser.setWithoutPropagation({ ...currentUser.get(), accessToken: 'access-token' });
       onGetOutput = vi.fn();
       workoutAPIQueueService.setGetOutputHandler(onGetOutput);
+      onFailedWrite = vi.fn();
+      workoutAPIQueueService.setFailedWriteHandler(onFailedWrite);
     });
 
     afterEach(async () => {
@@ -287,6 +290,18 @@ describe('Unit Tests', () => {
           expect(apiBackend.sentWorkoutApiRequests).toEqual([bad, next]);
           expect(consoleErrorSpy).toHaveBeenCalledOnce();
           expect(apiActivityService.state).toBe(ApiActivityState.Error);
+        });
+
+        it('calls the failed write handler once for the removed write', async () => {
+          apiBackend.queueWorkoutApiResponses(
+            MockAPIBackend.createWorkoutApiFailureResponse(APIErrorCode.BadRequest, 400)
+          );
+
+          workoutAPIQueueService.enqueueRequest(createDeleteSetRequest());
+          workoutAPIQueueService.enqueueRequest(createDeleteSetRequest());
+          await workoutAPIQueueService.skipWaitsAndProcessRequestsNow();
+
+          expect(onFailedWrite).toHaveBeenCalledOnce();
         });
       });
 

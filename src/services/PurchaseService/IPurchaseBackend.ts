@@ -17,7 +17,7 @@ export interface IPurchaseBackend {
   identify: (userId: UUID) => Promise<void>;
 
   /**
-   * Purchases the given entitlement. Resolves to when it now expires, or
+   * Purchases the given entitlement. Returns when it now expires, or
    * `null` when the user cancels.
    *
    * @param entitlement The entitlement to purchase.
@@ -27,7 +27,7 @@ export interface IPurchaseBackend {
   ) => Promise<{ expiresAt: Date | null } | null>;
 
   /**
-   * Resolves to the URL where the user manages their purchases, or `null`
+   * Returns the URL where the user manages their purchases, or `null`
    * when they have none to manage.
    */
   getManagementUrl: () => Promise<string | null>;

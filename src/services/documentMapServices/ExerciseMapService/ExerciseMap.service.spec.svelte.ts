@@ -426,7 +426,10 @@ describe('exerciseMapService CTO update methods', () => {
       const ctoIds = exerciseMapService.exerciseCTOs.map((cto) => cto._id);
       const cachedCTOMap = await LocalData.getDocumentMap(LocalData.storedKeyNames.exerciseCTOMap);
       exerciseMapService.setExerciseCTOs([]);
-      await LocalData.setDocumentMap(LocalData.storedKeyNames.exerciseCTOMap, cachedCTOMap ?? {});
+      await LocalData.setDocumentMap(
+        LocalData.storedKeyNames.exerciseCTOMap,
+        cachedCTOMap ?? { map: {} }
+      );
 
       await exerciseMapService.hydrate();
 
@@ -436,11 +439,11 @@ describe('exerciseMapService CTO update methods', () => {
 
     it('should report the cache complete only when the exercise map and CTO map are cached', async () => {
       await LocalData.clearWorkoutDocuments();
-      await LocalData.setDocumentMap(LocalData.storedKeyNames.exerciseMap, {});
+      await LocalData.setDocumentMap(LocalData.storedKeyNames.exerciseMap, { map: {} });
 
       expect(await exerciseMapService.hydrate()).toBe(false);
 
-      await LocalData.setDocumentMap(LocalData.storedKeyNames.exerciseCTOMap, {});
+      await LocalData.setDocumentMap(LocalData.storedKeyNames.exerciseCTOMap, { map: {} });
 
       expect(await exerciseMapService.hydrate()).toBe(true);
     });

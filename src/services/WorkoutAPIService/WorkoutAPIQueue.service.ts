@@ -10,7 +10,10 @@ import LoggingService from '$services/LoggingService/Logging.service';
 import WebSocketService from '$services/WebSocket.service';
 import { currentUser } from '$stores/local/currentUser/currentUser';
 import LocalData from '$util/LocalData/LocalData';
-import type { WorkoutAPIGetOutputHandler } from './WorkoutAPIQueue.service.types';
+import type {
+  WorkoutAPIFailedWriteHandler,
+  WorkoutAPIGetOutputHandler
+} from './WorkoutAPIQueue.service.types';
 
 /**
  * Sends workout API requests one at a time. Writes (insert / update / delete)
@@ -37,6 +40,7 @@ class WorkoutAPIQueueService {
    */
   #persistChain: Promise<void> = Promise.resolve();
   #onGetOutput: WorkoutAPIGetOutputHandler | null = null;
+  #onFailedWrite: WorkoutAPIFailedWriteHandler | null = null;
 
   /**
    * In-memory mirror of the persisted queue of writes. The disk copy in
@@ -82,6 +86,16 @@ class WorkoutAPIQueueService {
    */
   setGetOutputHandler(onGetOutput: WorkoutAPIGetOutputHandler): void {
     this.#onGetOutput = onGetOutput;
+  }
+
+  /**
+   * Sets the handler called after a write is removed because it failed
+   * permanently. Call once at startup, before any request is queued.
+   *
+   * @param onFailedWrite Reacts to the removed write
+   */
+  setFailedWriteHandler(onFailedWrite: WorkoutAPIFailedWriteHandler): void {
+    this.#onFailedWrite = onFailedWrite;
   }
 
   /**
@@ -162,7 +176,7 @@ class WorkoutAPIQueueService {
    * Sends requests until none are left, a retry is scheduled, the device is
    * offline, the user has to log in, or the queue is reset. While offline,
    * nothing is sent or retried until the next
-   * {@link skipWaitsAndProcessRequestsNow}, such as on the `online` event. Resolves to `true` when it stopped
+   * {@link skipWaitsAndProcessRequestsNow}, such as on the `online` event. Returns `true` when it stopped
    * because nothing was left to send.
    */
   async #runLoop(): Promise<boolean> {
@@ -216,7 +230,7 @@ class WorkoutAPIQueueService {
           errorCode === APIErrorCode.Unauthorized ||
           errorCode === APIErrorCode.InvalidRefreshToken
         ) {
-          // The initial fetch after login queues a get, which resumes the queue
+          // The refresh after login queues a get, which resumes the queue
           apiActivityService.setPending();
           return false;
         }
@@ -239,7 +253,7 @@ class WorkoutAPIQueueService {
   }
 
   /**
-   * Sends a request. Resolves to `null` when the request never reached the
+   * Sends a request. Returns `null` when the request never reached the
    * server or timed out.
    *
    * @param options The request to send
@@ -347,6 +361,7 @@ class WorkoutAPIQueueService {
     );
     if (write) {
       this.#removeWrite(write);
+      this.#onFailedWrite?.();
     } else {
       this.#removePendingGet(get);
     }
