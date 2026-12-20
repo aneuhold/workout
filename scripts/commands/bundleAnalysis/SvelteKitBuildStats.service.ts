@@ -50,11 +50,17 @@ class SvelteKitBuildStatsService {
     const pages = this.#readPageLoads();
     const appShell = this.#appShell(pages);
 
-    let stats = this.#readJson(BUNDLE_ANALYSIS_CONSTANTS.pluginStatsPath, this.#isWebpackStats);
+    let stats = this.#readJson(
+      BUNDLE_ANALYSIS_CONSTANTS.pluginStatsPath,
+      SvelteKitBuildStatsService.#isWebpackStats
+    );
     stats = this.#markAppShellAsInitial(stats, appShell);
     stats = this.#attachImportedCss(
       stats,
-      this.#readJson(BUNDLE_ANALYSIS_CONSTANTS.viteManifestPath, this.#isViteManifest)
+      this.#readJson(
+        BUNDLE_ANALYSIS_CONSTANTS.viteManifestPath,
+        SvelteKitBuildStatsService.#isViteManifest
+      )
     );
     stats = this.#useSizesOnDisk(stats);
 
@@ -77,9 +83,65 @@ class SvelteKitBuildStatsService {
   readBuild(labelDir: string): BundleAnalysisBuild {
     const { statsFileName, snapshotFileName } = BUNDLE_ANALYSIS_CONSTANTS;
     return {
-      snapshot: this.#readJson(resolve(labelDir, snapshotFileName), this.#isBuildSnapshot),
-      stats: this.#readJson(resolve(labelDir, statsFileName), this.#isWebpackStats)
+      snapshot: this.#readJson(
+        resolve(labelDir, snapshotFileName),
+        SvelteKitBuildStatsService.#isBuildSnapshot
+      ),
+      stats: this.#readJson(
+        resolve(labelDir, statsFileName),
+        SvelteKitBuildStatsService.#isWebpackStats
+      )
     };
+  }
+
+  /**
+   * Checks the top-level shape of webpack-format stats.
+   *
+   * @param value Parsed JSON.
+   */
+  static #isWebpackStats(value: unknown): value is WebpackStatsFiltered {
+    return (
+      SvelteKitBuildStatsService.#isRecord(value) &&
+      Array.isArray(value.assets) &&
+      Array.isArray(value.chunks) &&
+      Array.isArray(value.modules)
+    );
+  }
+
+  /**
+   * Checks that every manifest entry names its output file.
+   *
+   * @param value Parsed JSON.
+   */
+  static #isViteManifest(value: unknown): value is Manifest {
+    return (
+      SvelteKitBuildStatsService.#isRecord(value) &&
+      Object.values(value).every(
+        (chunk) => SvelteKitBuildStatsService.#isRecord(chunk) && typeof chunk.file === 'string'
+      )
+    );
+  }
+
+  /**
+   * Checks the top-level shape of a build snapshot.
+   *
+   * @param value Parsed JSON.
+   */
+  static #isBuildSnapshot(value: unknown): value is BundleAnalysisBuild['snapshot'] {
+    return (
+      SvelteKitBuildStatsService.#isRecord(value) &&
+      Array.isArray(value.pages) &&
+      Array.isArray(value.appShell)
+    );
+  }
+
+  /**
+   * Checks that a value is a plain object.
+   *
+   * @param value Value to check.
+   */
+  static #isRecord(value: unknown): value is Record<string, unknown> {
+    return typeof value === 'object' && value !== null && !Array.isArray(value);
   }
 
   /**
@@ -203,42 +265,6 @@ class SvelteKitBuildStatsService {
     if (!isExpected(value)) throw new Error(`Unexpected contents in ${path}`);
     return value;
   }
-
-  /**
-   * Checks the top-level shape of webpack-format stats.
-   *
-   * @param value Parsed JSON.
-   */
-  #isWebpackStats = (value: unknown): value is WebpackStatsFiltered =>
-    this.#isRecord(value) &&
-    Array.isArray(value.assets) &&
-    Array.isArray(value.chunks) &&
-    Array.isArray(value.modules);
-
-  /**
-   * Checks that every manifest entry names its output file.
-   *
-   * @param value Parsed JSON.
-   */
-  #isViteManifest = (value: unknown): value is Manifest =>
-    this.#isRecord(value) &&
-    Object.values(value).every((chunk) => this.#isRecord(chunk) && typeof chunk.file === 'string');
-
-  /**
-   * Checks the top-level shape of a build snapshot.
-   *
-   * @param value Parsed JSON.
-   */
-  #isBuildSnapshot = (value: unknown): value is BundleAnalysisBuild['snapshot'] =>
-    this.#isRecord(value) && Array.isArray(value.pages) && Array.isArray(value.appShell);
-
-  /**
-   * Checks that a value is a plain object.
-   *
-   * @param value Value to check.
-   */
-  #isRecord = (value: unknown): value is Record<string, unknown> =>
-    typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
 const svelteKitBuildStatsService = new SvelteKitBuildStatsService();

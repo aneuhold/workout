@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { getTooltipContext, Tooltip as TooltipPrimitive } from 'layerchart';
+  import { getChartContext, Tooltip as TooltipPrimitive } from 'layerchart';
   import type { Snippet } from 'svelte';
   import type { HTMLAttributes } from 'svelte/elements';
   import { cn, type WithElementRef, type WithoutChildren } from '$util/svelte-shadcn-util.js';
@@ -47,27 +47,39 @@
   } = $props();
 
   const chart = useChart();
-  const tooltipCtx = getTooltipContext();
+  const chartCtx = getChartContext();
+
+  // Only series with a defined value, since item-based charts (such as Pie / Arc) only give the
+  // hovered item a value
+  const visibleSeries = $derived(chartCtx.tooltip.series.filter((s) => s.value !== undefined));
 
   const formattedLabel = $derived.by(() => {
-    if (hideLabel || !tooltipCtx.payload.length) return null;
+    if (hideLabel || !visibleSeries.length) return null;
 
-    const [item] = tooltipCtx.payload;
-    const key = labelKey ?? item.label ?? item.name ?? 'value';
+    const [item] = visibleSeries;
+    const tooltipData: unknown = chartCtx.tooltip.data;
 
-    const itemConfig = getPayloadConfigFromPayload(chart.config, item, key);
+    // The x-axis value of the hovered data point (such as a Date or month string)
+    const dataLabel: unknown = tooltipData != null ? chartCtx.x(tooltipData) : undefined;
 
-    const value =
-      !labelKey && typeof label === 'string'
-        ? (chart.config[label].label ?? label)
-        : (itemConfig?.label ?? item.label);
+    const key = labelKey ?? item.label;
+    const itemConfig = getPayloadConfigFromPayload(chart.config, item, key, tooltipData);
+
+    let value: unknown;
+    if (!labelKey && typeof label === 'string') {
+      value = chart.config[label].label ?? label;
+    } else if (labelKey) {
+      value = itemConfig?.label ?? dataLabel;
+    } else {
+      value = dataLabel;
+    }
 
     if (value === undefined) return null;
     if (!labelFormatter) return value;
-    return labelFormatter(value, tooltipCtx.payload);
+    return labelFormatter(value, visibleSeries);
   });
 
-  const nestLabel = $derived(tooltipCtx.payload.length === 1 && indicator !== 'dot');
+  const nestLabel = $derived(visibleSeries.length === 1 && indicator !== 'dot');
 </script>
 
 {#snippet TooltipLabel()}
@@ -95,23 +107,28 @@
       {@render TooltipLabel()}
     {/if}
     <div class="grid gap-1.5">
-      {#each tooltipCtx.payload as item, i (item.key + i.toString())}
-        {@const key = nameKey || item.key || item.name || 'value'}
-        {@const itemConfig = getPayloadConfigFromPayload(chart.config, item, key)}
-        {@const indicatorColor = color || item.payload?.color || item.color}
+      {#each visibleSeries as item, i (`${item.key}${i}`)}
+        {@const key = nameKey || item.key || item.label || 'value'}
+        {@const itemConfig = getPayloadConfigFromPayload(
+          chart.config,
+          item,
+          key,
+          chartCtx.tooltip.data
+        )}
+        {@const indicatorColor = color || item.config.color || item.color}
         <div
           class={cn(
             '[&>svg]:text-muted-foreground flex w-full flex-wrap items-stretch gap-2 [&>svg]:size-2.5',
             indicator === 'dot' && 'items-center'
           )}
         >
-          {#if formatter && item.value !== undefined && item.name}
+          {#if formatter && item.value !== undefined && item.label}
             {@render formatter({
               value: item.value,
-              name: item.name,
+              name: item.label,
               item,
               index: i,
-              payload: tooltipCtx.payload
+              payload: visibleSeries
             })}
           {:else}
             {#if itemConfig?.icon}
@@ -141,7 +158,7 @@
                   {@render TooltipLabel()}
                 {/if}
                 <span class="text-muted-foreground">
-                  {itemConfig?.label || item.name}
+                  {itemConfig?.label || item.label}
                 </span>
               </div>
               {#if item.value !== undefined}
