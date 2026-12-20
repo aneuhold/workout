@@ -18,10 +18,8 @@
       // Stub the auth service so stories don't hit the real Capacitor /
       // Google plugin. Default behavior pretends the user cancelled the
       // popup; specific stories override `signIn` to drive other states.
-      const initSpy = spyOn(googleAuthService, 'init').mockResolvedValue(undefined);
       const signInSpy = spyOn(googleAuthService, 'signIn').mockResolvedValue(null);
       return () => {
-        initSpy.mockRestore();
         signInSpy.mockRestore();
       };
     }

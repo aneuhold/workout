@@ -1,11 +1,12 @@
 import { GOOGLE_CLIENT_ID } from '@aneuhold/core-ts-db-lib';
-import { SocialLogin } from '@capgo/capacitor-social-login';
+import type { SocialLogin } from '@capgo/capacitor-social-login';
 import LoggingService from '$services/LoggingService/Logging.service';
 
 /**
  * Google Sign-In service backed by `@capgo/capacitor-social-login`.
  * Same code path on web (OAuth2 popup) and native (Credential Manager / Google Sign-In SDK).
  * Returns the Google-signed ID token JWT used by `APIService.validateUser`.
+ * The plugin is imported on first use, so it stays out of every page's first load.
  */
 class GoogleAuthService {
   /**
@@ -25,7 +26,9 @@ class GoogleAuthService {
    * — without this, a single transient init error would brick sign-in for the
    * rest of the session.
    */
-  init(): Promise<void> {
+  async init(): Promise<typeof SocialLogin> {
+    // The SocialLogin is heavy.
+    const { SocialLogin } = await import('@capgo/capacitor-social-login');
     if (!this.#initPromise) {
       this.#initPromise = SocialLogin.initialize({
         google: {
@@ -37,7 +40,8 @@ class GoogleAuthService {
         throw e;
       });
     }
-    return this.#initPromise;
+    await this.#initPromise;
+    return SocialLogin;
   }
 
   /**
@@ -47,9 +51,9 @@ class GoogleAuthService {
    * response shape) so callers can surface an error to the user.
    */
   async signIn(): Promise<string | null> {
-    await this.init();
+    const socialLogin = await this.init();
     try {
-      const { result } = await SocialLogin.login({
+      const { result } = await socialLogin.login({
         provider: 'google',
         options: {}
       });
@@ -71,9 +75,9 @@ class GoogleAuthService {
    * Logs out of Google. No-op if the user never signed in.
    */
   async logout(): Promise<void> {
-    await this.init();
+    const socialLogin = await this.init();
     try {
-      await SocialLogin.logout({ provider: 'google' });
+      await socialLogin.logout({ provider: 'google' });
     } catch (e) {
       this.#log.warn('Google logout failed', e);
     }

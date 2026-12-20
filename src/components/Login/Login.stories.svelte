@@ -90,7 +90,6 @@
 <Story
   name="Google Sign-In Error"
   beforeEach={() => {
-    spyOn(googleAuthService, 'init').mockResolvedValue(undefined);
     spyOn(googleAuthService, 'signIn').mockRejectedValue(new Error('Mock sign-in failure'));
   }}
   play={async ({ canvasElement }) => {
