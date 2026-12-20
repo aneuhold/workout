@@ -31,6 +31,12 @@ export default abstract class AbstractDocumentMapStoreService {
   public abstract persistToLocalData(): void;
 
   /**
+   * Forgets the `lastSyncDate`, so the next refresh gets every document of
+   * this type and replaces the map with it.
+   */
+  public abstract clearLastSyncDate(): void;
+
+  /**
    * This service's part of the get sent by a refresh.
    */
   public abstract getRefreshGetOptions(): NonNullable<ProjectWorkoutPrimaryEndpointOptions['get']>;

@@ -478,6 +478,21 @@ describe('DocumentMapStoreService', () => {
     });
   });
 
+  describe('clearLastSyncDate', () => {
+    it('should keep the map, persist it without a lastSyncDate, and get all documents next', () => {
+      service.setMap({ [doc1._id]: doc1 }, new Date());
+
+      service.clearLastSyncDate();
+
+      expect(service.allDocs).toEqual([doc1]);
+      expect(setDocumentMapSpy).toHaveBeenLastCalledWith(LocalData.storedKeyNames.setMap, {
+        map: { [doc1._id]: doc1 },
+        lastSyncDate: undefined
+      });
+      expect(service.getRefreshGetOptions()).toEqual({ [testKey]: { all: true } });
+    });
+  });
+
   describe('setMap', () => {
     it('should clear the lastSyncDate when none is given', () => {
       service.setMap({ [doc1._id]: doc1 }, new Date());

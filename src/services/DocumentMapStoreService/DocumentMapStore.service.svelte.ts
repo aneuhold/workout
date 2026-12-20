@@ -190,6 +190,10 @@ export default abstract class DocumentMapStoreService<
     });
   }
 
+  public override clearLastSyncDate(): void {
+    this.setMap(this.#mapState);
+  }
+
   public override getRefreshGetOptions(): NonNullable<ProjectWorkoutPrimaryEndpointOptions['get']> {
     const key = this.workoutApiInsertKey;
     const lastSyncDate = this.#lastSyncDate;

@@ -13,3 +13,9 @@ export type WorkoutAPIGetOutputHandler = (
   output: ProjectWorkoutPrimaryOutput,
   input: ProjectWorkoutPrimaryEndpointOptions
 ) => void;
+
+/**
+ * Reacts to a write the queue removed because it failed permanently, so the
+ * server never applied it.
+ */
+export type WorkoutAPIFailedWriteHandler = () => void;

@@ -40,6 +40,14 @@ export default class WorkoutAPIService {
       }
       this.#pendingRefresh = false;
     });
+    workoutAPIQueueService.setFailedWriteHandler(() => {
+      this.#apiOutputHandlers.forEach((handler) => {
+        handler.clearLastSyncDate();
+      });
+      // Refresh data is called here because it only queues a get, which should at least fix what
+      // is on screen.
+      this.refreshData();
+    });
   }
 
   /**

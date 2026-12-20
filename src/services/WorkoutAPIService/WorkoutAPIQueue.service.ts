@@ -10,7 +10,10 @@ import LoggingService from '$services/LoggingService/Logging.service';
 import WebSocketService from '$services/WebSocket.service';
 import { currentUser } from '$stores/local/currentUser/currentUser';
 import LocalData from '$util/LocalData/LocalData';
-import type { WorkoutAPIGetOutputHandler } from './WorkoutAPIQueue.service.types';
+import type {
+  WorkoutAPIFailedWriteHandler,
+  WorkoutAPIGetOutputHandler
+} from './WorkoutAPIQueue.service.types';
 
 /**
  * Sends workout API requests one at a time. Writes (insert / update / delete)
@@ -37,6 +40,7 @@ class WorkoutAPIQueueService {
    */
   #persistChain: Promise<void> = Promise.resolve();
   #onGetOutput: WorkoutAPIGetOutputHandler | null = null;
+  #onFailedWrite: WorkoutAPIFailedWriteHandler | null = null;
 
   /**
    * In-memory mirror of the persisted queue of writes. The disk copy in
@@ -82,6 +86,16 @@ class WorkoutAPIQueueService {
    */
   setGetOutputHandler(onGetOutput: WorkoutAPIGetOutputHandler): void {
     this.#onGetOutput = onGetOutput;
+  }
+
+  /**
+   * Sets the handler called after a write is removed because it failed
+   * permanently. Call once at startup, before any request is queued.
+   *
+   * @param onFailedWrite Reacts to the removed write
+   */
+  setFailedWriteHandler(onFailedWrite: WorkoutAPIFailedWriteHandler): void {
+    this.#onFailedWrite = onFailedWrite;
   }
 
   /**
@@ -347,6 +361,7 @@ class WorkoutAPIQueueService {
     );
     if (write) {
       this.#removeWrite(write);
+      this.#onFailedWrite?.();
     } else {
       this.#removePendingGet(get);
     }

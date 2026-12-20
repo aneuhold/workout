@@ -79,6 +79,12 @@ class UserConfigService extends AbstractDocumentMapStoreService {
     this.setWithoutApiPersist(updater(config));
   }
 
+  /**
+   * Does nothing: the config is always fetched in full, so it has no
+   * `lastSyncDate`.
+   */
+  public override clearLastSyncDate(): void {}
+
   public override persistToLocalData(): void {
     void LocalData.setWorkoutUserConfig(this.#config);
   }
