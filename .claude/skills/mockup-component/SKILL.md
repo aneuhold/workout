@@ -25,8 +25,8 @@ Create a mockup component and associated Storybook stories for the requested com
    - Create a separate stories file as `<ComponentName>.AltDesign<IterationNum>.stories.svelte`.
 
 4. **Storybook stories should:**
-   - Use the Svelte CSF format with `@storybook/addon-svelte-csf` and `defineMeta`.
-   - Import utility functions from `#storybook/storybookUtil.ts` (e.g., `createTextArgTypes`, `createBoolArgTypes`, `createNumberArgTypes`).
+   - Use the Svelte CSF format with `defineMeta` imported from `@storybook/sveltekit`.
+   - Import utility functions from `#storybook/storybookUtil.ts` (e.g., `createEnumArgType`, `createInvisibleArgTypes`).
    - Use the `SB*Example.svelte` wrapper as the component in `defineMeta`.
    - Follow existing title conventions: `'UI Components/<Name>'` for UI components, `'Components/<Name>'` for feature components. Append `' Alt Design <IterationNum>'` to the title for alternate designs.
    - Include at least a default story and any relevant variant stories.

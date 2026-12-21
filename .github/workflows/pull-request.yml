@@ -191,15 +191,14 @@ jobs:
           PERF_TEST_USERNAME: ${{ secrets.PERF_TEST_USERNAME }}
           PERF_TEST_PASSWORD: ${{ secrets.PERF_TEST_PASSWORD }}
 
-      # Measure main first, then PR. `vite preview` always serves `./build/`
-      # using the manifest in `./.svelte-kit/`, so swap whichever ref is under
-      # measurement into those paths between runs. Same runner across both →
+      # Measure main first, then PR. The perf web server statically serves
+      # `./build/`, so swap whichever ref is under measurement into that path
+      # between runs. Same runner across both →
       # cross-runner noise is removed from the comparison.
       - name: Stage main build
         run: |
-          rm -rf build .svelte-kit
+          rm -rf build
           cp -a perfBuilds/main/build .
-          cp -a perfBuilds/main/.svelte-kit .
 
       - name: Measure main
         run: pnpm tsx scripts/commands/perf/runPerf.ts --label=main
@@ -209,9 +208,8 @@ jobs:
 
       - name: Stage PR build
         run: |
-          rm -rf build .svelte-kit
+          rm -rf build
           cp -a perfBuilds/pr/build .
-          cp -a perfBuilds/pr/.svelte-kit .
 
       - name: Measure PR
         run: pnpm tsx scripts/commands/perf/runPerf.ts --label=pr
