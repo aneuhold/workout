@@ -1,5 +1,5 @@
 <script module lang="ts">
-  import { defineMeta } from '@storybook/addon-svelte-csf';
+  import { defineMeta } from '@storybook/sveltekit';
   import { createEnumArgType } from '#storybook/storybookUtil.ts';
   import SBMesocyclePageExample, { MesocyclePageStoryMode } from './SBMesocyclePageExample.svelte';
 

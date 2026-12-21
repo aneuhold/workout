@@ -1,5 +1,5 @@
 <script module lang="ts">
-  import { defineMeta } from '@storybook/addon-svelte-csf';
+  import { defineMeta } from '@storybook/sveltekit';
   import { userEvent, within } from 'storybook/test';
   import { FullAppScenario } from '#services/MockScenarioService/types.ts';
   import {

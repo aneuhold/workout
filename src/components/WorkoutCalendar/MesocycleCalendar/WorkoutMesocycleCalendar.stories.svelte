@@ -1,5 +1,5 @@
 <script module lang="ts">
-  import { defineMeta } from '@storybook/addon-svelte-csf';
+  import { defineMeta } from '@storybook/sveltekit';
   import { createNumberArgTypes, createTextArgTypes } from '#storybook/storybookUtil.ts';
   import SBWorkoutMesocycleCalendarExample from './SBWorkoutMesocycleCalendarExample.svelte';
 

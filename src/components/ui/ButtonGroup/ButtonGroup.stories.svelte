@@ -1,5 +1,5 @@
 <script module lang="ts">
-  import { defineMeta } from '@storybook/addon-svelte-csf';
+  import { defineMeta } from '@storybook/sveltekit';
   import { IconAlertCircle, IconEdit, IconTrash } from '@tabler/icons-svelte';
   import { fn } from 'storybook/test';
   import { createInvisibleArgTypes } from '#storybook/storybookUtil.ts';

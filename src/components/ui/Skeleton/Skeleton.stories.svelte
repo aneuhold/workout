@@ -1,5 +1,5 @@
 <script module lang="ts">
-  import { defineMeta } from '@storybook/addon-svelte-csf';
+  import { defineMeta } from '@storybook/sveltekit';
   import { createEnumArgType, createInvisibleArgTypes } from '#storybook/storybookUtil.ts';
   import SBSkeletonExample, { SBSkeletonExampleLayoutType } from './SBSkeletonExample.svelte';
 
