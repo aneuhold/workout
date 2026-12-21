@@ -21,8 +21,8 @@
 
 <script lang="ts">
   import type { ComponentProps } from 'svelte';
-  import Button from '$ui/Button/Button.svelte';
-  import { cn } from '$util/svelte-shadcn-util.js';
+  import Button from '#ui/Button/Button.svelte';
+  import { cn } from '#util/svelte-shadcn-util.ts';
 
   let {
     ref = $bindable(null),

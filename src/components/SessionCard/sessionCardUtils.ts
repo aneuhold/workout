@@ -1,6 +1,6 @@
 import type { WorkoutSession, WorkoutSessionExercise, WorkoutSet } from '@aneuhold/core-ts-db-lib';
 import { WorkoutSessionExerciseService, WorkoutSetService } from '@aneuhold/core-ts-db-lib';
-import { SessionStatus } from './sessionCardTypes';
+import { SessionStatus } from './sessionCardTypes.ts';
 
 /**
  * Determines the display status of a session for the sessions page.

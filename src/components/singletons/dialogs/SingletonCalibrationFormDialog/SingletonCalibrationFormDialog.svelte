@@ -24,18 +24,18 @@
     WorkoutExerciseCalibrationService
   } from '@aneuhold/core-ts-db-lib';
   import { untrack } from 'svelte';
-  import exerciseCalibrationMapService from '$services/documentMapServices/ExerciseCalibrationMapService/ExerciseCalibrationMap.service.svelte';
-  import stringFormatService from '$services/StringFormat.service';
-  import { currentUserId } from '$stores/derived/currentUserId';
-  import Button, { buttonVariants } from '$ui/Button/Button.svelte';
-  import Dialog from '$ui/Dialog/Dialog.svelte';
-  import DialogClose from '$ui/Dialog/DialogClose.svelte';
-  import DialogContent from '$ui/Dialog/DialogContent.svelte';
-  import DialogFooter from '$ui/Dialog/DialogFooter.svelte';
-  import DialogHeader from '$ui/Dialog/DialogHeader.svelte';
-  import DialogTitle from '$ui/Dialog/DialogTitle.svelte';
-  import Input from '$ui/Input/Input.svelte';
-  import Label from '$ui/Label/Label.svelte';
+  import exerciseCalibrationMapService from '#services/documentMapServices/ExerciseCalibrationMapService/ExerciseCalibrationMap.service.svelte.ts';
+  import stringFormatService from '#services/StringFormat.service.ts';
+  import { currentUserId } from '#stores/derived/currentUserId.ts';
+  import Button, { buttonVariants } from '#ui/Button/Button.svelte';
+  import Dialog from '#ui/Dialog/Dialog.svelte';
+  import DialogClose from '#ui/Dialog/DialogClose.svelte';
+  import DialogContent from '#ui/Dialog/DialogContent.svelte';
+  import DialogFooter from '#ui/Dialog/DialogFooter.svelte';
+  import DialogHeader from '#ui/Dialog/DialogHeader.svelte';
+  import DialogTitle from '#ui/Dialog/DialogTitle.svelte';
+  import Input from '#ui/Input/Input.svelte';
+  import Label from '#ui/Label/Label.svelte';
 
   let weight = $state<number | undefined>();
   let reps = $state<number | undefined>();

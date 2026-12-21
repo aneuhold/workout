@@ -1,12 +1,6 @@
 <script module lang="ts">
-  import { defineMeta } from '@storybook/addon-svelte-csf';
-  import { ApiActivityState } from '$services/ApiActivityService/types';
-  import {
-    createBoolArgTypes,
-    createEnumArgType,
-    createNumberArgTypes,
-    createTextArgTypes
-  } from '$storybook/storybookUtil';
+  import { defineMeta } from '@storybook/sveltekit';
+  import { ApiActivityState } from '#services/ApiActivityService/types.ts';
   import SBTopBarExample from './SBTopBarExample.svelte';
 
   const { Story } = defineMeta({
@@ -15,12 +9,6 @@
     component: SBTopBarExample,
     parameters: {
       layout: 'fullscreen'
-    },
-    argTypes: {
-      ...createTextArgTypes('username'),
-      ...createBoolArgTypes('timerActive'),
-      ...createNumberArgTypes('timerSeconds'),
-      syncState: createEnumArgType(ApiActivityState)
     },
     args: {
       username: 'John Doe',

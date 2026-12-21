@@ -4,8 +4,8 @@ import webpackStats from 'rollup-plugin-webpack-stats';
 import type { WebpackStatsFiltered } from 'rollup-plugin-webpack-stats/transform';
 import type { Manifest, Plugin } from 'vite';
 import { brotliCompressSync, constants } from 'zlib';
-import { BUNDLE_ANALYSIS_CONSTANTS } from './bundleAnalysisConstants.js';
-import type { BundleAnalysisBuild, BundleAnalysisPageLoad } from './types.js';
+import { BUNDLE_ANALYSIS_CONSTANTS } from './bundleAnalysisConstants.ts';
+import type { BundleAnalysisBuild, BundleAnalysisPageLoad } from './types.ts';
 
 /**
  * Records what a SvelteKit static build ships, for the bundle size report.

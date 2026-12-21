@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { WorkoutMesocycleCalendarLabelEntry } from './workoutMesocycleCalendarTypes';
+  import type { WorkoutMesocycleCalendarLabelEntry } from './workoutMesocycleCalendarTypes.ts';
 
   let { labels }: { labels: WorkoutMesocycleCalendarLabelEntry[] } = $props();
 

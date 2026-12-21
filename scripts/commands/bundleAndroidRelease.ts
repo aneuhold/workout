@@ -1,4 +1,4 @@
-import androidProjectService from '../services/AndroidProject.service';
+import androidProjectService from '../services/AndroidProject.service.ts';
 
 androidProjectService.writeSigningConfigFromEnvironment();
 androidProjectService.syncWebAssets();

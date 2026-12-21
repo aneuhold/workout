@@ -7,16 +7,16 @@
 <script lang="ts">
   import type { UUID } from 'crypto';
   import { untrack } from 'svelte';
-  import SingletonEditSetDialog from '$components/singletons/dialogs/SingletonEditSetDialog/SingletonEditSetDialog.svelte';
-  import SingletonExercisePickerDialog from '$components/singletons/dialogs/SingletonExercisePickerDialog/SingletonExercisePickerDialog.svelte';
-  import Button from '$ui/Button/Button.svelte';
-  import sessionPageService from './SessionPage.service.svelte';
-  import SessionPageExerciseCard from './SessionPageExerciseCard';
-  import SessionPageHeader from './SessionPageHeader';
+  import SingletonEditSetDialog from '#components/singletons/dialogs/SingletonEditSetDialog/SingletonEditSetDialog.svelte';
+  import SingletonExercisePickerDialog from '#components/singletons/dialogs/SingletonExercisePickerDialog/SingletonExercisePickerDialog.svelte';
+  import Button from '#ui/Button/Button.svelte';
+  import sessionPageService from './SessionPage.service.svelte.ts';
+  import SessionPageExerciseCard from './SessionPageExerciseCard/index.ts';
+  import SessionPageHeader from './SessionPageHeader/index.ts';
   import SessionPageStartDatePicker from './SessionPageHeader/SessionPageStartDatePicker.svelte';
   import SessionPageProgressBar from './SessionPageProgressBar.svelte';
   import SessionPageSummaryCard from './SessionPageSummaryCard.svelte';
-  import { SessionPageMode } from './sessionPageTypes';
+  import { SessionPageMode } from './sessionPageTypes.ts';
 
   let {
     sessionId,

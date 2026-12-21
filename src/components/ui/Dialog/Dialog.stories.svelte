@@ -1,14 +1,10 @@
 <script module lang="ts">
-  import { defineMeta } from '@storybook/addon-svelte-csf';
-  import { createTextArgTypes } from '$storybook/storybookUtil';
+  import { defineMeta } from '@storybook/sveltekit';
   import SBDialogExample from './SBDialogExample.svelte';
 
   const { Story } = defineMeta({
     title: 'UI Components/Dialog',
     component: SBDialogExample,
-    argTypes: {
-      ...createTextArgTypes('triggerText', 'title', 'description')
-    },
     args: {
       triggerText: 'Open Dialog',
       title: 'Dialog Title',

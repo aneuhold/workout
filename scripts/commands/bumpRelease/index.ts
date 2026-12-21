@@ -1,7 +1,7 @@
 import { select } from '@inquirer/prompts';
-import appVersionService from '../../services/AppVersion.service';
-import semverBumpService from './SemverBump.service';
-import { BumpKind } from './types';
+import appVersionService from '../../services/AppVersion.service.ts';
+import semverBumpService from './SemverBump.service.ts';
+import { BumpKind } from './types.ts';
 
 /**
  * Bumps the app version, taking the segment to bump from the first CLI

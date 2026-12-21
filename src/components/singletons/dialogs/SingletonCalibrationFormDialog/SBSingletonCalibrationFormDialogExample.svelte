@@ -1,8 +1,8 @@
 <script lang="ts">
   import type { WorkoutExercise } from '@aneuhold/core-ts-db-lib';
   import { untrack } from 'svelte';
-  import MockDataService from '$services/MockDataService/MockData.service';
-  import Button from '$ui/Button/Button.svelte';
+  import MockDataService from '#services/MockDataService/MockData.service.ts';
+  import Button from '#ui/Button/Button.svelte';
   import SingletonCalibrationFormDialog from './SingletonCalibrationFormDialog.svelte';
   import { calibrationFormDialog } from './SingletonCalibrationFormDialog.svelte';
 

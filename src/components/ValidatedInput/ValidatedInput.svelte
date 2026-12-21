@@ -8,7 +8,7 @@
 -->
 <script lang="ts">
   import type { HTMLInputTypeAttribute } from 'svelte/elements';
-  import Input from '$ui/Input/Input.svelte';
+  import Input from '#ui/Input/Input.svelte';
 
   let {
     /** The current valid value. Only updates when input passes validation. */

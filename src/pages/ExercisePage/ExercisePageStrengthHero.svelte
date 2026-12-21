@@ -11,9 +11,9 @@
     WorkoutExerciseCalibrationService,
     type WorkoutSet
   } from '@aneuhold/core-ts-db-lib';
-  import stringFormatService from '$services/StringFormat.service';
-  import Card from '$ui/Card/Card.svelte';
-  import CardContent from '$ui/Card/CardContent.svelte';
+  import stringFormatService from '#services/StringFormat.service.ts';
+  import Card from '#ui/Card/Card.svelte';
+  import CardContent from '#ui/Card/CardContent.svelte';
 
   let {
     bestCalibration,

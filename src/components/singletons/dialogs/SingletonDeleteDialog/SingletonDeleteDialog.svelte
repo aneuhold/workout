@@ -6,7 +6,7 @@
 -->
 <script lang="ts" module>
   import type { UUID } from 'crypto';
-  import { WorkoutDocumentType } from '$util/WorkoutDocumentType';
+  import { WorkoutDocumentType } from '#util/WorkoutDocumentType.ts';
 
   type ItemType =
     WorkoutDocumentType.Exercise | WorkoutDocumentType.MuscleGroup | WorkoutDocumentType.Equipment;
@@ -23,21 +23,21 @@
 </script>
 
 <script lang="ts">
-  import equipmentTypeMapService from '$services/documentMapServices/EquipmentTypeMapService/EquipmentTypeMap.service.svelte';
-  import exerciseCalibrationMapService from '$services/documentMapServices/ExerciseCalibrationMapService/ExerciseCalibrationMap.service.svelte';
-  import exerciseMapService from '$services/documentMapServices/ExerciseMapService/ExerciseMap.service.svelte';
-  import mesocycleMapService from '$services/documentMapServices/MesocycleMapService/MesocycleMap.service.svelte';
-  import muscleGroupMapService from '$services/documentMapServices/MuscleGroupMapService/MuscleGroupMap.service.svelte';
-  import sessionExerciseMapService from '$services/documentMapServices/SessionExerciseMapService/SessionExerciseMap.service.svelte';
-  import stringFormatService from '$services/StringFormat.service';
-  import AlertDialog from '$ui/AlertDialog/AlertDialog.svelte';
-  import AlertDialogAction from '$ui/AlertDialog/AlertDialogAction.svelte';
-  import AlertDialogCancel from '$ui/AlertDialog/AlertDialogCancel.svelte';
-  import AlertDialogContent from '$ui/AlertDialog/AlertDialogContent.svelte';
-  import AlertDialogDescription from '$ui/AlertDialog/AlertDialogDescription.svelte';
-  import AlertDialogFooter from '$ui/AlertDialog/AlertDialogFooter.svelte';
-  import AlertDialogHeader from '$ui/AlertDialog/AlertDialogHeader.svelte';
-  import AlertDialogTitle from '$ui/AlertDialog/AlertDialogTitle.svelte';
+  import equipmentTypeMapService from '#services/documentMapServices/EquipmentTypeMapService/EquipmentTypeMap.service.svelte.ts';
+  import exerciseCalibrationMapService from '#services/documentMapServices/ExerciseCalibrationMapService/ExerciseCalibrationMap.service.svelte.ts';
+  import exerciseMapService from '#services/documentMapServices/ExerciseMapService/ExerciseMap.service.svelte.ts';
+  import mesocycleMapService from '#services/documentMapServices/MesocycleMapService/MesocycleMap.service.svelte.ts';
+  import muscleGroupMapService from '#services/documentMapServices/MuscleGroupMapService/MuscleGroupMap.service.svelte.ts';
+  import sessionExerciseMapService from '#services/documentMapServices/SessionExerciseMapService/SessionExerciseMap.service.svelte.ts';
+  import stringFormatService from '#services/StringFormat.service.ts';
+  import AlertDialog from '#ui/AlertDialog/AlertDialog.svelte';
+  import AlertDialogAction from '#ui/AlertDialog/AlertDialogAction.svelte';
+  import AlertDialogCancel from '#ui/AlertDialog/AlertDialogCancel.svelte';
+  import AlertDialogContent from '#ui/AlertDialog/AlertDialogContent.svelte';
+  import AlertDialogDescription from '#ui/AlertDialog/AlertDialogDescription.svelte';
+  import AlertDialogFooter from '#ui/AlertDialog/AlertDialogFooter.svelte';
+  import AlertDialogHeader from '#ui/AlertDialog/AlertDialogHeader.svelte';
+  import AlertDialogTitle from '#ui/AlertDialog/AlertDialogTitle.svelte';
 
   function typeLabel(type: ItemType): string {
     switch (type) {

@@ -5,15 +5,15 @@
 -->
 <script lang="ts">
   import { IconChevronRight } from '@tabler/icons-svelte';
-  import exerciseMapService from '$services/documentMapServices/ExerciseMapService/ExerciseMap.service.svelte';
-  import stringFormatService from '$services/StringFormat.service';
-  import Badge from '$ui/Badge/Badge.svelte';
-  import Button from '$ui/Button/Button.svelte';
-  import Card from '$ui/Card/Card.svelte';
-  import CardContent from '$ui/Card/CardContent.svelte';
-  import CardHeader from '$ui/Card/CardHeader.svelte';
-  import { cn } from '$util/svelte-shadcn-util';
-  import { HeroCardAction, type HeroCardState } from './heroCardUtils';
+  import exerciseMapService from '#services/documentMapServices/ExerciseMapService/ExerciseMap.service.svelte.ts';
+  import stringFormatService from '#services/StringFormat.service.ts';
+  import Badge from '#ui/Badge/Badge.svelte';
+  import Button from '#ui/Button/Button.svelte';
+  import Card from '#ui/Card/Card.svelte';
+  import CardContent from '#ui/Card/CardContent.svelte';
+  import CardHeader from '#ui/Card/CardHeader.svelte';
+  import { cn } from '#util/svelte-shadcn-util.ts';
+  import { HeroCardAction, type HeroCardState } from './heroCardUtils.ts';
 
   let {
     state,

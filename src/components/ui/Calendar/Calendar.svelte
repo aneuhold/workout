@@ -2,7 +2,7 @@
   import { type DateValue, isEqualMonth } from '@internationalized/date';
   import { Calendar as CalendarPrimitive } from 'bits-ui';
   import type { Snippet } from 'svelte';
-  import { cn, type WithoutChildrenOrChild } from '$util/svelte-shadcn-util.js';
+  import { cn, type WithoutChildrenOrChild } from '#util/svelte-shadcn-util.ts';
   import type { ButtonVariant } from '../Button/Button.svelte';
   import CalendarCaption from './CalendarCaption.svelte';
   import CalendarCell from './CalendarCell.svelte';

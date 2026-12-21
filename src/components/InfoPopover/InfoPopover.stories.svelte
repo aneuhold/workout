@@ -1,6 +1,6 @@
 <script module lang="ts">
-  import { defineMeta } from '@storybook/addon-svelte-csf';
-  import { createInvisibleArgTypes } from '$storybook/storybookUtil';
+  import { defineMeta } from '@storybook/sveltekit';
+  import { createInvisibleArgTypes } from '#storybook/storybookUtil.ts';
   import InfoPopover from './InfoPopover.svelte';
 
   const { Story } = defineMeta({
@@ -9,7 +9,6 @@
     argTypes: {
       ...createInvisibleArgTypes('children'),
       size: {
-        control: { type: 'number' },
         description: 'Icon size in pixels'
       }
     },

@@ -1,14 +1,13 @@
 <script module lang="ts">
-  import { defineMeta } from '@storybook/addon-svelte-csf';
-  import { createEnumArgType, createInvisibleArgTypes } from '$storybook/storybookUtil';
+  import { defineMeta } from '@storybook/sveltekit';
+  import { createInvisibleArgTypes } from '#storybook/storybookUtil.ts';
   import SBSkeletonExample, { SBSkeletonExampleLayoutType } from './SBSkeletonExample.svelte';
 
   const { Story } = defineMeta({
     title: 'UI Components/Skeleton',
     component: SBSkeletonExample,
     argTypes: {
-      ...createInvisibleArgTypes('ref'),
-      layout: createEnumArgType(SBSkeletonExampleLayoutType)
+      ...createInvisibleArgTypes('ref')
     }
   });
 </script>

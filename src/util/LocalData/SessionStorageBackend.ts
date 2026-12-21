@@ -1,4 +1,4 @@
-import type { ILocalDataBackend } from './ILocalDataBackend';
+import type { ILocalDataBackend } from './ILocalDataBackend.ts';
 
 /**
  * `window.sessionStorage`-backed implementation. Values are partitioned by

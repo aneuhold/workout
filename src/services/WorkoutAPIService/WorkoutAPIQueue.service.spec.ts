@@ -16,15 +16,15 @@ import {
   type MockInstance,
   vi
 } from 'vitest';
-import apiActivityService from '$services/ApiActivityService/ApiActivity.service.svelte';
-import { ApiActivityState } from '$services/ApiActivityService/types';
-import setMapServiceMock from '$services/documentMapServices/SetMapService/SetMap.service.mock';
-import setMapService from '$services/documentMapServices/SetMapService/SetMap.service.svelte';
-import MockAPIBackend from '$services/MockBackendService/MockAPIBackend';
-import { currentUser } from '$stores/local/currentUser/currentUser';
-import { ctoGet } from '$util/ctoGet';
-import LocalData from '$util/LocalData/LocalData';
-import workoutAPIQueueService from './WorkoutAPIQueue.service';
+import apiActivityService from '#services/ApiActivityService/ApiActivity.service.svelte.ts';
+import { ApiActivityState } from '#services/ApiActivityService/types.ts';
+import setMapServiceMock from '#services/documentMapServices/SetMapService/SetMap.service.mock.ts';
+import setMapService from '#services/documentMapServices/SetMapService/SetMap.service.svelte.ts';
+import MockAPIBackend from '#services/MockBackendService/MockAPIBackend.ts';
+import { currentUser } from '#stores/local/currentUser/currentUser.ts';
+import { ctoGet } from '#util/ctoGet.ts';
+import LocalData from '#util/LocalData/LocalData.ts';
+import workoutAPIQueueService from './WorkoutAPIQueue.service.ts';
 
 describe('Unit Tests', () => {
   describe('WorkoutAPIQueueService', () => {

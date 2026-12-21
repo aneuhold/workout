@@ -1,6 +1,6 @@
 <script lang="ts">
-  import TimerPage from '$pages/TimerPage/TimerPage.svelte';
-  import { timerPageInfo } from './pageInfo';
+  import TimerPage from '#pages/TimerPage/TimerPage.svelte';
+  import { timerPageInfo } from './pageInfo.ts';
 </script>
 
 <svelte:head>

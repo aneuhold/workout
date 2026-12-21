@@ -1,7 +1,7 @@
 <script module lang="ts">
-  import { defineMeta } from '@storybook/addon-svelte-csf';
+  import { defineMeta } from '@storybook/sveltekit';
   import { IconAlertCircle, IconAlertTriangle, IconInfoCircle } from '@tabler/icons-svelte';
-  import { createInvisibleArgTypes } from '$storybook/storybookUtil';
+  import { createInvisibleArgTypes } from '#storybook/storybookUtil.ts';
   import Alert from './Alert.svelte';
   import AlertDescription from './AlertDescription.svelte';
   import AlertTitle from './AlertTitle.svelte';
@@ -10,11 +10,7 @@
     title: 'UI Components/Alert',
     component: Alert,
     argTypes: {
-      ...createInvisibleArgTypes('ref', 'children'),
-      variant: {
-        control: { type: 'select' },
-        options: ['default', 'destructive', 'warn']
-      }
+      ...createInvisibleArgTypes('ref')
     },
     args: {
       variant: 'default'

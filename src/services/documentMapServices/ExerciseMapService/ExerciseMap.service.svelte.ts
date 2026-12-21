@@ -18,10 +18,10 @@ import {
 } from '@aneuhold/core-ts-db-lib';
 import type { UUID } from 'crypto';
 import { SvelteMap } from 'svelte/reactivity';
-import DocumentMapStoreService from '$services/DocumentMapStoreService/DocumentMapStore.service.svelte';
-import { ctoGet } from '$util/ctoGet';
-import LocalData from '$util/LocalData/LocalData';
-import equipmentTypeMapService from '../EquipmentTypeMapService/EquipmentTypeMap.service.svelte';
+import DocumentMapStoreService from '#services/DocumentMapStoreService/DocumentMapStore.service.svelte.ts';
+import { ctoGet } from '#util/ctoGet.ts';
+import LocalData from '#util/LocalData/LocalData.ts';
+import equipmentTypeMapService from '../EquipmentTypeMapService/EquipmentTypeMap.service.svelte.ts';
 
 class ExerciseDocumentMapService extends DocumentMapStoreService<WorkoutExercise> {
   /** Keyed by exercise ID (same as the CTO's `_id`). */

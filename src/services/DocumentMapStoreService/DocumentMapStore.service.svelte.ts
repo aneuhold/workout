@@ -5,16 +5,15 @@ import type {
 import {
   type BaseDocument,
   type BaseDocumentWithAuditDates,
-  type DocumentMap,
-  DocumentService
+  type DocumentMap
 } from '@aneuhold/core-ts-db-lib';
 import type { UUID } from 'crypto';
 import type { Updater } from 'svelte/store';
-import LoggingService from '$services/LoggingService/Logging.service';
-import WorkoutAPIService from '$services/WorkoutAPIService/WorkoutAPI.service';
-import LocalData from '$util/LocalData/LocalData';
-import AbstractDocumentMapStoreService from './AbstractDocumentMapStore.service';
-import type { DocumentInsertOrUpdateInfo, UpsertManyInfo, WorkoutApiInsertKey } from './types';
+import LoggingService from '#services/LoggingService/Logging.service.ts';
+import WorkoutAPIService from '#services/WorkoutAPIService/WorkoutAPI.service.ts';
+import LocalData from '#util/LocalData/LocalData.ts';
+import AbstractDocumentMapStoreService from './AbstractDocumentMapStore.service.ts';
+import type { DocumentInsertOrUpdateInfo, UpsertManyInfo, WorkoutApiInsertKey } from './types.ts';
 
 /**
  * A service which manages a Svelte reactive store that directly maps to a
@@ -77,21 +76,6 @@ export default abstract class DocumentMapStoreService<
    */
   public getDocsWithIds(ids: UUID[]): T[] {
     return ids.map((id) => this.#mapState[id]).filter((doc): doc is T => doc !== undefined);
-  }
-
-  /**
-   * Gets a snapshot of the entire document map.
-   */
-  public getMap(): Map<UUID, T> {
-    const snapshot = $state.snapshot(this.#mapState);
-    // eslint-disable-next-line svelte/prefer-svelte-reactivity
-    const map = new Map<UUID, T>();
-    Object.values(snapshot).forEach((doc) => {
-      if (doc) {
-        map.set(doc._id, DocumentService.deepCopy(doc));
-      }
-    });
-    return map;
   }
 
   /**

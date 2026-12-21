@@ -1,7 +1,7 @@
 <script lang="ts">
   import { IconCircleFilled } from '@tabler/icons-svelte';
   import { RadioGroup as RadioGroupPrimitive } from 'bits-ui';
-  import { cn, type WithoutChildrenOrChild } from '$util/svelte-shadcn-util.js';
+  import { cn, type WithoutChildrenOrChild } from '#util/svelte-shadcn-util.ts';
 
   let {
     ref = $bindable(null),

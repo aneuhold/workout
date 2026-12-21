@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import LocalStorageBackend from './LocalStorageBackend';
+import LocalStorageBackend from './LocalStorageBackend.ts';
 
 describe('LocalStorageBackend', () => {
   let backend: LocalStorageBackend;

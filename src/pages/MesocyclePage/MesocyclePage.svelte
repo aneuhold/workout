@@ -13,17 +13,17 @@
   import { CycleType, WorkoutMesocycleSchema } from '@aneuhold/core-ts-db-lib';
   import type { UUID } from 'crypto';
   import { untrack } from 'svelte';
+  import BackButton from '#components/BackButton/BackButton.svelte';
+  import { formatCycleType } from '#pages/MesocyclesPage/mesocyclesPageUtils.ts';
+  import exerciseMapService from '#services/documentMapServices/ExerciseMapService/ExerciseMap.service.svelte.ts';
+  import mesocycleMapService from '#services/documentMapServices/MesocycleMapService/MesocycleMap.service.svelte.ts';
+  import type { MesocycleChildDocs } from '#services/documentMapServices/MesocycleMapService/types.ts';
+  import microcycleMapService from '#services/documentMapServices/MicrocycleMapService/MicrocycleMap.service.svelte.ts';
+  import muscleGroupMapService from '#services/documentMapServices/MuscleGroupMapService/MuscleGroupMap.service.svelte.ts';
+  import stringFormatService from '#services/StringFormat.service.ts';
+  import { currentUserId } from '#stores/derived/currentUserId.ts';
+  import { getCTOsForCalibrationIds } from '#util/exerciseCTOUtils.ts';
   import { goto } from '$app/navigation';
-  import BackButton from '$components/BackButton/BackButton.svelte';
-  import { formatCycleType } from '$pages/MesocyclesPage/mesocyclesPageUtils';
-  import exerciseMapService from '$services/documentMapServices/ExerciseMapService/ExerciseMap.service.svelte';
-  import mesocycleMapService from '$services/documentMapServices/MesocycleMapService/MesocycleMap.service.svelte';
-  import type { MesocycleChildDocs } from '$services/documentMapServices/MesocycleMapService/types';
-  import microcycleMapService from '$services/documentMapServices/MicrocycleMapService/MicrocycleMap.service.svelte';
-  import muscleGroupMapService from '$services/documentMapServices/MuscleGroupMapService/MuscleGroupMap.service.svelte';
-  import stringFormatService from '$services/StringFormat.service';
-  import { currentUserId } from '$stores/derived/currentUserId';
-  import { getCTOsForCalibrationIds } from '$util/exerciseCTOUtils';
   import MesocycleConfigCard from './MesocycleConfigCard.svelte';
   import MesocycleExercisesCard from './MesocycleExercisesCard.svelte';
   import MesocyclePageActions from './MesocyclePageActions.svelte';
@@ -34,7 +34,7 @@
     MesocyclePageMode,
     persistMesocycleEdits,
     persistNewMesocycle
-  } from './mesocyclePageUtils';
+  } from './mesocyclePageUtils.ts';
   import MesocycleProgressionCard from './MesocycleProgressionCard.svelte';
   import MesocycleScheduleCard from './MesocycleScheduleCard.svelte';
   import MesocycleSessionLayoutCard from './MesocycleSessionLayoutCard.svelte';

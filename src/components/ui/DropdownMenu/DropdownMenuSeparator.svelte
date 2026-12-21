@@ -1,6 +1,6 @@
 <script lang="ts">
   import { DropdownMenu as DropdownMenuPrimitive } from 'bits-ui';
-  import { cn } from '$util/svelte-shadcn-util.js';
+  import { cn } from '#util/svelte-shadcn-util.ts';
 
   let {
     ref = $bindable(null),

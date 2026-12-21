@@ -1,5 +1,5 @@
-import { PROJECT_ROOT } from '../constants/projectRoot';
-import scriptCLIService from './ScriptCLI.service';
+import { PROJECT_ROOT } from '../constants/projectRoot.ts';
+import scriptCLIService from './ScriptCLI.service.ts';
 
 /**
  * Read-only git queries against the repository the scripts run in.

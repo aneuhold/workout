@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import workoutCalendarUtils from './workoutCalendarUtils';
+import workoutCalendarUtils from './workoutCalendarUtils.ts';
 
 describe('workoutCalendarUtils', () => {
   describe('isNewMonth', () => {

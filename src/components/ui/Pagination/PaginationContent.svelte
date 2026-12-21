@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements';
-  import { cn, type WithElementRef } from '$util/svelte-shadcn-util.js';
+  import { cn, type WithElementRef } from '#util/svelte-shadcn-util.ts';
 
   let {
     ref = $bindable(null),

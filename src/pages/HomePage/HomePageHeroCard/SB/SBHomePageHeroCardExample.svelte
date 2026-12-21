@@ -19,12 +19,12 @@
   import { CycleType } from '@aneuhold/core-ts-db-lib';
   import { DateService } from '@aneuhold/core-ts-lib';
   import { untrack } from 'svelte';
-  import mesocycleMapServiceMock from '$services/documentMapServices/MesocycleMapService/MesocycleMap.service.mock';
-  import mesocycleMapService from '$services/documentMapServices/MesocycleMapService/MesocycleMap.service.svelte';
-  import microcycleMapService from '$services/documentMapServices/MicrocycleMapService/MicrocycleMap.service.svelte';
-  import sessionMapServiceMock from '$services/documentMapServices/SessionMapService/SessionMap.service.mock';
-  import MockDataService from '$services/MockDataService/MockData.service';
-  import { getPendingReviewSessions } from '../../homePageUtils';
+  import mesocycleMapServiceMock from '#services/documentMapServices/MesocycleMapService/MesocycleMap.service.mock.ts';
+  import mesocycleMapService from '#services/documentMapServices/MesocycleMapService/MesocycleMap.service.svelte.ts';
+  import microcycleMapService from '#services/documentMapServices/MicrocycleMapService/MicrocycleMap.service.svelte.ts';
+  import sessionMapServiceMock from '#services/documentMapServices/SessionMapService/SessionMap.service.mock.ts';
+  import MockDataService from '#services/MockDataService/MockData.service.ts';
+  import { getPendingReviewSessions } from '../../homePageUtils.ts';
   import HomePageHeroCard from '../HomePageHeroCard.svelte';
 
   let {

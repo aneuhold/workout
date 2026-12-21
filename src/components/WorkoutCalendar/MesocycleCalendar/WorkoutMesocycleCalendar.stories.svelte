@@ -1,16 +1,10 @@
 <script module lang="ts">
-  import { defineMeta } from '@storybook/addon-svelte-csf';
-  import { createNumberArgTypes, createTextArgTypes } from '$storybook/storybookUtil';
+  import { defineMeta } from '@storybook/sveltekit';
   import SBWorkoutMesocycleCalendarExample from './SBWorkoutMesocycleCalendarExample.svelte';
 
   const { Story } = defineMeta({
     title: 'Components/WorkoutMesocycleCalendar',
     component: SBWorkoutMesocycleCalendarExample,
-    argTypes: {
-      ...createNumberArgTypes('microcycleCount', 'microcycleLengthDays', 'completedSessionCount'),
-      ...createTextArgTypes('restDays', 'startDate'),
-      hasRecoveryExercises: { control: 'boolean' }
-    },
     args: {
       microcycleCount: 6,
       microcycleLengthDays: 8,

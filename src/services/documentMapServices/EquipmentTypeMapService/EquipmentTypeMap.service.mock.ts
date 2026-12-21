@@ -1,8 +1,8 @@
 import { type WorkoutEquipmentType, WorkoutEquipmentTypeSchema } from '@aneuhold/core-ts-db-lib';
 import type { UUID } from 'crypto';
-import MockUsers from '$util/MockUsers';
-import { MockDefaultEquipmentType } from './EquipmentTypeMap.service.mock.types';
-import equipmentTypeMapService from './EquipmentTypeMap.service.svelte';
+import MockUsers from '#util/MockUsers.ts';
+import { MockDefaultEquipmentType } from './EquipmentTypeMap.service.mock.types.ts';
+import equipmentTypeMapService from './EquipmentTypeMap.service.svelte.ts';
 
 class EquipmentTypeMapServiceMock {
   #defaultEquipmentTypes: Record<MockDefaultEquipmentType, WorkoutEquipmentType> | null = null;

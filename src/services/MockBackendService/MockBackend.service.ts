@@ -1,11 +1,11 @@
 import { APIService } from '@aneuhold/core-ts-api-lib';
-import MockDataService from '$services/MockDataService/MockData.service';
-import purchaseService from '$services/PurchaseService/Purchase.service';
-import WebSocketService from '$services/WebSocket.service';
-import apiResponseHandlingOrder from '$services/WorkoutAPIService/apiResponseHandlingOrder';
-import WorkoutAPIService from '$services/WorkoutAPIService/WorkoutAPI.service';
-import currentUserMock from '$stores/local/currentUser/currentUser.mock';
-import MockAPIBackend from './MockAPIBackend';
+import MockDataService from '#services/MockDataService/MockData.service.ts';
+import purchaseService from '#services/PurchaseService/Purchase.service.ts';
+import WebSocketService from '#services/WebSocket.service.ts';
+import apiResponseHandlingOrder from '#services/WorkoutAPIService/apiResponseHandlingOrder.ts';
+import WorkoutAPIService from '#services/WorkoutAPIService/WorkoutAPI.service.ts';
+import currentUserMock from '#stores/local/currentUser/currentUser.mock.ts';
+import MockAPIBackend from './MockAPIBackend.ts';
 
 /**
  * Cuts the app off from the network so it runs entirely on local data.

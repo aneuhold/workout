@@ -15,16 +15,16 @@
   } from '@aneuhold/core-ts-db-lib';
   import type { UUID } from 'crypto';
   import { SvelteMap } from 'svelte/reactivity';
-  import Table from '$ui/Table/Table.svelte';
-  import TableBody from '$ui/Table/TableBody.svelte';
-  import TableCell from '$ui/Table/TableCell.svelte';
-  import TableHead from '$ui/Table/TableHead.svelte';
-  import TableHeader from '$ui/Table/TableHeader.svelte';
-  import TableRow from '$ui/Table/TableRow.svelte';
-  import Tabs from '$ui/Tabs/Tabs.svelte';
-  import TabsContent from '$ui/Tabs/TabsContent.svelte';
-  import TabsList from '$ui/Tabs/TabsList.svelte';
-  import TabsTrigger from '$ui/Tabs/TabsTrigger.svelte';
+  import Table from '#ui/Table/Table.svelte';
+  import TableBody from '#ui/Table/TableBody.svelte';
+  import TableCell from '#ui/Table/TableCell.svelte';
+  import TableHead from '#ui/Table/TableHead.svelte';
+  import TableHeader from '#ui/Table/TableHeader.svelte';
+  import TableRow from '#ui/Table/TableRow.svelte';
+  import Tabs from '#ui/Tabs/Tabs.svelte';
+  import TabsContent from '#ui/Tabs/TabsContent.svelte';
+  import TabsList from '#ui/Tabs/TabsList.svelte';
+  import TabsTrigger from '#ui/Tabs/TabsTrigger.svelte';
 
   type SetTarget = {
     plannedReps: number | null;

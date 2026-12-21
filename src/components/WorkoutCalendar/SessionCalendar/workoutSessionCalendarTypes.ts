@@ -1,4 +1,4 @@
-import type { WorkoutCalendarDayCell } from '../shared/workoutCalendarTypes';
+import type { WorkoutCalendarDayCell } from '../shared/workoutCalendarTypes.ts';
 
 /** A single calendar day cell in the WorkoutSessionCalendar month grid. */
 export type WorkoutSessionCalendarDayCell = WorkoutCalendarDayCell & {

@@ -1,8 +1,8 @@
 <script lang="ts">
+  import MesocyclePage from '#pages/MesocyclePage/MesocyclePage.svelte';
+  import { isUUID } from '#util/isUUID.ts';
   import { page } from '$app/state';
-  import MesocyclePage from '$pages/MesocyclePage/MesocyclePage.svelte';
-  import { isUUID } from '$util/isUUID';
-  import { mesocyclePageInfo } from './pageInfo';
+  import { mesocyclePageInfo } from './pageInfo.ts';
 
   let mesocycleId = $derived.by(() => {
     const raw = page.url.searchParams.get('mesocycleId');

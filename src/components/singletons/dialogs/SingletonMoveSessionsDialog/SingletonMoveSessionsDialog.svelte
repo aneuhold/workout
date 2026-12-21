@@ -60,20 +60,20 @@
 </script>
 
 <script lang="ts">
-  import stringFormatService from '$services/StringFormat.service';
-  import Alert from '$ui/Alert/Alert.svelte';
-  import AlertDescription from '$ui/Alert/AlertDescription.svelte';
-  import AlertDialog from '$ui/AlertDialog/AlertDialog.svelte';
-  import AlertDialogCancel from '$ui/AlertDialog/AlertDialogCancel.svelte';
-  import AlertDialogContent from '$ui/AlertDialog/AlertDialogContent.svelte';
-  import AlertDialogDescription from '$ui/AlertDialog/AlertDialogDescription.svelte';
-  import AlertDialogFooter from '$ui/AlertDialog/AlertDialogFooter.svelte';
-  import AlertDialogHeader from '$ui/AlertDialog/AlertDialogHeader.svelte';
-  import AlertDialogTitle from '$ui/AlertDialog/AlertDialogTitle.svelte';
-  import Button from '$ui/Button/Button.svelte';
-  import Label from '$ui/Label/Label.svelte';
-  import RadioGroup from '$ui/RadioGroup/RadioGroup.svelte';
-  import RadioGroupItem from '$ui/RadioGroup/RadioGroupItem.svelte';
+  import stringFormatService from '#services/StringFormat.service.ts';
+  import Alert from '#ui/Alert/Alert.svelte';
+  import AlertDescription from '#ui/Alert/AlertDescription.svelte';
+  import AlertDialog from '#ui/AlertDialog/AlertDialog.svelte';
+  import AlertDialogCancel from '#ui/AlertDialog/AlertDialogCancel.svelte';
+  import AlertDialogContent from '#ui/AlertDialog/AlertDialogContent.svelte';
+  import AlertDialogDescription from '#ui/AlertDialog/AlertDialogDescription.svelte';
+  import AlertDialogFooter from '#ui/AlertDialog/AlertDialogFooter.svelte';
+  import AlertDialogHeader from '#ui/AlertDialog/AlertDialogHeader.svelte';
+  import AlertDialogTitle from '#ui/AlertDialog/AlertDialogTitle.svelte';
+  import Button from '#ui/Button/Button.svelte';
+  import Label from '#ui/Label/Label.svelte';
+  import RadioGroup from '#ui/RadioGroup/RadioGroup.svelte';
+  import RadioGroupItem from '#ui/RadioGroup/RadioGroupItem.svelte';
 
   const scheduledFormatted = $derived(
     params ? stringFormatService.formatDate(params.scheduledDate) : ''

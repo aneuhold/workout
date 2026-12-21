@@ -1,6 +1,5 @@
 <script module lang="ts">
-  import { defineMeta } from '@storybook/addon-svelte-csf';
-  import { createEnumArgType } from '$storybook/storybookUtil';
+  import { defineMeta } from '@storybook/sveltekit';
   import SBMesocyclesPageExample, {
     MesocyclesPageStoryMode
   } from './SBMesocyclesPageExample.svelte';
@@ -11,9 +10,6 @@
     component: SBMesocyclesPageExample,
     parameters: {
       layout: 'fullscreen'
-    },
-    argTypes: {
-      storyMode: createEnumArgType(MesocyclesPageStoryMode)
     },
     args: {
       storyMode: MesocyclesPageStoryMode.Default

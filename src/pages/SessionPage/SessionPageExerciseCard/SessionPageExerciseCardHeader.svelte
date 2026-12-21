@@ -7,9 +7,9 @@
 <script lang="ts">
   import type { WorkoutExercise, WorkoutSessionExercise } from '@aneuhold/core-ts-db-lib';
   import { IconCheck, IconChevronDown } from '@tabler/icons-svelte';
-  import muscleGroupMapService from '$services/documentMapServices/MuscleGroupMapService/MuscleGroupMap.service.svelte';
-  import Badge from '$ui/Badge/Badge.svelte';
-  import { SessionPageExerciseCardState } from '../sessionPageTypes';
+  import muscleGroupMapService from '#services/documentMapServices/MuscleGroupMapService/MuscleGroupMap.service.svelte.ts';
+  import Badge from '#ui/Badge/Badge.svelte';
+  import { SessionPageExerciseCardState } from '../sessionPageTypes.ts';
 
   let {
     exercise,

@@ -1,5 +1,5 @@
 <script module lang="ts">
-  import { defineMeta } from '@storybook/addon-svelte-csf';
+  import { defineMeta } from '@storybook/sveltekit';
   import SBSingletonMuscleGroupFormDialogExample from './SBSingletonMuscleGroupFormDialogExample.svelte';
 
   const { Story } = defineMeta({

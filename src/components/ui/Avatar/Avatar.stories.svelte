@@ -1,6 +1,6 @@
 <script module lang="ts">
-  import { defineMeta } from '@storybook/addon-svelte-csf';
-  import { createEnumArgType, createInvisibleArgTypes } from '$storybook/storybookUtil';
+  import { defineMeta } from '@storybook/sveltekit';
+  import { createInvisibleArgTypes } from '#storybook/storybookUtil.ts';
   import SBAvatarExample, {
     SBAvatarExampleDemoType,
     SBAvatarExampleSizeType
@@ -10,15 +10,7 @@
     title: 'UI Components/Avatar',
     component: SBAvatarExample,
     argTypes: {
-      ...createInvisibleArgTypes('ref', 'loadingStatus'),
-      demo: createEnumArgType(SBAvatarExampleDemoType),
-      size: createEnumArgType(SBAvatarExampleSizeType),
-      imageUrl: {
-        control: { type: 'text' }
-      },
-      fallbackText: {
-        control: { type: 'text' }
-      }
+      ...createInvisibleArgTypes('ref', 'loadingStatus')
     },
     args: {
       demo: SBAvatarExampleDemoType.Default,

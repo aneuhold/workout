@@ -1,6 +1,6 @@
 <script lang="ts">
   import { untrack } from 'svelte';
-  import timerService from '$services/TimerService';
+  import timerService from '#services/TimerService/index.ts';
   import TimerPage from '../TimerPage.svelte';
 
   timerService.init();

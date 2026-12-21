@@ -2,8 +2,8 @@
   import { getChartContext, Tooltip as TooltipPrimitive } from 'layerchart';
   import type { Snippet } from 'svelte';
   import type { HTMLAttributes } from 'svelte/elements';
-  import { cn, type WithElementRef, type WithoutChildren } from '$util/svelte-shadcn-util.js';
-  import { getPayloadConfigFromPayload, type TooltipPayload, useChart } from './ChartUtils.js';
+  import { cn, type WithElementRef, type WithoutChildren } from '#util/svelte-shadcn-util.ts';
+  import { getPayloadConfigFromPayload, type TooltipPayload, useChart } from './ChartUtils.ts';
 
   function defaultFormatter(value: unknown, _payload: TooltipPayload[]): string | number | Snippet {
     return String(value);

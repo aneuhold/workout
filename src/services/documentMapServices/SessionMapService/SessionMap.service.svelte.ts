@@ -18,14 +18,14 @@ import {
 import type { UUID } from 'crypto';
 import { SvelteSet } from 'svelte/reactivity';
 import type { Updater } from 'svelte/store';
-import DocumentMapStoreService from '$services/DocumentMapStoreService/DocumentMapStore.service.svelte';
-import WorkoutAPIService from '$services/WorkoutAPIService/WorkoutAPI.service';
-import { currentUser } from '$stores/local/currentUser/currentUser';
-import { ctoGet } from '$util/ctoGet';
-import exerciseCalibrationMapService from '../ExerciseCalibrationMapService/ExerciseCalibrationMap.service.svelte';
-import exerciseMapService from '../ExerciseMapService/ExerciseMap.service.svelte';
-import sessionExerciseMapService from '../SessionExerciseMapService/SessionExerciseMap.service.svelte';
-import setMapService from '../SetMapService/SetMap.service.svelte';
+import DocumentMapStoreService from '#services/DocumentMapStoreService/DocumentMapStore.service.svelte.ts';
+import WorkoutAPIService from '#services/WorkoutAPIService/WorkoutAPI.service.ts';
+import { currentUser } from '#stores/local/currentUser/currentUser.ts';
+import { ctoGet } from '#util/ctoGet.ts';
+import exerciseCalibrationMapService from '../ExerciseCalibrationMapService/ExerciseCalibrationMap.service.svelte.ts';
+import exerciseMapService from '../ExerciseMapService/ExerciseMap.service.svelte.ts';
+import sessionExerciseMapService from '../SessionExerciseMapService/SessionExerciseMap.service.svelte.ts';
+import setMapService from '../SetMapService/SetMap.service.svelte.ts';
 
 class SessionDocumentMapService extends DocumentMapStoreService<WorkoutSession> {
   /**

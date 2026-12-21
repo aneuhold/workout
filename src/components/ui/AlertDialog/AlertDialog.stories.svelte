@@ -1,6 +1,6 @@
 <script module lang="ts">
-  import { defineMeta } from '@storybook/addon-svelte-csf';
-  import { createInvisibleArgTypes } from '$storybook/storybookUtil';
+  import { defineMeta } from '@storybook/sveltekit';
+  import { createInvisibleArgTypes } from '#storybook/storybookUtil.ts';
   import SBAlertDialogExample from './SBAlertDialogExample.svelte';
 
   const { Story } = defineMeta({
@@ -8,30 +8,9 @@
     component: SBAlertDialogExample,
     argTypes: {
       ...createInvisibleArgTypes('ref'),
-      triggerText: {
-        control: { type: 'text' }
-      },
       triggerVariant: {
         control: { type: 'select' },
         options: ['default', 'outline', 'secondary', 'ghost', 'destructive', 'link']
-      },
-      title: {
-        control: { type: 'text' }
-      },
-      description: {
-        control: { type: 'text' }
-      },
-      showDescription: {
-        control: { type: 'boolean' }
-      },
-      cancelText: {
-        control: { type: 'text' }
-      },
-      actionText: {
-        control: { type: 'text' }
-      },
-      actionClass: {
-        control: { type: 'text' }
       }
     },
     args: {

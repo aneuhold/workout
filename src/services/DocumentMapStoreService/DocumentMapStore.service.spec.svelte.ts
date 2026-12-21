@@ -5,12 +5,12 @@ import type {
 import { DocumentService, type WorkoutSet } from '@aneuhold/core-ts-db-lib';
 import { flushSync } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, type MockInstance, vi } from 'vitest';
-import setMapServiceMock from '$services/documentMapServices/SetMapService/SetMap.service.mock';
-import type { AddMockSetInfo } from '$services/documentMapServices/SetMapService/SetMap.service.mock.types';
-import WorkoutAPIService from '$services/WorkoutAPIService/WorkoutAPI.service';
-import LocalData from '$util/LocalData/LocalData';
-import DocumentMapStoreService from './DocumentMapStore.service.svelte';
-import type { WorkoutApiInsertKey } from './types';
+import setMapServiceMock from '#services/documentMapServices/SetMapService/SetMap.service.mock.ts';
+import type { AddMockSetInfo } from '#services/documentMapServices/SetMapService/SetMap.service.mock.types.ts';
+import WorkoutAPIService from '#services/WorkoutAPIService/WorkoutAPI.service.ts';
+import LocalData from '#util/LocalData/LocalData.ts';
+import DocumentMapStoreService from './DocumentMapStore.service.svelte.ts';
+import type { WorkoutApiInsertKey } from './types.ts';
 
 /**
  * A set map service whose `handleApiOutput` applies the sets in the output,
@@ -155,33 +155,6 @@ describe('DocumentMapStoreService', () => {
         update: { [testKey]: [expect.objectContaining({ _id: doc1._id, actualReps: 99 })] }
       })
     );
-  });
-
-  it('should return an empty map initially from getMap', () => {
-    const map = service.getMap();
-    expect(map.size).toBe(0);
-  });
-
-  it('should return a map with all added documents from getMap', () => {
-    service.addDoc(doc1);
-    service.addDoc(doc2);
-
-    const map = service.getMap();
-    expect(map.get(doc1._id)).toEqual(doc1);
-    expect(map.get(doc2._id)).toEqual(doc2);
-  });
-
-  it('should return a deep copy from getMap so mutations do not affect the store', () => {
-    service.addDoc(doc1);
-
-    const map = service.getMap();
-    const docInMap = map.get(doc1._id);
-    expect(docInMap).toBeDefined();
-    if (docInMap) {
-      docInMap.actualReps = 999;
-    }
-
-    expect(service.getDoc(doc1._id)?.actualReps).toBe(10);
   });
 
   it('should set map', () => {

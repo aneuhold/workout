@@ -1,12 +1,12 @@
 <script module lang="ts">
-  import { defineMeta } from '@storybook/addon-svelte-csf';
+  import { defineMeta } from '@storybook/sveltekit';
   import { userEvent, within } from 'storybook/test';
-  import { FullAppScenario } from '$services/MockScenarioService/types';
+  import { FullAppScenario } from '#services/MockScenarioService/types.ts';
   import {
     PLAY_STORE_VIEWPORTS,
     playStoreViewportStoryConfig
-  } from '../../../scripts/constants/playStoreViewport';
-  import sbFullAppMetaBase from './FullApp.stories.base';
+  } from '../../../scripts/constants/playStoreViewport.ts';
+  import sbFullAppMetaBase from './FullApp.stories.base.ts';
 
   const viewportConfig = playStoreViewportStoryConfig(PLAY_STORE_VIEWPORTS.screenshot);
 

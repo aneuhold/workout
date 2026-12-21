@@ -1,8 +1,8 @@
 import type { WorkoutEntitlement } from '@aneuhold/core-ts-db-lib';
 import type { UUID } from 'crypto';
-import LoggingService from '$services/LoggingService/Logging.service';
-import userConfigService from '$services/UserConfigService/UserConfig.service.svelte';
-import type { IPurchaseBackend } from './IPurchaseBackend';
+import LoggingService from '#services/LoggingService/Logging.service.ts';
+import userConfigService from '#services/UserConfigService/UserConfig.service.svelte.ts';
+import type { IPurchaseBackend } from './IPurchaseBackend.ts';
 
 /**
  * Handles in-app purchases through a swappable {@link IPurchaseBackend}.
@@ -112,7 +112,7 @@ class PurchaseService {
    * the first call downloads it.
    */
   async #loadBackend(): Promise<IPurchaseBackend> {
-    const { default: revenueCatService } = await import('./RevenueCat.service');
+    const { default: revenueCatService } = await import('./RevenueCat.service.ts');
     return revenueCatService;
   }
 }

@@ -6,8 +6,8 @@ import type { Translations } from '@aneuhold/core-ts-api-lib';
  * Instantiate it with the current value of the translations store:
  *
  * ```ts
- * import { translations } from '$stores/local/translations';
- * import { TR } from '$util/TR';
+ * import { translations } from '#stores/local/translations.ts';
+ * import { TR } from '#util/TR.ts';
  *
  * const tr = $derived(new TR($translations));
  * ```

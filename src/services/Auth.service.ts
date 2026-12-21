@@ -5,14 +5,14 @@ import {
   type AuthValidateUserOutput
 } from '@aneuhold/core-ts-api-lib';
 import { ProjectName } from '@aneuhold/core-ts-db-lib';
-import demoModeService from '$services/DemoModeService/DemoMode.service.svelte';
-import googleAuthService from '$services/GoogleAuth.service';
-import LoggingService from '$services/LoggingService/Logging.service';
-import WorkoutAPIService from '$services/WorkoutAPIService/WorkoutAPI.service';
-import WorkoutHydrationService from '$services/WorkoutHydration.service';
-import { currentUser } from '$stores/local/currentUser/currentUser';
-import { LoginState, loginState } from '$stores/session/loginState';
-import LocalData from '$util/LocalData/LocalData';
+import demoModeService from '#services/DemoModeService/DemoMode.service.svelte.ts';
+import googleAuthService from '#services/GoogleAuth.service.ts';
+import LoggingService from '#services/LoggingService/Logging.service.ts';
+import WorkoutAPIService from '#services/WorkoutAPIService/WorkoutAPI.service.ts';
+import WorkoutHydrationService from '#services/WorkoutHydration.service.ts';
+import { currentUser } from '#stores/local/currentUser/currentUser.ts';
+import { LoginState, loginState } from '#stores/session/loginState.ts';
+import LocalData from '#util/LocalData/LocalData.ts';
 
 /**
  * Auth orchestration singleton. Centralizes login (Google + password),

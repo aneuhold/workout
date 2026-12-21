@@ -60,15 +60,3 @@ export function createEnumArgType<T extends Record<string, string | number>>(
 export function createInvisibleArgTypes(...args: string[]) {
   return args.reduce((acc, arg) => ({ ...acc, [arg]: { table: { disable: true } } }), {});
 }
-
-export function createTextArgTypes(...args: string[]) {
-  return args.reduce((acc, arg) => ({ ...acc, [arg]: { control: { type: 'text' } } }), {});
-}
-
-export function createBoolArgTypes(...args: string[]) {
-  return args.reduce((acc, arg) => ({ ...acc, [arg]: { control: { type: 'boolean' } } }), {});
-}
-
-export function createNumberArgTypes(...args: string[]) {
-  return args.reduce((acc, arg) => ({ ...acc, [arg]: { control: { type: 'number' } } }), {});
-}

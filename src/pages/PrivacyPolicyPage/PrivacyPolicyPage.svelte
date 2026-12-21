@@ -6,9 +6,9 @@
 -->
 <script lang="ts">
   import { mode } from 'mode-watcher';
-  import AppVersion from '$components/AppVersion/AppVersion.svelte';
-  import BackButton from '$components/BackButton/BackButton.svelte';
-  import navInfo from '$util/navInfo';
+  import AppVersion from '#components/AppVersion/AppVersion.svelte';
+  import BackButton from '#components/BackButton/BackButton.svelte';
+  import navInfo from '#util/navInfo.ts';
   import PrivacyPolicyPageSection from './PrivacyPolicyPageSection.svelte';
 
   const lastUpdated = 'May 10, 2026';

@@ -7,12 +7,12 @@
 <script lang="ts">
   import { fromDate, getLocalTimeZone } from '@internationalized/date';
   import { IconCalendar } from '@tabler/icons-svelte';
-  import stringFormatService from '$services/StringFormat.service';
-  import Button from '$ui/Button/Button.svelte';
-  import Calendar from '$ui/Calendar/Calendar.svelte';
-  import Popover from '$ui/Popover/Popover.svelte';
-  import PopoverContent from '$ui/Popover/PopoverContent.svelte';
-  import PopoverTrigger from '$ui/Popover/PopoverTrigger.svelte';
+  import stringFormatService from '#services/StringFormat.service.ts';
+  import Button from '#ui/Button/Button.svelte';
+  import Calendar from '#ui/Calendar/Calendar.svelte';
+  import Popover from '#ui/Popover/Popover.svelte';
+  import PopoverContent from '#ui/Popover/PopoverContent.svelte';
+  import PopoverTrigger from '#ui/Popover/PopoverTrigger.svelte';
 
   let {
     startTime,

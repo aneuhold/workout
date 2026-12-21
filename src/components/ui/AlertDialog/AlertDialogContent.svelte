@@ -1,7 +1,7 @@
 <script lang="ts">
   import { AlertDialog as AlertDialogPrimitive } from 'bits-ui';
   import type { ComponentProps } from 'svelte';
-  import { cn, type WithoutChild, type WithoutChildrenOrChild } from '$util/svelte-shadcn-util.js';
+  import { cn, type WithoutChild, type WithoutChildrenOrChild } from '#util/svelte-shadcn-util.ts';
   import AlertDialogOverlay from './AlertDialogOverlay.svelte';
   import AlertDialogPortal from './AlertDialogPortal.svelte';
 

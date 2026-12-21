@@ -1,14 +1,14 @@
 import { CycleType, WorkoutEntitlement } from '@aneuhold/core-ts-db-lib';
 import { DateService } from '@aneuhold/core-ts-lib';
 import type { UUID } from 'crypto';
-import mesocycleMapServiceMock from '$services/documentMapServices/MesocycleMapService/MesocycleMap.service.mock';
-import type { MockGeneratedMesocycleData } from '$services/documentMapServices/MesocycleMapService/MesocycleMap.service.mock.types';
-import sessionMapServiceMock from '$services/documentMapServices/SessionMapService/SessionMap.service.mock';
-import sessionMapService from '$services/documentMapServices/SessionMapService/SessionMap.service.svelte';
-import MockDataService from '$services/MockDataService/MockData.service';
-import { type MockBaseData } from '$services/MockDataService/types';
-import userConfigServiceMock from '$services/UserConfigService/UserConfig.service.mock';
-import { FullAppScenario } from './types';
+import mesocycleMapServiceMock from '#services/documentMapServices/MesocycleMapService/MesocycleMap.service.mock.ts';
+import type { MockGeneratedMesocycleData } from '#services/documentMapServices/MesocycleMapService/MesocycleMap.service.mock.types.ts';
+import sessionMapServiceMock from '#services/documentMapServices/SessionMapService/SessionMap.service.mock.ts';
+import sessionMapService from '#services/documentMapServices/SessionMapService/SessionMap.service.svelte.ts';
+import MockDataService from '#services/MockDataService/MockData.service.ts';
+import { type MockBaseData } from '#services/MockDataService/types.ts';
+import userConfigServiceMock from '#services/UserConfigService/UserConfig.service.mock.ts';
+import { FullAppScenario } from './types.ts';
 
 /**
  * Builds the data for each {@link FullAppScenario} in the mock document map

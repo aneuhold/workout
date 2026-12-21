@@ -1,6 +1,6 @@
 <script module lang="ts">
-  import { defineMeta } from '@storybook/addon-svelte-csf';
-  import { createInvisibleArgTypes } from '$storybook/storybookUtil';
+  import { defineMeta } from '@storybook/sveltekit';
+  import { createInvisibleArgTypes } from '#storybook/storybookUtil.ts';
   import Card from './Card.svelte';
   import CardContent from './CardContent.svelte';
   import CardDescription from './CardDescription.svelte';
@@ -12,11 +12,7 @@
     title: 'UI Components/Card',
     component: Card,
     argTypes: {
-      ...createInvisibleArgTypes('ref', 'children'),
-      size: {
-        control: { type: 'select' },
-        options: ['default', 'sm']
-      }
+      ...createInvisibleArgTypes('ref')
     },
     args: {
       size: 'default'

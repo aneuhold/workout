@@ -14,26 +14,28 @@
   import '../globalStyles/global.css';
   import { ModeWatcher } from 'mode-watcher';
   import { onDestroy, onMount, type Snippet } from 'svelte';
-  import { browser } from '$app/environment';
+  import demoModeService from '#services/DemoModeService/DemoMode.service.svelte.ts';
+  import nativePlatformService from '#services/NativePlatform.service.svelte.ts';
+  import timerService from '#services/TimerService/index.ts';
+  import apiResponseHandlingOrder from '#services/WorkoutAPIService/apiResponseHandlingOrder.ts';
+  import WorkoutAPIService from '#services/WorkoutAPIService/WorkoutAPI.service.ts';
+  import WorkoutHydrationService from '#services/WorkoutHydration.service.ts';
+  import { currentUser } from '#stores/local/currentUser/currentUser.ts';
+  import { translations } from '#stores/local/translations.ts';
+  import { appIsVisible } from '#stores/session/appIsVisible.ts';
+  import { loginState } from '#stores/session/loginState.ts';
+  import { workoutDataReady } from '#stores/session/workoutDataReady.ts';
+  import LocalData from '#util/LocalData/LocalData.ts';
+  import SessionStorageBackend from '#util/LocalData/SessionStorageBackend.ts';
+  import { browser } from '$app/env';
   import { onNavigate } from '$app/navigation';
   import { page } from '$app/state';
-  import demoModeService from '$services/DemoModeService/DemoMode.service.svelte';
-  import nativePlatformService from '$services/NativePlatform.service.svelte';
-  import timerService from '$services/TimerService';
-  import apiResponseHandlingOrder from '$services/WorkoutAPIService/apiResponseHandlingOrder';
-  import WorkoutAPIService from '$services/WorkoutAPIService/WorkoutAPI.service';
-  import WorkoutHydrationService from '$services/WorkoutHydration.service';
-  import { currentUser } from '$stores/local/currentUser/currentUser';
-  import { translations } from '$stores/local/translations';
-  import { appIsVisible } from '$stores/session/appIsVisible';
-  import { loginState } from '$stores/session/loginState';
-  import { workoutDataReady } from '$stores/session/workoutDataReady';
-  import LocalData from '$util/LocalData/LocalData';
-  import SessionStorageBackend from '$util/LocalData/SessionStorageBackend';
 
   let { children }: { children?: Snippet } = $props();
 
   onNavigate((navigation) => {
+    // Shallow routing (URL-only updates) doesn't change the page, so it skips the cross-fade
+    if (navigation.shallow) return;
     const transition = document.startViewTransition?.bind(document);
     if (!transition) return;
     return new Promise((resolve) => {

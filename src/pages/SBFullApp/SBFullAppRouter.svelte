@@ -11,20 +11,20 @@
   added to copilot-instructions.md.
 -->
 <script lang="ts">
-  import AnalyticsPage from '$pages/AnalyticsPage/AnalyticsPage.svelte';
-  import ExercisePage from '$pages/ExercisePage/ExercisePage.svelte';
-  import HomePage from '$pages/HomePage/HomePage.svelte';
-  import LibraryPage from '$pages/LibraryPage/LibraryPage.svelte';
-  import MesocyclePage from '$pages/MesocyclePage/MesocyclePage.svelte';
-  import MesocyclesPage from '$pages/MesocyclesPage/MesocyclesPage.svelte';
-  import PrivacyPolicyPage from '$pages/PrivacyPolicyPage/PrivacyPolicyPage.svelte';
-  import SessionPage from '$pages/SessionPage/SessionPage.svelte';
-  import SessionsPage from '$pages/SessionsPage/SessionsPage.svelte';
-  import SettingsPage from '$pages/SettingsPage/SettingsPage.svelte';
-  import TimerPage from '$pages/TimerPage/TimerPage.svelte';
-  import { isUUID } from '$util/isUUID';
-  import navInfo from '$util/navInfo';
-  import routeState from './sbFullAppRouteState.svelte';
+  import AnalyticsPage from '#pages/AnalyticsPage/AnalyticsPage.svelte';
+  import ExercisePage from '#pages/ExercisePage/ExercisePage.svelte';
+  import HomePage from '#pages/HomePage/HomePage.svelte';
+  import LibraryPage from '#pages/LibraryPage/LibraryPage.svelte';
+  import MesocyclePage from '#pages/MesocyclePage/MesocyclePage.svelte';
+  import MesocyclesPage from '#pages/MesocyclesPage/MesocyclesPage.svelte';
+  import PrivacyPolicyPage from '#pages/PrivacyPolicyPage/PrivacyPolicyPage.svelte';
+  import SessionPage from '#pages/SessionPage/SessionPage.svelte';
+  import SessionsPage from '#pages/SessionsPage/SessionsPage.svelte';
+  import SettingsPage from '#pages/SettingsPage/SettingsPage.svelte';
+  import TimerPage from '#pages/TimerPage/TimerPage.svelte';
+  import { isUUID } from '#util/isUUID.ts';
+  import navInfo from '#util/navInfo.ts';
+  import routeState from './sbFullAppRouteState.svelte.ts';
 
   function uuidParam(name: string) {
     const raw = routeState.searchParams.get(name);

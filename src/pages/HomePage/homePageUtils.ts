@@ -5,13 +5,13 @@ import type {
   WorkoutSet
 } from '@aneuhold/core-ts-db-lib';
 import { WorkoutMesocycleService, WorkoutSessionExerciseService } from '@aneuhold/core-ts-db-lib';
-import mesocycleMapService from '$services/documentMapServices/MesocycleMapService/MesocycleMap.service.svelte';
-import microcycleMapService from '$services/documentMapServices/MicrocycleMapService/MicrocycleMap.service.svelte';
-import sessionExerciseMapService from '$services/documentMapServices/SessionExerciseMapService/SessionExerciseMap.service.svelte';
-import sessionMapService from '$services/documentMapServices/SessionMapService/SessionMap.service.svelte';
-import setMapService from '$services/documentMapServices/SetMapService/SetMap.service.svelte';
-import userConfigService from '$services/UserConfigService/UserConfig.service.svelte';
-import WorkoutAPIService from '$services/WorkoutAPIService/WorkoutAPI.service';
+import mesocycleMapService from '#services/documentMapServices/MesocycleMapService/MesocycleMap.service.svelte.ts';
+import microcycleMapService from '#services/documentMapServices/MicrocycleMapService/MicrocycleMap.service.svelte.ts';
+import sessionExerciseMapService from '#services/documentMapServices/SessionExerciseMapService/SessionExerciseMap.service.svelte.ts';
+import sessionMapService from '#services/documentMapServices/SessionMapService/SessionMap.service.svelte.ts';
+import setMapService from '#services/documentMapServices/SetMapService/SetMap.service.svelte.ts';
+import userConfigService from '#services/UserConfigService/UserConfig.service.svelte.ts';
+import WorkoutAPIService from '#services/WorkoutAPIService/WorkoutAPI.service.ts';
 
 export type HomePageSessionBundle = {
   session: WorkoutSession;

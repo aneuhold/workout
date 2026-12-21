@@ -1,7 +1,7 @@
 <script lang="ts">
   import { IconCheck } from '@tabler/icons-svelte';
   import { Select as SelectPrimitive } from 'bits-ui';
-  import { cn, type WithoutChild } from '$util/svelte-shadcn-util.js';
+  import { cn, type WithoutChild } from '#util/svelte-shadcn-util.ts';
 
   let {
     ref = $bindable(null),

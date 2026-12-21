@@ -6,7 +6,7 @@
 -->
 <script lang="ts">
   import { WorkoutEntitlement } from '@aneuhold/core-ts-db-lib';
-  import userConfigService from '$services/UserConfigService/UserConfig.service.svelte';
+  import userConfigService from '#services/UserConfigService/UserConfig.service.svelte.ts';
   import AnalyticsPagePaywall from './AnalyticsPagePaywall.svelte';
 </script>
 

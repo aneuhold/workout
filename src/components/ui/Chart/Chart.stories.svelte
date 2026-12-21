@@ -1,23 +1,13 @@
 <script module lang="ts">
-  import { defineMeta } from '@storybook/addon-svelte-csf';
-  import { createInvisibleArgTypes } from '$storybook/storybookUtil';
+  import { defineMeta } from '@storybook/sveltekit';
+  import { createInvisibleArgTypes } from '#storybook/storybookUtil.ts';
   import SBChartExample from './SBChartExample.svelte';
 
   const { Story } = defineMeta({
     title: 'UI Components/Chart',
     component: SBChartExample,
     argTypes: {
-      ...createInvisibleArgTypes('ref', 'children'),
-      seriesLayout: {
-        control: { type: 'select' },
-        options: ['group', 'stack']
-      },
-      showLegend: {
-        control: { type: 'boolean' }
-      },
-      showTooltip: {
-        control: { type: 'boolean' }
-      }
+      ...createInvisibleArgTypes('ref')
     },
     args: {
       seriesLayout: 'group',

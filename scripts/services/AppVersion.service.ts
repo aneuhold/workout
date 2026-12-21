@@ -1,8 +1,8 @@
 import { readFileSync, writeFileSync } from 'fs';
 import { join } from 'path';
-import { PROJECT_ROOT } from '../constants/projectRoot';
-import type { AppVersion } from './AppVersion.service.types';
-import gitService from './Git.service';
+import { PROJECT_ROOT } from '../constants/projectRoot.ts';
+import type { AppVersion } from './AppVersion.service.types.ts';
+import gitService from './Git.service.ts';
 
 /**
  * The authority on the app's version, which lives in `package.json` `version`

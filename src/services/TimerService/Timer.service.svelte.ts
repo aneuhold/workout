@@ -1,6 +1,6 @@
-import { browser } from '$app/environment';
-import wakeLockService from '$services/WakeLock.service';
-import timerWebAudioService from './TimerWebAudio.service';
+import wakeLockService from '#services/WakeLock.service.ts';
+import { browser } from '$app/env';
+import timerWebAudioService from './TimerWebAudio.service.ts';
 
 /**
  * A countdown timer service that manages reactive state using Svelte 5 runes.

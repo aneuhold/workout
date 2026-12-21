@@ -7,10 +7,10 @@
 -->
 <script lang="ts">
   import { untrack } from 'svelte';
-  import MockDataService from '$services/MockDataService/MockData.service';
-  import MockScenarioService from '$services/MockScenarioService/MockScenario.service';
-  import { FullAppScenario } from '$services/MockScenarioService/types';
-  import routeState from './sbFullAppRouteState.svelte';
+  import MockDataService from '#services/MockDataService/MockData.service.ts';
+  import MockScenarioService from '#services/MockScenarioService/MockScenario.service.ts';
+  import { FullAppScenario } from '#services/MockScenarioService/types.ts';
+  import routeState from './sbFullAppRouteState.svelte.ts';
   import SBFullAppShell from './SBFullAppShell.svelte';
 
   let {

@@ -13,20 +13,20 @@ import {
   type WorkoutSet
 } from '@aneuhold/core-ts-db-lib';
 import type { UUID } from 'crypto';
-import MockUsers from '$util/MockUsers';
-import equipmentTypeMapServiceMock from '../EquipmentTypeMapService/EquipmentTypeMap.service.mock';
-import { MockDefaultEquipmentType } from '../EquipmentTypeMapService/EquipmentTypeMap.service.mock.types';
-import muscleGroupMapServiceMock from '../MuscleGroupMapService/MuscleGroupMap.service.mock';
-import { MockDefaultMuscleGroup } from '../MuscleGroupMapService/MuscleGroupMap.service.mock.types';
-import sessionExerciseMapService from '../SessionExerciseMapService/SessionExerciseMap.service.svelte';
-import sessionMapService from '../SessionMapService/SessionMap.service.svelte';
-import setMapService from '../SetMapService/SetMap.service.svelte';
+import MockUsers from '#util/MockUsers.ts';
+import equipmentTypeMapServiceMock from '../EquipmentTypeMapService/EquipmentTypeMap.service.mock.ts';
+import { MockDefaultEquipmentType } from '../EquipmentTypeMapService/EquipmentTypeMap.service.mock.types.ts';
+import muscleGroupMapServiceMock from '../MuscleGroupMapService/MuscleGroupMap.service.mock.ts';
+import { MockDefaultMuscleGroup } from '../MuscleGroupMapService/MuscleGroupMap.service.mock.types.ts';
+import sessionExerciseMapService from '../SessionExerciseMapService/SessionExerciseMap.service.svelte.ts';
+import sessionMapService from '../SessionMapService/SessionMap.service.svelte.ts';
+import setMapService from '../SetMapService/SetMap.service.svelte.ts';
 import {
   type AddMockExerciseInfo,
   MockDefaultExercise,
   type MockDerivedExerciseCTOFields
-} from './ExerciseMap.service.mock.types';
-import exerciseMapService from './ExerciseMap.service.svelte';
+} from './ExerciseMap.service.mock.types.ts';
+import exerciseMapService from './ExerciseMap.service.svelte.ts';
 
 class ExerciseMapServiceMock {
   #defaultExercises: Record<MockDefaultExercise, WorkoutExercise> | null = null;

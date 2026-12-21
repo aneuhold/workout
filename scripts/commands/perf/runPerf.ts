@@ -2,15 +2,15 @@ import { FileSystemService } from '@aneuhold/core-ts-lib/node';
 import { spawnSync } from 'child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'fs';
 import { extname, resolve } from 'path';
-import { PERF_TEST_CONSTANTS } from '$testUtils/perf/perfTestConstants';
+import { PERF_TEST_CONSTANTS } from '#testUtils/perf/perfTestConstants.ts';
 import {
   type PerfAggregatedMode,
   type PerfAggregatedResults,
   PerfMode,
   type PerfResultsFile,
   type PerfSample
-} from '$testUtils/perf/types';
-import { PerfMark } from '$util/perfMarks';
+} from '#testUtils/perf/types.ts';
+import { PerfMark } from '#util/perfMarks.ts';
 
 /**
  * How many times it needs to run each mode.

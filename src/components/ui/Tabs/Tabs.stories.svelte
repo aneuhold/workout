@@ -1,21 +1,13 @@
 <script module lang="ts">
-  import { defineMeta } from '@storybook/addon-svelte-csf';
-  import { createInvisibleArgTypes } from '$storybook/storybookUtil';
+  import { defineMeta } from '@storybook/sveltekit';
+  import { createInvisibleArgTypes } from '#storybook/storybookUtil.ts';
   import SBTabsExample from './SBTabsExample.svelte';
 
   const { Story } = defineMeta({
     title: 'UI Components/Tabs',
     component: SBTabsExample,
     argTypes: {
-      ...createInvisibleArgTypes('defaultValue'),
-      orientation: {
-        control: { type: 'select' },
-        options: ['horizontal', 'vertical']
-      },
-      variant: {
-        control: { type: 'select' },
-        options: ['default', 'line']
-      }
+      ...createInvisibleArgTypes('defaultValue')
     },
     args: {
       tabs: [

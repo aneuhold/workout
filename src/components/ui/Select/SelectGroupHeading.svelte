@@ -1,7 +1,7 @@
 <script lang="ts">
   import { Select as SelectPrimitive } from 'bits-ui';
   import type { ComponentProps } from 'svelte';
-  import { cn } from '$util/svelte-shadcn-util.js';
+  import { cn } from '#util/svelte-shadcn-util.ts';
 
   let {
     ref = $bindable(null),

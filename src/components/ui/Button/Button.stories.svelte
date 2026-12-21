@@ -1,23 +1,15 @@
 <script module lang="ts">
-  import { defineMeta } from '@storybook/addon-svelte-csf';
+  import { defineMeta } from '@storybook/sveltekit';
   import { IconChevronRight, IconLoader, IconMail } from '@tabler/icons-svelte';
   import { fn } from 'storybook/test';
-  import { createInvisibleArgTypes } from '$storybook/storybookUtil';
+  import { createInvisibleArgTypes } from '#storybook/storybookUtil.ts';
   import Button from './Button.svelte';
 
   const { Story } = defineMeta({
     title: 'UI Components/Button',
     component: Button,
     argTypes: {
-      ...createInvisibleArgTypes('ref', 'children'),
-      variant: {
-        control: { type: 'select' },
-        options: ['default', 'outline', 'secondary', 'ghost', 'destructive', 'link']
-      },
-      size: {
-        control: { type: 'select' },
-        options: ['default', 'xs', 'sm', 'lg', 'icon', 'icon-xs', 'icon-sm', 'icon-lg']
-      }
+      ...createInvisibleArgTypes('ref')
     },
     args: {
       variant: 'default',

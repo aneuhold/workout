@@ -1,5 +1,5 @@
 import { writable } from 'svelte/store';
-import WorkoutAPIService from '$services/WorkoutAPIService/WorkoutAPI.service';
+import WorkoutAPIService from '#services/WorkoutAPIService/WorkoutAPI.service.ts';
 
 function createAppIsVisibleStore() {
   let _appIsVisible = true;

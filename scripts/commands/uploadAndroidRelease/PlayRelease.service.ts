@@ -1,6 +1,6 @@
 import { androidpublisher, auth } from '@googleapis/androidpublisher';
 import { createReadStream } from 'fs';
-import type { PlayReleaseRequest } from './types';
+import type { PlayReleaseRequest } from './types.ts';
 
 /**
  * Publishes a bundle to Google Play through the Play Developer API edit

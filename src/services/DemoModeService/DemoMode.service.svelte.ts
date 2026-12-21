@@ -1,5 +1,5 @@
-import { browser } from '$app/environment';
-import navInfo from '$util/navInfo';
+import navInfo from '#util/navInfo.ts';
+import { browser } from '$app/env';
 
 /**
  * Owns demo mode, where the app runs on scenario data with the API stubbed.
@@ -32,7 +32,7 @@ class DemoModeService {
     // Imported on demand to keep the demo setup code out of the bundle every
     // visitor downloads at startup
     const { default: demoSetupService } =
-      await import('$services/DemoModeService/DemoSetup.service');
+      await import('#services/DemoModeService/DemoSetup.service.ts');
     if (this.isEnabled) {
       await demoSetupService.resume();
     } else {

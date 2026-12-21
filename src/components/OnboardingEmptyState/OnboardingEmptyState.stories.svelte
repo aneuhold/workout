@@ -1,6 +1,5 @@
 <script module lang="ts">
-  import { defineMeta } from '@storybook/addon-svelte-csf';
-  import { createEnumArgType } from '$storybook/storybookUtil';
+  import { defineMeta } from '@storybook/sveltekit';
   import SBOnboardingEmptyStateExample, {
     OnboardingStoryMode
   } from './SBOnboardingEmptyStateExample.svelte';
@@ -9,9 +8,6 @@
     title: 'Components/OnboardingEmptyState',
     tags: ['!autodocs'],
     component: SBOnboardingEmptyStateExample,
-    argTypes: {
-      storyMode: createEnumArgType(OnboardingStoryMode)
-    },
     args: {
       storyMode: OnboardingStoryMode.ChecklistFreshStart
     }

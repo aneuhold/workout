@@ -7,28 +7,28 @@
 <script lang="ts">
   import { IconLoader2 } from '@tabler/icons-svelte';
   import { onMount } from 'svelte';
-  import { pushState } from '$app/navigation';
+  import DemoModeCard from '#components/DemoModeCard/DemoModeCard.svelte';
+  import GoogleSignInButton from '#components/GoogleSignInButton/index.ts';
+  import MarketingLinks from '#components/MarketingLinks/MarketingLinks.svelte';
+  import authService from '#services/Auth.service.ts';
+  import googleAuthService from '#services/GoogleAuth.service.ts';
+  import updateCheckService from '#services/UpdateCheck.service.svelte.ts';
+  import { currentUser } from '#stores/local/currentUser/currentUser.ts';
+  import { LoginState, loginState } from '#stores/session/loginState.ts';
+  import { sessionExpired } from '#stores/session/sessionExpired.ts';
+  import Button from '#ui/Button/Button.svelte';
+  import Card from '#ui/Card/Card.svelte';
+  import CardContent from '#ui/Card/CardContent.svelte';
+  import CardDescription from '#ui/Card/CardDescription.svelte';
+  import CardFooter from '#ui/Card/CardFooter.svelte';
+  import CardHeader from '#ui/Card/CardHeader.svelte';
+  import CardTitle from '#ui/Card/CardTitle.svelte';
+  import Input from '#ui/Input/Input.svelte';
+  import Label from '#ui/Label/Label.svelte';
+  import Separator from '#ui/Separator/Separator.svelte';
+  import navInfo from '#util/navInfo.ts';
+  import { goto } from '$app/navigation';
   import { page } from '$app/state';
-  import DemoModeCard from '$components/DemoModeCard/DemoModeCard.svelte';
-  import GoogleSignInButton from '$components/GoogleSignInButton';
-  import MarketingLinks from '$components/MarketingLinks/MarketingLinks.svelte';
-  import authService from '$services/Auth.service';
-  import googleAuthService from '$services/GoogleAuth.service';
-  import updateCheckService from '$services/UpdateCheck.service.svelte';
-  import { currentUser } from '$stores/local/currentUser/currentUser';
-  import { LoginState, loginState } from '$stores/session/loginState';
-  import { sessionExpired } from '$stores/session/sessionExpired';
-  import Button from '$ui/Button/Button.svelte';
-  import Card from '$ui/Card/Card.svelte';
-  import CardContent from '$ui/Card/CardContent.svelte';
-  import CardDescription from '$ui/Card/CardDescription.svelte';
-  import CardFooter from '$ui/Card/CardFooter.svelte';
-  import CardHeader from '$ui/Card/CardHeader.svelte';
-  import CardTitle from '$ui/Card/CardTitle.svelte';
-  import Input from '$ui/Input/Input.svelte';
-  import Label from '$ui/Label/Label.svelte';
-  import Separator from '$ui/Separator/Separator.svelte';
-  import navInfo from '$util/navInfo';
 
   let typedUserName = $state('');
   let typedPassword = $state('');
@@ -40,7 +40,7 @@
     // Google Sign-In only works when the page URL is the root route. If the user
     // logs out from a deeper page, redirect them to home before initializing.
     if (page.url.pathname !== navInfo.home.url) {
-      pushState(navInfo.home.url, '');
+      goto(navInfo.home.url, { shallow: true });
     }
     // This happens here because if it happens inline with sign-in, it captures the URL of the popup
     // for some reason and doesn't return the user to the app after completion.

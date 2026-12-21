@@ -2,13 +2,13 @@ import type { ProjectWorkoutPrimaryEndpointOptions, Translations } from '@aneuho
 import type { BaseDocument, DocumentMap, WorkoutUserConfig } from '@aneuhold/core-ts-db-lib';
 import { DateService } from '@aneuhold/core-ts-lib';
 import { Capacitor } from '@capacitor/core';
-import type { CurrentUser } from '$stores/local/currentUser/types';
-import type { ILocalDataBackend } from './ILocalDataBackend';
-import IndexedDbBackend from './IndexedDbBackend';
-import LocalStorageBackend from './LocalStorageBackend';
-import PreferencesBackend from './PreferencesBackend';
-import SqliteBackend from './SqliteBackend';
-import { STORAGE_PREFIX } from './storagePrefix';
+import type { CurrentUser } from '#stores/local/currentUser/types.ts';
+import type { ILocalDataBackend } from './ILocalDataBackend.ts';
+import IndexedDbBackend from './IndexedDbBackend.ts';
+import LocalStorageBackend from './LocalStorageBackend.ts';
+import PreferencesBackend from './PreferencesBackend.ts';
+import SqliteBackend from './SqliteBackend.ts';
+import { STORAGE_PREFIX } from './storagePrefix.ts';
 
 /**
  * Single public entry point for client-side persistence. Routes each key to

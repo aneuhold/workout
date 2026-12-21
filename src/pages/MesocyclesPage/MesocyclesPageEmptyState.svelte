@@ -6,7 +6,7 @@
 -->
 <script lang="ts">
   import { IconCalendar } from '@tabler/icons-svelte';
-  import OnboardingEmptyState from '$components/OnboardingEmptyState/OnboardingEmptyState.svelte';
+  import OnboardingEmptyState from '#components/OnboardingEmptyState/OnboardingEmptyState.svelte';
 </script>
 
 <OnboardingEmptyState

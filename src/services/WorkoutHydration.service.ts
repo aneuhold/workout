@@ -1,4 +1,4 @@
-import apiResponseHandlingOrder from './WorkoutAPIService/apiResponseHandlingOrder';
+import apiResponseHandlingOrder from './WorkoutAPIService/apiResponseHandlingOrder.ts';
 
 /**
  * Orchestrates app-startup hydration of every workout document map service

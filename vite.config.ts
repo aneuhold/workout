@@ -1,12 +1,14 @@
 import { sentrySvelteKit } from '@sentry/sveltekit';
+import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
+import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import tailwindcss from '@tailwindcss/vite';
 import { fileURLToPath } from 'url';
 import { loadEnv, type UserConfig } from 'vite';
 import { nodePolyfills } from 'vite-plugin-node-polyfills';
 import { defineConfig, mergeConfig } from 'vitest/config';
-import svelteKitBuildStatsService from './scripts/commands/bundleAnalysis/SvelteKitBuildStats.service.js';
-import browserSupportService from './scripts/services/BrowserSupport.service.js';
+import svelteKitBuildStatsService from './scripts/commands/bundleAnalysis/SvelteKitBuildStats.service.ts';
+import browserSupportService from './scripts/services/BrowserSupport.service.ts';
 
 // Setup the environment file if it exists. Update the list of prefixes as needed to be used either
 // in tests or in the Vite build. The prefixes need to be specified for it to pick up stuff.
@@ -65,7 +67,19 @@ export const viteConfig: UserConfig = {
       }),
     tailwindcss(),
     browserSupportService.polyfillsPlugin(),
-    sveltekit(),
+    sveltekit({
+      // Consult https://kit.svelte.dev/docs/integrations#preprocessors
+      // for more information about preprocessors
+      preprocess: vitePreprocess({
+        script: true
+      }),
+      adapter: adapter({
+        pages: 'build',
+        assets: 'build',
+        fallback: 'app.html',
+        precompress: false
+      })
+    }),
     // Added so that certain node packages work in the browser. The below
     // 3 are needed specifically for crypto it seems.
     nodePolyfills({

@@ -2,9 +2,9 @@ import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
 import { playwright } from '@vitest/browser-playwright';
 import { defineConfig, mergeConfig } from 'vitest/config';
 import type { BrowserCommand } from 'vitest/node';
-import { PLAY_STORE_VIEWPORTS } from '../../scripts/constants/playStoreViewport';
-import playStoreAssetsService from '../../scripts/services/PlayStoreAssets.service';
-import { viteConfig } from '../../vite.config';
+import { PLAY_STORE_VIEWPORTS } from '../../scripts/constants/playStoreViewport.ts';
+import playStoreAssetsService from '../../scripts/services/PlayStoreAssets.service.ts';
+import { viteConfig } from '../../vite.config.ts';
 
 /**
  * Captures the test iframe as rendered, clipped to its viewport, and saves it

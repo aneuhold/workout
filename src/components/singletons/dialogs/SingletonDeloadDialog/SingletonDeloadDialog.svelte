@@ -14,8 +14,8 @@
 <script lang="ts" module>
   import { WorkoutDeloadSeverity, WorkoutDeloadTriggerRule } from '@aneuhold/core-ts-db-lib';
   import type { UUID } from 'crypto';
-  import mesocycleMapService from '$services/documentMapServices/MesocycleMapService/MesocycleMap.service.svelte';
-  import microcycleMapService from '$services/documentMapServices/MicrocycleMapService/MicrocycleMap.service.svelte';
+  import mesocycleMapService from '#services/documentMapServices/MesocycleMapService/MesocycleMap.service.svelte.ts';
+  import microcycleMapService from '#services/documentMapServices/MicrocycleMapService/MicrocycleMap.service.svelte.ts';
 
   type DeloadChoice = 'now' | 'scheduled';
 
@@ -64,21 +64,21 @@
 </script>
 
 <script lang="ts">
-  import AlertDialogAction from '$components/ui/AlertDialog/AlertDialogAction.svelte';
-  import stringFormatService from '$services/StringFormat.service';
-  import type { AlertVariant } from '$ui/Alert/Alert.svelte';
-  import Alert from '$ui/Alert/Alert.svelte';
-  import AlertDescription from '$ui/Alert/AlertDescription.svelte';
-  import AlertDialog from '$ui/AlertDialog/AlertDialog.svelte';
-  import AlertDialogCancel from '$ui/AlertDialog/AlertDialogCancel.svelte';
-  import AlertDialogContent from '$ui/AlertDialog/AlertDialogContent.svelte';
-  import AlertDialogDescription from '$ui/AlertDialog/AlertDialogDescription.svelte';
-  import AlertDialogFooter from '$ui/AlertDialog/AlertDialogFooter.svelte';
-  import AlertDialogHeader from '$ui/AlertDialog/AlertDialogHeader.svelte';
-  import AlertDialogTitle from '$ui/AlertDialog/AlertDialogTitle.svelte';
-  import Label from '$ui/Label/Label.svelte';
-  import RadioGroup from '$ui/RadioGroup/RadioGroup.svelte';
-  import RadioGroupItem from '$ui/RadioGroup/RadioGroupItem.svelte';
+  import AlertDialogAction from '#components/ui/AlertDialog/AlertDialogAction.svelte';
+  import stringFormatService from '#services/StringFormat.service.ts';
+  import type { AlertVariant } from '#ui/Alert/Alert.svelte';
+  import Alert from '#ui/Alert/Alert.svelte';
+  import AlertDescription from '#ui/Alert/AlertDescription.svelte';
+  import AlertDialog from '#ui/AlertDialog/AlertDialog.svelte';
+  import AlertDialogCancel from '#ui/AlertDialog/AlertDialogCancel.svelte';
+  import AlertDialogContent from '#ui/AlertDialog/AlertDialogContent.svelte';
+  import AlertDialogDescription from '#ui/AlertDialog/AlertDialogDescription.svelte';
+  import AlertDialogFooter from '#ui/AlertDialog/AlertDialogFooter.svelte';
+  import AlertDialogHeader from '#ui/AlertDialog/AlertDialogHeader.svelte';
+  import AlertDialogTitle from '#ui/AlertDialog/AlertDialogTitle.svelte';
+  import Label from '#ui/Label/Label.svelte';
+  import RadioGroup from '#ui/RadioGroup/RadioGroup.svelte';
+  import RadioGroupItem from '#ui/RadioGroup/RadioGroupItem.svelte';
 
   const todayFormatted = $derived(stringFormatService.formatDate(new Date()));
   const scheduledDateFormatted = $derived(

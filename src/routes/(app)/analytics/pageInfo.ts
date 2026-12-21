@@ -1,4 +1,4 @@
-import type { PageInfo } from '$util/navInfo';
+import type { PageInfo } from '#util/navInfo.ts';
 
 export const analyticsPageInfo: PageInfo = {
   shortTitle: 'Analytics',

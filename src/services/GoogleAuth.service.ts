@@ -1,6 +1,6 @@
 import { GOOGLE_CLIENT_ID } from '@aneuhold/core-ts-db-lib';
 import type { SocialLogin } from '@capgo/capacitor-social-login';
-import LoggingService from '$services/LoggingService/Logging.service';
+import LoggingService from '#services/LoggingService/Logging.service.ts';
 
 /**
  * Google Sign-In service backed by `@capgo/capacitor-social-login`.

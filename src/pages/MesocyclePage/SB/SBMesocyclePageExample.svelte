@@ -17,11 +17,11 @@
   import { DateService } from '@aneuhold/core-ts-lib';
   import type { UUID } from 'crypto';
   import { untrack } from 'svelte';
-  import { MockDefaultExercise } from '$services/documentMapServices/ExerciseMapService/ExerciseMap.service.mock.types';
-  import mesocycleMapServiceMock from '$services/documentMapServices/MesocycleMapService/MesocycleMap.service.mock';
-  import muscleGroupMapServiceMock from '$services/documentMapServices/MuscleGroupMapService/MuscleGroupMap.service.mock';
-  import { MockDefaultMuscleGroup } from '$services/documentMapServices/MuscleGroupMapService/MuscleGroupMap.service.mock.types';
-  import MockDataService from '$services/MockDataService/MockData.service';
+  import { MockDefaultExercise } from '#services/documentMapServices/ExerciseMapService/ExerciseMap.service.mock.types.ts';
+  import mesocycleMapServiceMock from '#services/documentMapServices/MesocycleMapService/MesocycleMap.service.mock.ts';
+  import muscleGroupMapServiceMock from '#services/documentMapServices/MuscleGroupMapService/MuscleGroupMap.service.mock.ts';
+  import { MockDefaultMuscleGroup } from '#services/documentMapServices/MuscleGroupMapService/MuscleGroupMap.service.mock.types.ts';
+  import MockDataService from '#services/MockDataService/MockData.service.ts';
   import MesocyclePage from '../MesocyclePage.svelte';
 
   let { storyMode = MesocyclePageStoryMode.New }: { storyMode?: MesocyclePageStoryMode } = $props();

@@ -15,8 +15,8 @@
 <script lang="ts">
   import { WorkoutSessionSchema } from '@aneuhold/core-ts-db-lib';
   import { DateService } from '@aneuhold/core-ts-lib';
-  import Button from '$ui/Button/Button.svelte';
-  import MockUsers from '$util/MockUsers';
+  import Button from '#ui/Button/Button.svelte';
+  import MockUsers from '#util/MockUsers.ts';
   import { moveSessionsDialog } from './SingletonMoveSessionsDialog.svelte';
 
   let { storyMode = MoveSessionsStoryMode.Late }: { storyMode?: MoveSessionsStoryMode } = $props();

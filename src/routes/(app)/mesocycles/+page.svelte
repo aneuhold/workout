@@ -1,6 +1,6 @@
 <script lang="ts">
-  import MesocyclesPage from '$pages/MesocyclesPage/MesocyclesPage.svelte';
-  import { mesocyclesPageInfo } from './pageInfo';
+  import MesocyclesPage from '#pages/MesocyclesPage/MesocyclesPage.svelte';
+  import { mesocyclesPageInfo } from './pageInfo.ts';
 </script>
 
 <svelte:head>

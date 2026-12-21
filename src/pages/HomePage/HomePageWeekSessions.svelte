@@ -10,11 +10,11 @@
     WorkoutSessionExercise,
     WorkoutSet
   } from '@aneuhold/core-ts-db-lib';
-  import SessionCard from '$components/SessionCard/SessionCard.svelte';
-  import { SessionStatus } from '$components/SessionCard/sessionCardTypes';
-  import { getSessionStatus } from '$components/SessionCard/sessionCardUtils';
-  import microcycleMapService from '$services/documentMapServices/MicrocycleMapService/MicrocycleMap.service.svelte';
-  import sessionMapService from '$services/documentMapServices/SessionMapService/SessionMap.service.svelte';
+  import SessionCard from '#components/SessionCard/SessionCard.svelte';
+  import { SessionStatus } from '#components/SessionCard/sessionCardTypes.ts';
+  import { getSessionStatus } from '#components/SessionCard/sessionCardUtils.ts';
+  import microcycleMapService from '#services/documentMapServices/MicrocycleMapService/MicrocycleMap.service.svelte.ts';
+  import sessionMapService from '#services/documentMapServices/SessionMapService/SessionMap.service.svelte.ts';
 
   let {
     microcycle,

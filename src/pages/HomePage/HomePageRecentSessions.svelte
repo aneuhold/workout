@@ -4,9 +4,9 @@
   Section showing the last few fully-completed sessions.
 -->
 <script lang="ts">
-  import SessionCard from '$components/SessionCard/SessionCard.svelte';
-  import { SessionStatus } from '$components/SessionCard/sessionCardTypes';
-  import type { HomePageSessionBundle } from './homePageUtils';
+  import SessionCard from '#components/SessionCard/SessionCard.svelte';
+  import { SessionStatus } from '#components/SessionCard/sessionCardTypes.ts';
+  import type { HomePageSessionBundle } from './homePageUtils.ts';
 
   let { recentSessions }: { recentSessions: HomePageSessionBundle[] } = $props();
 </script>

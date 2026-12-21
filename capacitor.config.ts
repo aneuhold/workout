@@ -1,5 +1,5 @@
 import type { CapacitorConfig } from '@capacitor/cli';
-import browserSupportService from './scripts/services/BrowserSupport.service';
+import browserSupportService from './scripts/services/BrowserSupport.service.ts';
 
 const config: CapacitorConfig = {
   appId: 'com.tonyneuhold.mesopro',

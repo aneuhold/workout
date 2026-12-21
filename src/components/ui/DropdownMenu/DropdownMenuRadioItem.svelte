@@ -1,7 +1,7 @@
 <script lang="ts">
   import { IconCircleFilled } from '@tabler/icons-svelte';
   import { DropdownMenu as DropdownMenuPrimitive } from 'bits-ui';
-  import { cn, type WithoutChild } from '$util/svelte-shadcn-util.js';
+  import { cn, type WithoutChild } from '#util/svelte-shadcn-util.ts';
 
   let {
     ref = $bindable(null),

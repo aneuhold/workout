@@ -9,10 +9,10 @@ import {
   logger,
   withScope
 } from '@sentry/sveltekit';
-import appConfigService from '$services/AppConfigService/AppConfig.service';
-import LoggingService from '$services/LoggingService/Logging.service';
-import { LogLevel } from '$services/LoggingService/types';
-import localOverride from '$util/localOverride';
+import appConfigService from '#services/AppConfigService/AppConfig.service.ts';
+import LoggingService from '#services/LoggingService/Logging.service.ts';
+import { LogLevel } from '#services/LoggingService/types.ts';
+import localOverride from '#util/localOverride.ts';
 
 // Override API URL for local development before anything else runs
 localOverride();

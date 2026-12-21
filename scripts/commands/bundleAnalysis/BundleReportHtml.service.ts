@@ -2,7 +2,7 @@ import type {
   BundleAnalysisLoadSize,
   BundleAnalysisPageComparison,
   BundleAnalysisSizeChange
-} from './types.js';
+} from './types.ts';
 
 /**
  * Renders the bundle size report as one HTML page: a summary of the app

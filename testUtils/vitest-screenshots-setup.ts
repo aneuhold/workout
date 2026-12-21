@@ -1,6 +1,6 @@
 import { afterEach } from 'vitest';
 import { commands } from 'vitest/browser';
-import animationsSettled from './animationsSettled';
+import animationsSettled from './animationsSettled.ts';
 
 declare module 'vitest/browser' {
   interface BrowserCommands {

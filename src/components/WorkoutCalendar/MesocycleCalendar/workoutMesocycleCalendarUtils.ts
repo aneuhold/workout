@@ -6,14 +6,14 @@ import type {
   WorkoutSessionExercise,
   WorkoutSet
 } from '@aneuhold/core-ts-db-lib';
-import stringFormatService from '$services/StringFormat.service';
-import workoutCalendarUtils from '../shared/workoutCalendarUtils';
+import stringFormatService from '#services/StringFormat.service.ts';
+import workoutCalendarUtils from '../shared/workoutCalendarUtils.ts';
 import type {
   WorkoutMesocycleCalendarData,
   WorkoutMesocycleCalendarDayCell,
   WorkoutMesocycleCalendarLabelEntry,
   WorkoutMesocycleCalendarWeekRow
-} from './workoutMesocycleCalendarTypes';
+} from './workoutMesocycleCalendarTypes.ts';
 
 class WorkoutMesocycleCalendarUtils {
   /**

@@ -25,7 +25,14 @@ export default defineConfig({
   // viewport is specified a second time because devices seems to override it by default.
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'], viewport } }],
   webServer: {
-    command: 'pnpm vite preview --port 5173 --strictPort',
+    // I don't want to use sirv, because it seems weird as of 12/20/2026, but evidently svelte uses
+    // it internally. Also using `serve` would require a config file for the fallback and
+    // using an extra vite config to make vite preview work right was over complicated.
+    // This is different than just using vite preview because vite preview is overridden by
+    // svelte-kit, where it actually uses some .svelte-kit assets which isn't what production does.
+    // Production serves everything from build. So the command below is closer to prod.
+    // Note written by Anton: 12/20/2026.
+    command: 'pnpm sirv build --single app.html --port 5173 --quiet',
     url: baseURL,
     reuseExistingServer: true,
     timeout: 60_000

@@ -8,9 +8,9 @@
     WorkoutSet
   } from '@aneuhold/core-ts-db-lib';
   import { untrack } from 'svelte';
-  import mesocycleMapServiceMock from '$services/documentMapServices/MesocycleMapService/MesocycleMap.service.mock';
-  import { type MockGeneratedMesocycleData } from '$services/documentMapServices/MesocycleMapService/MesocycleMap.service.mock.types';
-  import MockDataService from '$services/MockDataService/MockData.service';
+  import mesocycleMapServiceMock from '#services/documentMapServices/MesocycleMapService/MesocycleMap.service.mock.ts';
+  import { type MockGeneratedMesocycleData } from '#services/documentMapServices/MesocycleMapService/MesocycleMap.service.mock.types.ts';
+  import MockDataService from '#services/MockDataService/MockData.service.ts';
   import MesocycleProgression from './MesocycleProgression.svelte';
 
   let {

@@ -8,7 +8,7 @@ Review the current branch's changes against `main` for code duplication and miss
 
 3. **Search for duplication and reuse opportunities**: For each significant piece of new code, search the rest of the codebase (using Grep and Glob) for:
    - **Exact or near-duplicate logic** — similar functions, repeated patterns, copy-pasted blocks
-   - **Existing utilities or helpers** that already do what the new code does (check `$util`, `$services`, `$components/ui`, `$stores`, and `@aneuhold/core-ts-db-lib`)
+   - **Existing utilities or helpers** that already do what the new code does (check `#util`, `#services`, `#components/ui`, `#stores`, and `@aneuhold/core-ts-db-lib`)
    - **Similar UI components** that could be generalized or reused instead of creating new ones
    - **Repeated Tailwind class combinations** that suggest a shared component or `cn()` pattern would be cleaner
    - **Constants or config values** that are duplicated across files

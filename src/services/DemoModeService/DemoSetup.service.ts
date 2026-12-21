@@ -1,13 +1,13 @@
-import equipmentTypeMapService from '$services/documentMapServices/EquipmentTypeMapService/EquipmentTypeMap.service.svelte';
-import exerciseCalibrationMapService from '$services/documentMapServices/ExerciseCalibrationMapService/ExerciseCalibrationMap.service.svelte';
-import exerciseMapServiceMock from '$services/documentMapServices/ExerciseMapService/ExerciseMap.service.mock';
-import exerciseMapService from '$services/documentMapServices/ExerciseMapService/ExerciseMap.service.svelte';
-import mockBackendService from '$services/MockBackendService/MockBackend.service';
-import MockScenarioService from '$services/MockScenarioService/MockScenario.service';
-import { FullAppScenario } from '$services/MockScenarioService/types';
-import WorkoutHydrationService from '$services/WorkoutHydration.service';
-import { currentUser } from '$stores/local/currentUser/currentUser';
-import MockUsers from '$util/MockUsers';
+import equipmentTypeMapService from '#services/documentMapServices/EquipmentTypeMapService/EquipmentTypeMap.service.svelte.ts';
+import exerciseCalibrationMapService from '#services/documentMapServices/ExerciseCalibrationMapService/ExerciseCalibrationMap.service.svelte.ts';
+import exerciseMapServiceMock from '#services/documentMapServices/ExerciseMapService/ExerciseMap.service.mock.ts';
+import exerciseMapService from '#services/documentMapServices/ExerciseMapService/ExerciseMap.service.svelte.ts';
+import mockBackendService from '#services/MockBackendService/MockBackend.service.ts';
+import MockScenarioService from '#services/MockScenarioService/MockScenario.service.ts';
+import { FullAppScenario } from '#services/MockScenarioService/types.ts';
+import WorkoutHydrationService from '#services/WorkoutHydration.service.ts';
+import { currentUser } from '#stores/local/currentUser/currentUser.ts';
+import MockUsers from '#util/MockUsers.ts';
 
 /**
  * The heavy half of demo mode, kept apart so the mock scenario code only loads

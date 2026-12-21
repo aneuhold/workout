@@ -6,7 +6,7 @@
   the `groups` array below as they're added to the theme.
 -->
 <script lang="ts">
-  import { cn } from '$util/svelte-shadcn-util.js';
+  import { cn } from '#util/svelte-shadcn-util.ts';
 
   type ColorGroup = {
     title: string;

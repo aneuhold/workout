@@ -27,14 +27,14 @@
 
 <script lang="ts">
   import { WorkoutMuscleGroupSchema } from '@aneuhold/core-ts-db-lib';
-  import muscleGroupMapService from '$services/documentMapServices/MuscleGroupMapService/MuscleGroupMap.service.svelte';
-  import { currentUserId } from '$stores/derived/currentUserId';
-  import Button from '$ui/Button/Button.svelte';
-  import Dialog from '$ui/Dialog/Dialog.svelte';
-  import DialogContent from '$ui/Dialog/DialogContent.svelte';
-  import DialogFooter from '$ui/Dialog/DialogFooter.svelte';
-  import DialogHeader from '$ui/Dialog/DialogHeader.svelte';
-  import DialogTitle from '$ui/Dialog/DialogTitle.svelte';
+  import muscleGroupMapService from '#services/documentMapServices/MuscleGroupMapService/MuscleGroupMap.service.svelte.ts';
+  import { currentUserId } from '#stores/derived/currentUserId.ts';
+  import Button from '#ui/Button/Button.svelte';
+  import Dialog from '#ui/Dialog/Dialog.svelte';
+  import DialogContent from '#ui/Dialog/DialogContent.svelte';
+  import DialogFooter from '#ui/Dialog/DialogFooter.svelte';
+  import DialogHeader from '#ui/Dialog/DialogHeader.svelte';
+  import DialogTitle from '#ui/Dialog/DialogTitle.svelte';
   import { muscleGroupFormDialog } from '../SingletonMuscleGroupFormDialog/SingletonMuscleGroupFormDialog.svelte';
 
   function handleAddAll() {

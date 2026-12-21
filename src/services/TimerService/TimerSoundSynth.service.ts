@@ -1,4 +1,4 @@
-import type { TimerToneSpec } from './TimerSoundSynth.service.types';
+import type { TimerToneSpec } from './TimerSoundSynth.service.types.ts';
 
 /**
  * Framework-agnostic sound synthesis for the timer. Contains no WebAudio APIs

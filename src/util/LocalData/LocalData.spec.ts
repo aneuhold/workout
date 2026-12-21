@@ -4,9 +4,9 @@ import {
   WorkoutUserConfigSchema
 } from '@aneuhold/core-ts-db-lib';
 import { beforeEach, describe, expect, it } from 'vitest';
-import type { CurrentUser } from '$stores/local/currentUser/types';
-import MockUsers from '$util/MockUsers';
-import LocalData from './LocalData';
+import type { CurrentUser } from '#stores/local/currentUser/types.ts';
+import MockUsers from '#util/MockUsers.ts';
+import LocalData from './LocalData.ts';
 
 describe('LocalData', () => {
   beforeEach(async () => {

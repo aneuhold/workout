@@ -1,7 +1,7 @@
 import { writeFileSync } from 'fs';
 import { join } from 'path';
-import { PROJECT_ROOT } from '../constants/projectRoot';
-import scriptCLIService from './ScriptCLI.service';
+import { PROJECT_ROOT } from '../constants/projectRoot.ts';
+import scriptCLIService from './ScriptCLI.service.ts';
 
 /**
  * Paths, build steps, and operations exclusive to the native Android project.

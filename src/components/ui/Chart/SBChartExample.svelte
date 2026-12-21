@@ -3,7 +3,7 @@
   import { BarChart } from 'layerchart';
   import ChartContainer from './ChartContainer.svelte';
   import ChartTooltip from './ChartTooltip.svelte';
-  import type { ChartConfig } from './ChartUtils.js';
+  import type { ChartConfig } from './ChartUtils.ts';
 
   let {
     seriesLayout = 'group',

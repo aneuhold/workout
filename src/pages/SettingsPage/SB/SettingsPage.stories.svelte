@@ -1,8 +1,7 @@
 <script module lang="ts">
-  import { defineMeta } from '@storybook/addon-svelte-csf';
+  import { defineMeta } from '@storybook/sveltekit';
   import { spyOn } from 'storybook/test';
-  import purchaseService from '$services/PurchaseService/Purchase.service';
-  import { createBoolArgTypes } from '$storybook/storybookUtil';
+  import purchaseService from '#services/PurchaseService/Purchase.service.ts';
   import SBSettingsPageExample from './SBSettingsPageExample.svelte';
 
   const { Story } = defineMeta({
@@ -11,9 +10,6 @@
     component: SBSettingsPageExample,
     parameters: {
       layout: 'fullscreen'
-    },
-    argTypes: {
-      ...createBoolArgTypes('isSupporter')
     },
     args: {
       isSupporter: false

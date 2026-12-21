@@ -7,20 +7,20 @@
 <script lang="ts">
   import { WorkoutEntitlement } from '@aneuhold/core-ts-db-lib';
   import { IconHeartFilled } from '@tabler/icons-svelte';
-  import SupporterSubscribeButton from '$components/SupporterSubscribeButton/SupporterSubscribeButton.svelte';
-  import LoggingService from '$services/LoggingService/Logging.service';
-  import purchaseService from '$services/PurchaseService/Purchase.service';
-  import stringFormatService from '$services/StringFormat.service';
-  import userConfigService from '$services/UserConfigService/UserConfig.service.svelte';
-  import Badge from '$ui/Badge/Badge.svelte';
-  import Button from '$ui/Button/Button.svelte';
-  import Card from '$ui/Card/Card.svelte';
-  import CardAction from '$ui/Card/CardAction.svelte';
-  import CardDescription from '$ui/Card/CardDescription.svelte';
-  import CardFooter from '$ui/Card/CardFooter.svelte';
-  import CardHeader from '$ui/Card/CardHeader.svelte';
-  import CardTitle from '$ui/Card/CardTitle.svelte';
-  import sharedTextConstants from '$util/sharedTextConstants';
+  import SupporterSubscribeButton from '#components/SupporterSubscribeButton/SupporterSubscribeButton.svelte';
+  import LoggingService from '#services/LoggingService/Logging.service.ts';
+  import purchaseService from '#services/PurchaseService/Purchase.service.ts';
+  import stringFormatService from '#services/StringFormat.service.ts';
+  import userConfigService from '#services/UserConfigService/UserConfig.service.svelte.ts';
+  import Badge from '#ui/Badge/Badge.svelte';
+  import Button from '#ui/Button/Button.svelte';
+  import Card from '#ui/Card/Card.svelte';
+  import CardAction from '#ui/Card/CardAction.svelte';
+  import CardDescription from '#ui/Card/CardDescription.svelte';
+  import CardFooter from '#ui/Card/CardFooter.svelte';
+  import CardHeader from '#ui/Card/CardHeader.svelte';
+  import CardTitle from '#ui/Card/CardTitle.svelte';
+  import sharedTextConstants from '#util/sharedTextConstants.ts';
 
   const log = LoggingService.createLogger('SettingsPageSupporterCard.svelte');
 

@@ -1,6 +1,5 @@
 <script module lang="ts">
-  import { defineMeta } from '@storybook/addon-svelte-csf';
-  import { createEnumArgType } from '$storybook/storybookUtil';
+  import { defineMeta } from '@storybook/sveltekit';
   import SBHomePageHeroCardExample, {
     HomePageHeroCardStoryMode
   } from './SBHomePageHeroCardExample.svelte';
@@ -11,9 +10,6 @@
     component: SBHomePageHeroCardExample,
     parameters: {
       layout: 'fullscreen'
-    },
-    argTypes: {
-      storyMode: createEnumArgType(HomePageHeroCardStoryMode)
     },
     args: {
       storyMode: HomePageHeroCardStoryMode.StartSession

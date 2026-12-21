@@ -44,10 +44,9 @@ A SvelteKit app (Svelte 5) using Tailwind CSS v4 and shadcn-svelte components, m
 
 ### Important project files
 
-- `package.json`: scripts, pnpm configuration
+- `package.json`: scripts, pnpm configuration, subpath import aliases
 - `README.md`: architecture notes, local development tips
-- `svelte.config.js`: adapter (static), path aliases (`$components`, `$stores`, `$services`, `$ui`)
-- `vite.config.ts`: Sentry integration, Tailwind, node polyfills for browser crypto, Vitest
+- `vite.config.ts`: SvelteKit plugin options (adapter (static)), Sentry integration, Tailwind, node polyfills for browser crypto, Vitest
 - `src/globalStyles/global.css`: Tailwind v4 imports, CSS variables for theming (base-nova style)
 - `src/components/ui`: shadcn-svelte UI components (installed via CLI)
 - `src/stores`: Svelte stores (`writable`/`readable`/`derived` from `svelte/store`)
@@ -67,7 +66,7 @@ You are encouraged to modify this library when the change involves document type
 ### UI components and styling
 
 - Use the `add-new-shadcn-component` skill to add new shadcn-svelte components to the project, unless you are currently that agent, in which case follow your defined workflow directly.
-- Merge classes with the `cn()` utility from `$util/svelte-shadcn-util`.
+- Merge classes with the `cn()` utility from `#util/svelte-shadcn-util.ts`.
 - Theme colors are defined in `src/globalStyles/global.css` as CSS custom properties (`--color-primary`, `--color-background`).
 - Icon library: Tabler icons via `@tabler/icons-svelte`.
 - Dark mode is managed by the `mode-watcher` package. Use the `.dark` class variant in Tailwind.

@@ -1,8 +1,8 @@
-import capacitorConfig from '../../../capacitor.config';
-import androidProjectService from '../../services/AndroidProject.service';
-import playReleaseService from './PlayRelease.service';
-import releaseNotesService from './ReleaseNotes.service';
-import { type PlayReleaseRequest, PlayTrack } from './types';
+import capacitorConfig from '../../../capacitor.config.ts';
+import androidProjectService from '../../services/AndroidProject.service.ts';
+import playReleaseService from './PlayRelease.service.ts';
+import releaseNotesService from './ReleaseNotes.service.ts';
+import { type PlayReleaseRequest, PlayTrack } from './types.ts';
 
 /**
  * Where merges land. Every track receives the same build, so testers on any of

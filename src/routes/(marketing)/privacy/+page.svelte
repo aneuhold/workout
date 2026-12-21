@@ -1,6 +1,6 @@
 <script lang="ts">
-  import PrivacyPolicyPage from '$pages/PrivacyPolicyPage/PrivacyPolicyPage.svelte';
-  import { privacyPageInfo } from './pageInfo';
+  import PrivacyPolicyPage from '#pages/PrivacyPolicyPage/PrivacyPolicyPage.svelte';
+  import { privacyPageInfo } from './pageInfo.ts';
 </script>
 
 <svelte:head>

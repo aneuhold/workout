@@ -1,7 +1,7 @@
 import { type WorkoutSet, WorkoutSetService } from '@aneuhold/core-ts-db-lib';
 import type { UUID } from 'crypto';
-import sessionExerciseMapService from '$services/documentMapServices/SessionExerciseMapService/SessionExerciseMap.service.svelte';
-import { SessionPageMode, SessionPageSetState } from '../sessionPageTypes';
+import sessionExerciseMapService from '#services/documentMapServices/SessionExerciseMapService/SessionExerciseMap.service.svelte.ts';
+import { SessionPageMode, SessionPageSetState } from '../sessionPageTypes.ts';
 
 /**
  * Derives the visual state for a set row within an exercise card.

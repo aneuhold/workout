@@ -1,6 +1,6 @@
 <script lang="ts">
-  import AnalyticsPage from '$pages/AnalyticsPage/AnalyticsPage.svelte';
-  import { analyticsPageInfo } from './pageInfo';
+  import AnalyticsPage from '#pages/AnalyticsPage/AnalyticsPage.svelte';
+  import { analyticsPageInfo } from './pageInfo.ts';
 </script>
 
 <svelte:head>

@@ -1,8 +1,8 @@
 <script lang="ts">
   import { untrack } from 'svelte';
-  import MockDataService from '$services/MockDataService/MockData.service';
-  import stringFormatService from '$services/StringFormat.service';
-  import Button from '$ui/Button/Button.svelte';
+  import MockDataService from '#services/MockDataService/MockData.service.ts';
+  import stringFormatService from '#services/StringFormat.service.ts';
+  import Button from '#ui/Button/Button.svelte';
   import SingletonExercisePickerDialog from './SingletonExercisePickerDialog.svelte';
   import { exercisePickerDialog } from './SingletonExercisePickerDialog.svelte';
 

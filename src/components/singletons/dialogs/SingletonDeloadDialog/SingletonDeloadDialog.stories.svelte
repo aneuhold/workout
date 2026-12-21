@@ -1,8 +1,7 @@
 <script module lang="ts">
-  import { defineMeta } from '@storybook/addon-svelte-csf';
+  import { defineMeta } from '@storybook/sveltekit';
   import { spyOn, userEvent, within } from 'storybook/test';
-  import mesocycleMapService from '$services/documentMapServices/MesocycleMapService/MesocycleMap.service.svelte';
-  import { createEnumArgType } from '$storybook/storybookUtil';
+  import mesocycleMapService from '#services/documentMapServices/MesocycleMapService/MesocycleMap.service.svelte.ts';
   import SBSingletonDeloadDialogExample, {
     DeloadDialogStoryMode
   } from './SBSingletonDeloadDialogExample.svelte';
@@ -11,9 +10,6 @@
     tags: ['!autodocs'],
     title: 'Singletons/DeloadDialog',
     component: SBSingletonDeloadDialogExample,
-    argTypes: {
-      storyMode: createEnumArgType(DeloadDialogStoryMode)
-    },
     args: {
       storyMode: DeloadDialogStoryMode.WithScheduled
     }

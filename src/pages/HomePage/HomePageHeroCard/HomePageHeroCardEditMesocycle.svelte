@@ -5,11 +5,11 @@
 -->
 <script lang="ts">
   import { IconChevronRight, IconEdit } from '@tabler/icons-svelte';
-  import stringFormatService from '$services/StringFormat.service';
-  import Button from '$ui/Button/Button.svelte';
-  import Card from '$ui/Card/Card.svelte';
-  import CardContent from '$ui/Card/CardContent.svelte';
-  import CardHeader from '$ui/Card/CardHeader.svelte';
+  import stringFormatService from '#services/StringFormat.service.ts';
+  import Button from '#ui/Button/Button.svelte';
+  import Card from '#ui/Card/Card.svelte';
+  import CardContent from '#ui/Card/CardContent.svelte';
+  import CardHeader from '#ui/Card/CardHeader.svelte';
 
   let {
     mesocycleId,

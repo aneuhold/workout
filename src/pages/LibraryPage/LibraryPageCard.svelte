@@ -11,7 +11,7 @@
   import { IconChevronDown } from '@tabler/icons-svelte';
   import type { Snippet } from 'svelte';
   import { slide } from 'svelte/transition';
-  import Separator from '$ui/Separator/Separator.svelte';
+  import Separator from '#ui/Separator/Separator.svelte';
 
   let {
     typeLabel,

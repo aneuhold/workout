@@ -13,14 +13,14 @@
     WorkoutSetService
   } from '@aneuhold/core-ts-db-lib';
   import { IconExternalLink } from '@tabler/icons-svelte';
-  import exerciseMapService from '$services/documentMapServices/ExerciseMapService/ExerciseMap.service.svelte';
-  import sessionExerciseMapService from '$services/documentMapServices/SessionExerciseMapService/SessionExerciseMap.service.svelte';
-  import setMapService from '$services/documentMapServices/SetMapService/SetMap.service.svelte';
-  import Button from '$ui/Button/Button.svelte';
-  import Separator from '$ui/Separator/Separator.svelte';
-  import { cn } from '$util/svelte-shadcn-util';
-  import sessionPageService from '../SessionPage.service.svelte';
-  import { SessionPageExerciseCardState, SessionPageMode } from '../sessionPageTypes';
+  import exerciseMapService from '#services/documentMapServices/ExerciseMapService/ExerciseMap.service.svelte.ts';
+  import sessionExerciseMapService from '#services/documentMapServices/SessionExerciseMapService/SessionExerciseMap.service.svelte.ts';
+  import setMapService from '#services/documentMapServices/SetMapService/SetMap.service.svelte.ts';
+  import Button from '#ui/Button/Button.svelte';
+  import Separator from '#ui/Separator/Separator.svelte';
+  import { cn } from '#util/svelte-shadcn-util.ts';
+  import sessionPageService from '../SessionPage.service.svelte.ts';
+  import { SessionPageExerciseCardState, SessionPageMode } from '../sessionPageTypes.ts';
   import SessionPageExerciseCardFatigueSliders from './SessionPageExerciseCardFatigueSliders.svelte';
   import SessionPageExerciseCardFreeFormActions from './SessionPageExerciseCardFreeFormActions.svelte';
   import SessionPageExerciseCardHeader from './SessionPageExerciseCardHeader.svelte';

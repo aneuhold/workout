@@ -5,15 +5,15 @@
 -->
 <script lang="ts">
   import type { WorkoutSession } from '@aneuhold/core-ts-db-lib';
-  import Button, { buttonVariants } from '$ui/Button/Button.svelte';
-  import Dialog from '$ui/Dialog/Dialog.svelte';
-  import DialogClose from '$ui/Dialog/DialogClose.svelte';
-  import DialogContent from '$ui/Dialog/DialogContent.svelte';
-  import DialogFooter from '$ui/Dialog/DialogFooter.svelte';
-  import DialogHeader from '$ui/Dialog/DialogHeader.svelte';
-  import DialogTitle from '$ui/Dialog/DialogTitle.svelte';
-  import Input from '$ui/Input/Input.svelte';
-  import sessionPageService from '../SessionPage.service.svelte';
+  import Button, { buttonVariants } from '#ui/Button/Button.svelte';
+  import Dialog from '#ui/Dialog/Dialog.svelte';
+  import DialogClose from '#ui/Dialog/DialogClose.svelte';
+  import DialogContent from '#ui/Dialog/DialogContent.svelte';
+  import DialogFooter from '#ui/Dialog/DialogFooter.svelte';
+  import DialogHeader from '#ui/Dialog/DialogHeader.svelte';
+  import DialogTitle from '#ui/Dialog/DialogTitle.svelte';
+  import Input from '#ui/Input/Input.svelte';
+  import sessionPageService from '../SessionPage.service.svelte.ts';
 
   let {
     open = $bindable(),

@@ -1,8 +1,8 @@
 <script lang="ts">
+  import SessionPage from '#pages/SessionPage/SessionPage.svelte';
+  import { isUUID } from '#util/isUUID.ts';
   import { page } from '$app/state';
-  import SessionPage from '$pages/SessionPage/SessionPage.svelte';
-  import { isUUID } from '$util/isUUID';
-  import { sessionPageInfo } from './pageInfo';
+  import { sessionPageInfo } from './pageInfo.ts';
 
   let sessionId = $derived.by(() => {
     const raw = page.url.searchParams.get('sessionId');

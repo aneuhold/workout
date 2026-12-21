@@ -1,6 +1,6 @@
 <script module lang="ts">
-  import { defineMeta } from '@storybook/addon-svelte-csf';
-  import { createBoolArgTypes, createInvisibleArgTypes } from '$storybook/storybookUtil';
+  import { defineMeta } from '@storybook/sveltekit';
+  import { createInvisibleArgTypes } from '#storybook/storybookUtil.ts';
   import SBRadioGroupExample from './SBRadioGroupExample.svelte';
 
   const { Story } = defineMeta({
@@ -8,11 +8,6 @@
     component: SBRadioGroupExample,
     argTypes: {
       ...createInvisibleArgTypes('ref'),
-      ...createBoolArgTypes('disabled', 'complex'),
-      orientation: {
-        control: { type: 'select' },
-        options: ['vertical', 'horizontal']
-      },
       value: {
         control: { type: 'select' },
         options: ['option-1', 'option-2', 'option-3']

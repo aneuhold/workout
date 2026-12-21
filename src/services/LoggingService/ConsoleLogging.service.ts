@@ -1,5 +1,5 @@
-import { type LogEntry, LogLevel } from '$services/LoggingService/types';
-import type { ConsoleLogFormat } from './ConsoleLogging.service.types';
+import { type LogEntry, LogLevel } from '#services/LoggingService/types.ts';
+import type { ConsoleLogFormat } from './ConsoleLogging.service.types.ts';
 
 /**
  * Writes log entries to the console, prefixed with a tag colored deterministically so that

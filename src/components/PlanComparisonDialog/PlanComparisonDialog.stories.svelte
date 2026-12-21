@@ -1,6 +1,5 @@
 <script module lang="ts">
-  import { defineMeta } from '@storybook/addon-svelte-csf';
-  import { createEnumArgType } from '$storybook/storybookUtil';
+  import { defineMeta } from '@storybook/sveltekit';
   import SBPlanComparisonDialogExample, {
     PlanComparisonStoryMode
   } from './SBPlanComparisonDialogExample.svelte';
@@ -8,9 +7,6 @@
   const { Story } = defineMeta({
     title: 'Components/PlanComparisonDialog',
     component: SBPlanComparisonDialogExample,
-    argTypes: {
-      storyMode: createEnumArgType(PlanComparisonStoryMode)
-    },
     args: {
       storyMode: PlanComparisonStoryMode.MicrocycleComplete
     }

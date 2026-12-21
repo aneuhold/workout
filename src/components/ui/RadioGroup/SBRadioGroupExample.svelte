@@ -6,7 +6,7 @@
 -->
 <script lang="ts">
   import { IconFlame, IconMoon, IconTrophy } from '@tabler/icons-svelte';
-  import Label from '$ui/Label/Label.svelte';
+  import Label from '#ui/Label/Label.svelte';
   import RadioGroup from './RadioGroup.svelte';
   import RadioGroupItem from './RadioGroupItem.svelte';
 

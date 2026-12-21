@@ -6,12 +6,12 @@
 -->
 <script lang="ts">
   import { IconPlus } from '@tabler/icons-svelte';
+  import StaggerItem from '#components/StaggerItem/StaggerItem.svelte';
+  import exerciseMapService from '#services/documentMapServices/ExerciseMapService/ExerciseMap.service.svelte.ts';
+  import mesocycleMapService from '#services/documentMapServices/MesocycleMapService/MesocycleMap.service.svelte.ts';
+  import sessionMapService from '#services/documentMapServices/SessionMapService/SessionMap.service.svelte.ts';
+  import Button from '#ui/Button/Button.svelte';
   import { goto } from '$app/navigation';
-  import StaggerItem from '$components/StaggerItem/StaggerItem.svelte';
-  import exerciseMapService from '$services/documentMapServices/ExerciseMapService/ExerciseMap.service.svelte';
-  import mesocycleMapService from '$services/documentMapServices/MesocycleMapService/MesocycleMap.service.svelte';
-  import sessionMapService from '$services/documentMapServices/SessionMapService/SessionMap.service.svelte';
-  import Button from '$ui/Button/Button.svelte';
   import MesocyclesPageCurrentCard from './MesocyclesPageCurrentCard.svelte';
   import MesocyclesPageEmptyState from './MesocyclesPageEmptyState.svelte';
   import MesocyclesPageMesoCard from './MesocyclesPageMesoCard.svelte';

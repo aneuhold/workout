@@ -14,14 +14,14 @@
     WorkoutSessionExercise,
     WorkoutSet
   } from '@aneuhold/core-ts-db-lib';
-  import stringFormatService from '$services/StringFormat.service';
+  import stringFormatService from '#services/StringFormat.service.ts';
   import type { WorkoutCalendarDayCellVisual } from '../shared/WorkoutCalendarDayCell.svelte';
   import WorkoutCalendarDayCell from '../shared/WorkoutCalendarDayCell.svelte';
   import WorkoutCalendarDayDetailDialog from '../shared/WorkoutCalendarDayDetailDialog.svelte';
   import WorkoutCalendarDayHeaders from '../shared/WorkoutCalendarDayHeaders.svelte';
   import WorkoutMesocycleCalendarLabelRow from './WorkoutMesocycleCalendarLabelRow.svelte';
-  import type { WorkoutMesocycleCalendarDayCell as DayCellType } from './workoutMesocycleCalendarTypes';
-  import workoutMesocycleCalendarUtils from './workoutMesocycleCalendarUtils';
+  import type { WorkoutMesocycleCalendarDayCell as DayCellType } from './workoutMesocycleCalendarTypes.ts';
+  import workoutMesocycleCalendarUtils from './workoutMesocycleCalendarUtils.ts';
 
   let {
     mesocycle,

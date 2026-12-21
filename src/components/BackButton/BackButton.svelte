@@ -8,7 +8,7 @@
 <script lang="ts">
   import { IconArrowLeft } from '@tabler/icons-svelte';
   import type { Snippet } from 'svelte';
-  import Button from '$ui/Button/Button.svelte';
+  import Button from '#ui/Button/Button.svelte';
 
   let {
     class: className,

@@ -1,18 +1,10 @@
 <script module lang="ts">
-  import { defineMeta } from '@storybook/addon-svelte-csf';
-  import { createTextArgTypes } from '$storybook/storybookUtil';
+  import { defineMeta } from '@storybook/sveltekit';
   import SBDropdownMenuExample from './SBDropdownMenuExample.svelte';
 
   const { Story } = defineMeta({
     title: 'UI Components/DropdownMenu',
     component: SBDropdownMenuExample,
-    argTypes: {
-      ...createTextArgTypes('triggerText'),
-      menuType: {
-        control: { type: 'select' },
-        options: ['simple', 'with-groups', 'with-checkboxes', 'with-radio', 'with-submenu']
-      }
-    },
     args: {
       menuType: 'simple',
       triggerText: 'Open Menu'

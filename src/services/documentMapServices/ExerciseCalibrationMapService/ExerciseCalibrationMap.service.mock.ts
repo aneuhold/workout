@@ -2,11 +2,11 @@ import {
   type WorkoutExerciseCalibration,
   WorkoutExerciseCalibrationSchema
 } from '@aneuhold/core-ts-db-lib';
-import MockUsers from '$util/MockUsers';
-import exerciseMapServiceMock from '../ExerciseMapService/ExerciseMap.service.mock';
-import { MockDefaultExercise } from '../ExerciseMapService/ExerciseMap.service.mock.types';
-import type { AddMockCalibrationInfo } from './ExerciseCalibrationMap.service.mock.types';
-import exerciseCalibrationMapService from './ExerciseCalibrationMap.service.svelte';
+import MockUsers from '#util/MockUsers.ts';
+import exerciseMapServiceMock from '../ExerciseMapService/ExerciseMap.service.mock.ts';
+import { MockDefaultExercise } from '../ExerciseMapService/ExerciseMap.service.mock.types.ts';
+import type { AddMockCalibrationInfo } from './ExerciseCalibrationMap.service.mock.types.ts';
+import exerciseCalibrationMapService from './ExerciseCalibrationMap.service.svelte.ts';
 
 class ExerciseCalibrationMapServiceMock {
   reset(): void {

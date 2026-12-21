@@ -1,22 +1,15 @@
 <script module lang="ts">
-  import { defineMeta } from '@storybook/addon-svelte-csf';
-  import { createInvisibleArgTypes } from '$storybook/storybookUtil';
+  import { defineMeta } from '@storybook/sveltekit';
+  import { createInvisibleArgTypes } from '#storybook/storybookUtil.ts';
   import SBCalendarExample from './SBCalendarExample.svelte';
 
   const { Story } = defineMeta({
     title: 'UI Components/Calendar',
     component: SBCalendarExample,
     argTypes: {
-      ...createInvisibleArgTypes('ref', 'value', 'placeholder', 'children'),
-      captionLayout: {
-        control: { type: 'select' },
-        options: ['dropdown', 'dropdown-months', 'dropdown-years']
-      },
+      ...createInvisibleArgTypes('ref', 'value', 'placeholder'),
       numberOfMonths: {
         control: { type: 'number', min: 1, max: 3 }
-      },
-      hideGrid: {
-        control: { type: 'boolean' }
       }
     },
     args: {

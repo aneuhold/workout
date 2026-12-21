@@ -1,6 +1,6 @@
 <script lang="ts">
-  import SessionsPage from '$pages/SessionsPage/SessionsPage.svelte';
-  import { sessionsPageInfo } from './pageInfo';
+  import SessionsPage from '#pages/SessionsPage/SessionsPage.svelte';
+  import { sessionsPageInfo } from './pageInfo.ts';
 </script>
 
 <svelte:head>

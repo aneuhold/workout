@@ -5,7 +5,7 @@ import type {
   WorkoutSet
 } from '@aneuhold/core-ts-db-lib';
 import type { UUID } from 'crypto';
-import type { WorkoutCalendarExercise, WorkoutCalendarSession } from './workoutCalendarTypes';
+import type { WorkoutCalendarExercise, WorkoutCalendarSession } from './workoutCalendarTypes.ts';
 
 class WorkoutCalendarUtils {
   /**

@@ -7,11 +7,11 @@
 -->
 <script lang="ts">
   import { WorkoutMesocycleService } from '@aneuhold/core-ts-db-lib';
-  import StaggerItem from '$components/StaggerItem/StaggerItem.svelte';
-  import mesocycleMapService from '$services/documentMapServices/MesocycleMapService/MesocycleMap.service.svelte';
-  import microcycleMapService from '$services/documentMapServices/MicrocycleMapService/MicrocycleMap.service.svelte';
-  import sessionMapService from '$services/documentMapServices/SessionMapService/SessionMap.service.svelte';
-  import { PerfMark } from '$util/perfMarks';
+  import StaggerItem from '#components/StaggerItem/StaggerItem.svelte';
+  import mesocycleMapService from '#services/documentMapServices/MesocycleMapService/MesocycleMap.service.svelte.ts';
+  import microcycleMapService from '#services/documentMapServices/MicrocycleMapService/MicrocycleMap.service.svelte.ts';
+  import sessionMapService from '#services/documentMapServices/SessionMapService/SessionMap.service.svelte.ts';
+  import { PerfMark } from '#util/perfMarks.ts';
   import SessionsPageEmptyState from './SessionsPageEmptyState.svelte';
   import SessionsPageFreeFormSection from './SessionsPageFreeFormSection.svelte';
   import SessionsPageHeader from './SessionsPageHeader.svelte';

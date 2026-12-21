@@ -5,13 +5,13 @@
 -->
 <script lang="ts">
   import { setMode, userPrefersMode } from 'mode-watcher';
-  import AppVersion from '$components/AppVersion/AppVersion.svelte';
-  import MarketingLinks from '$components/MarketingLinks/MarketingLinks.svelte';
-  import Select from '$ui/Select/Select.svelte';
-  import SelectContent from '$ui/Select/SelectContent.svelte';
-  import SelectItem from '$ui/Select/SelectItem.svelte';
-  import SelectTrigger from '$ui/Select/SelectTrigger.svelte';
-  import Separator from '$ui/Separator/Separator.svelte';
+  import AppVersion from '#components/AppVersion/AppVersion.svelte';
+  import MarketingLinks from '#components/MarketingLinks/MarketingLinks.svelte';
+  import Select from '#ui/Select/Select.svelte';
+  import SelectContent from '#ui/Select/SelectContent.svelte';
+  import SelectItem from '#ui/Select/SelectItem.svelte';
+  import SelectTrigger from '#ui/Select/SelectTrigger.svelte';
+  import Separator from '#ui/Separator/Separator.svelte';
   import SettingsPageAccountSection from './SettingsPageAccountSection.svelte';
   import SettingsPageMesocyclePlanningSection from './SettingsPageMesocyclePlanningSection.svelte';
   import SettingsPageSupporterCard from './SettingsPageSupporterCard.svelte';

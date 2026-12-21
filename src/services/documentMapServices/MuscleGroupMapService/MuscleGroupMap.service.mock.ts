@@ -8,9 +8,9 @@ import {
   WorkoutMuscleGroupVolumeCTOSchema
 } from '@aneuhold/core-ts-db-lib';
 import type { UUID } from 'crypto';
-import MockUsers from '$util/MockUsers';
-import { MockDefaultMuscleGroup } from './MuscleGroupMap.service.mock.types';
-import muscleGroupMapService from './MuscleGroupMap.service.svelte';
+import MockUsers from '#util/MockUsers.ts';
+import { MockDefaultMuscleGroup } from './MuscleGroupMap.service.mock.types.ts';
+import muscleGroupMapService from './MuscleGroupMap.service.svelte.ts';
 
 class MuscleGroupMapServiceMock {
   #defaultMuscleGroups: Record<MockDefaultMuscleGroup, WorkoutMuscleGroup> | null = null;

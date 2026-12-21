@@ -7,10 +7,10 @@
 </script>
 
 <script lang="ts">
-  import Confetti from '$components/singletons/Confetti/Confetti.svelte';
-  import Button from '$ui/Button/Button.svelte';
+  import Confetti from '#components/singletons/Confetti/Confetti.svelte';
+  import Button from '#ui/Button/Button.svelte';
   import PlanComparisonDialog from './PlanComparisonDialog.svelte';
-  import type { PlanComparisonHighlight, PlanComparisonStat } from './planComparisonTypes';
+  import type { PlanComparisonHighlight, PlanComparisonStat } from './planComparisonTypes.ts';
 
   let {
     storyMode = PlanComparisonStoryMode.MicrocycleComplete

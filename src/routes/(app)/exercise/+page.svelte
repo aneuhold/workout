@@ -1,8 +1,8 @@
 <script lang="ts">
+  import ExercisePage from '#pages/ExercisePage/ExercisePage.svelte';
+  import { isUUID } from '#util/isUUID.ts';
   import { page } from '$app/state';
-  import ExercisePage from '$pages/ExercisePage/ExercisePage.svelte';
-  import { isUUID } from '$util/isUUID';
-  import { exercisePageInfo } from './pageInfo';
+  import { exercisePageInfo } from './pageInfo.ts';
 
   let exerciseId = $derived.by(() => {
     const raw = page.url.searchParams.get('exerciseId');

@@ -8,13 +8,13 @@
 <script lang="ts">
   import { IconChevronRight } from '@tabler/icons-svelte';
   import type { Snippet } from 'svelte';
-  import exerciseCalibrationMapService from '$services/documentMapServices/ExerciseCalibrationMapService/ExerciseCalibrationMap.service.svelte';
-  import mesocycleMapService from '$services/documentMapServices/MesocycleMapService/MesocycleMap.service.svelte';
-  import sessionMapService from '$services/documentMapServices/SessionMapService/SessionMap.service.svelte';
-  import stringFormatService from '$services/StringFormat.service';
-  import Button from '$ui/Button/Button.svelte';
+  import exerciseCalibrationMapService from '#services/documentMapServices/ExerciseCalibrationMapService/ExerciseCalibrationMap.service.svelte.ts';
+  import mesocycleMapService from '#services/documentMapServices/MesocycleMapService/MesocycleMap.service.svelte.ts';
+  import sessionMapService from '#services/documentMapServices/SessionMapService/SessionMap.service.svelte.ts';
+  import stringFormatService from '#services/StringFormat.service.ts';
+  import Button from '#ui/Button/Button.svelte';
   import OnboardingChecklist from './OnboardingChecklist.svelte';
-  import { shouldShowOnboardingChecklist } from './onboardingEmptyStateUtils';
+  import { shouldShowOnboardingChecklist } from './onboardingEmptyStateUtils.ts';
 
   type ReadyButton = { label: string; onclick: () => void };
 

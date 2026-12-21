@@ -1,17 +1,13 @@
 <script module lang="ts">
-  import { defineMeta } from '@storybook/addon-svelte-csf';
-  import { createInvisibleArgTypes } from '$storybook/storybookUtil';
+  import { defineMeta } from '@storybook/sveltekit';
+  import { createInvisibleArgTypes } from '#storybook/storybookUtil.ts';
   import SBSelectExample from './SBSelectExample.svelte';
 
   const { Story } = defineMeta({
     title: 'UI Components/Select',
     component: SBSelectExample,
     argTypes: {
-      ...createInvisibleArgTypes('value'),
-      size: {
-        control: { type: 'select' },
-        options: ['default', 'sm']
-      }
+      ...createInvisibleArgTypes('value')
     },
     args: {
       options: [

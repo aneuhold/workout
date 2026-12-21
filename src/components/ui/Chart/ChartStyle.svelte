@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { CHART_THEME_SELECTORS, type ChartConfig, ChartTheme } from './ChartUtils.js';
+  import { CHART_THEME_SELECTORS, type ChartConfig, ChartTheme } from './ChartUtils.ts';
 
   let { id, config }: { id: string; config: ChartConfig } = $props();
 

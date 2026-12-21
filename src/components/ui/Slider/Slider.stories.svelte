@@ -1,6 +1,6 @@
 <script module lang="ts">
-  import { defineMeta } from '@storybook/addon-svelte-csf';
-  import { createInvisibleArgTypes } from '$storybook/storybookUtil';
+  import { defineMeta } from '@storybook/sveltekit';
+  import { createInvisibleArgTypes } from '#storybook/storybookUtil.ts';
   import Slider from './Slider.svelte';
 
   const { Story } = defineMeta({
@@ -8,24 +8,8 @@
     component: Slider,
     argTypes: {
       ...createInvisibleArgTypes('ref'),
-      value: {
-        control: { type: 'object' }
-      },
-      min: {
-        control: { type: 'number' }
-      },
-      max: {
-        control: { type: 'number' }
-      },
       step: {
         control: { type: 'number' }
-      },
-      orientation: {
-        control: { type: 'select' },
-        options: ['horizontal', 'vertical']
-      },
-      disabled: {
-        control: { type: 'boolean' }
       }
     },
     args: {

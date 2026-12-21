@@ -44,19 +44,19 @@
   import { DateService } from '@aneuhold/core-ts-lib';
   import { fromDate, getLocalTimeZone } from '@internationalized/date';
   import { IconCalendarEvent } from '@tabler/icons-svelte';
-  import stringFormatService from '$services/StringFormat.service';
-  import AlertDialog from '$ui/AlertDialog/AlertDialog.svelte';
-  import AlertDialogCancel from '$ui/AlertDialog/AlertDialogCancel.svelte';
-  import AlertDialogContent from '$ui/AlertDialog/AlertDialogContent.svelte';
-  import AlertDialogDescription from '$ui/AlertDialog/AlertDialogDescription.svelte';
-  import AlertDialogFooter from '$ui/AlertDialog/AlertDialogFooter.svelte';
-  import AlertDialogHeader from '$ui/AlertDialog/AlertDialogHeader.svelte';
-  import AlertDialogTitle from '$ui/AlertDialog/AlertDialogTitle.svelte';
-  import Button from '$ui/Button/Button.svelte';
-  import Calendar from '$ui/Calendar/Calendar.svelte';
-  import Popover from '$ui/Popover/Popover.svelte';
-  import PopoverContent from '$ui/Popover/PopoverContent.svelte';
-  import PopoverTrigger from '$ui/Popover/PopoverTrigger.svelte';
+  import stringFormatService from '#services/StringFormat.service.ts';
+  import AlertDialog from '#ui/AlertDialog/AlertDialog.svelte';
+  import AlertDialogCancel from '#ui/AlertDialog/AlertDialogCancel.svelte';
+  import AlertDialogContent from '#ui/AlertDialog/AlertDialogContent.svelte';
+  import AlertDialogDescription from '#ui/AlertDialog/AlertDialogDescription.svelte';
+  import AlertDialogFooter from '#ui/AlertDialog/AlertDialogFooter.svelte';
+  import AlertDialogHeader from '#ui/AlertDialog/AlertDialogHeader.svelte';
+  import AlertDialogTitle from '#ui/AlertDialog/AlertDialogTitle.svelte';
+  import Button from '#ui/Button/Button.svelte';
+  import Calendar from '#ui/Calendar/Calendar.svelte';
+  import Popover from '#ui/Popover/Popover.svelte';
+  import PopoverContent from '#ui/Popover/PopoverContent.svelte';
+  import PopoverTrigger from '#ui/Popover/PopoverTrigger.svelte';
 
   const tz = getLocalTimeZone();
 

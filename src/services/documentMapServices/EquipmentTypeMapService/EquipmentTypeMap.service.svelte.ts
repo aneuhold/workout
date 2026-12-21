@@ -5,7 +5,7 @@ import type {
 import type { WorkoutEquipmentType, WorkoutExercise } from '@aneuhold/core-ts-db-lib';
 import type { UUID } from 'crypto';
 import { SvelteSet } from 'svelte/reactivity';
-import DocumentMapStoreService from '$services/DocumentMapStoreService/DocumentMapStore.service.svelte';
+import DocumentMapStoreService from '#services/DocumentMapStoreService/DocumentMapStore.service.svelte.ts';
 
 class EquipmentTypeDocumentMapService extends DocumentMapStoreService<WorkoutEquipmentType> {
   constructor() {

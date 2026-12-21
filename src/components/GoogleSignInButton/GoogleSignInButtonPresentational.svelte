@@ -12,7 +12,7 @@
   https://developers.google.com/identity/branding-guidelines
 -->
 <script lang="ts">
-  import GoogleLogoIcon from '$ui/icons/GoogleLogoIcon.svelte';
+  import GoogleLogoIcon from '#ui/icons/GoogleLogoIcon.svelte';
 
   let {
     onclick,

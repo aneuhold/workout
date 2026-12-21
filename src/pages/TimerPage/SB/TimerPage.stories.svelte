@@ -1,6 +1,5 @@
 <script module lang="ts">
-  import { defineMeta } from '@storybook/addon-svelte-csf';
-  import { createBoolArgTypes, createNumberArgTypes } from '$storybook/storybookUtil';
+  import { defineMeta } from '@storybook/sveltekit';
   import SBTimerPageExample from './SBTimerPageExample.svelte';
 
   const { Story } = defineMeta({
@@ -9,10 +8,6 @@
     component: SBTimerPageExample,
     parameters: {
       layout: 'fullscreen'
-    },
-    argTypes: {
-      ...createBoolArgTypes('timerActive'),
-      ...createNumberArgTypes('timerSeconds')
     },
     args: {
       timerActive: false,

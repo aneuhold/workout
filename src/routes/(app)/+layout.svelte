@@ -8,26 +8,26 @@
 -->
 <script lang="ts">
   import type { Snippet } from 'svelte';
+  import AppMain from '#components/AppMain/AppMain.svelte';
+  import DemoModeButton from '#components/DemoModeButton/DemoModeButton.svelte';
+  import Login from '#components/Login/Login.svelte';
+  import NavBar from '#components/NavBar/NavBar.svelte';
+  import Confetti from '#components/singletons/Confetti/Confetti.svelte';
+  import SingletonCalibrationFormDialog from '#components/singletons/dialogs/SingletonCalibrationFormDialog/SingletonCalibrationFormDialog.svelte';
+  import SingletonDeleteDialog from '#components/singletons/dialogs/SingletonDeleteDialog/SingletonDeleteDialog.svelte';
+  import SingletonDeloadDialog from '#components/singletons/dialogs/SingletonDeloadDialog/SingletonDeloadDialog.svelte';
+  import SingletonEquipmentFormDialog from '#components/singletons/dialogs/SingletonEquipmentFormDialog/SingletonEquipmentFormDialog.svelte';
+  import SingletonMoveSessionsDialog from '#components/singletons/dialogs/SingletonMoveSessionsDialog/SingletonMoveSessionsDialog.svelte';
+  import SingletonMuscleGroupDefaultsDialog from '#components/singletons/dialogs/SingletonMuscleGroupDefaultsDialog/SingletonMuscleGroupDefaultsDialog.svelte';
+  import SingletonMuscleGroupFormDialog from '#components/singletons/dialogs/SingletonMuscleGroupFormDialog/SingletonMuscleGroupFormDialog.svelte';
+  import SingletonRescheduleMesocycleDialog from '#components/singletons/dialogs/SingletonRescheduleMesocycleDialog/SingletonRescheduleMesocycleDialog.svelte';
+  import SingletonUpdateNotification from '#components/singletons/dialogs/SingletonUpdateNotification/SingletonUpdateNotification.svelte';
+  import TopBar from '#components/TopBar/TopBar.svelte';
+  import demoModeService from '#services/DemoModeService/DemoMode.service.svelte.ts';
+  import { currentUser } from '#stores/local/currentUser/currentUser.ts';
+  import { LoginState, loginState } from '#stores/session/loginState.ts';
+  import { workoutDataReady } from '#stores/session/workoutDataReady.ts';
   import { page } from '$app/state';
-  import AppMain from '$components/AppMain/AppMain.svelte';
-  import DemoModeButton from '$components/DemoModeButton/DemoModeButton.svelte';
-  import Login from '$components/Login/Login.svelte';
-  import NavBar from '$components/NavBar/NavBar.svelte';
-  import Confetti from '$components/singletons/Confetti/Confetti.svelte';
-  import SingletonCalibrationFormDialog from '$components/singletons/dialogs/SingletonCalibrationFormDialog/SingletonCalibrationFormDialog.svelte';
-  import SingletonDeleteDialog from '$components/singletons/dialogs/SingletonDeleteDialog/SingletonDeleteDialog.svelte';
-  import SingletonDeloadDialog from '$components/singletons/dialogs/SingletonDeloadDialog/SingletonDeloadDialog.svelte';
-  import SingletonEquipmentFormDialog from '$components/singletons/dialogs/SingletonEquipmentFormDialog/SingletonEquipmentFormDialog.svelte';
-  import SingletonMoveSessionsDialog from '$components/singletons/dialogs/SingletonMoveSessionsDialog/SingletonMoveSessionsDialog.svelte';
-  import SingletonMuscleGroupDefaultsDialog from '$components/singletons/dialogs/SingletonMuscleGroupDefaultsDialog/SingletonMuscleGroupDefaultsDialog.svelte';
-  import SingletonMuscleGroupFormDialog from '$components/singletons/dialogs/SingletonMuscleGroupFormDialog/SingletonMuscleGroupFormDialog.svelte';
-  import SingletonRescheduleMesocycleDialog from '$components/singletons/dialogs/SingletonRescheduleMesocycleDialog/SingletonRescheduleMesocycleDialog.svelte';
-  import SingletonUpdateNotification from '$components/singletons/dialogs/SingletonUpdateNotification/SingletonUpdateNotification.svelte';
-  import TopBar from '$components/TopBar/TopBar.svelte';
-  import demoModeService from '$services/DemoModeService/DemoMode.service.svelte';
-  import { currentUser } from '$stores/local/currentUser/currentUser';
-  import { LoginState, loginState } from '$stores/session/loginState';
-  import { workoutDataReady } from '$stores/session/workoutDataReady';
 
   let { children }: { children?: Snippet } = $props();
 </script>

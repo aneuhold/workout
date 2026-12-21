@@ -7,9 +7,9 @@
 <script lang="ts">
   import { IconInfoCircle } from '@tabler/icons-svelte';
   import type { Snippet } from 'svelte';
-  import Popover from '$ui/Popover/Popover.svelte';
-  import PopoverContent from '$ui/Popover/PopoverContent.svelte';
-  import PopoverTrigger from '$ui/Popover/PopoverTrigger.svelte';
+  import Popover from '#ui/Popover/Popover.svelte';
+  import PopoverContent from '#ui/Popover/PopoverContent.svelte';
+  import PopoverTrigger from '#ui/Popover/PopoverTrigger.svelte';
 
   let {
     children,

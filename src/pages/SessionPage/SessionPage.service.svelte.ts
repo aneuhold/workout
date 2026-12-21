@@ -9,15 +9,15 @@ import {
 import type { UUID } from 'crypto';
 import { SvelteMap, SvelteSet } from 'svelte/reactivity';
 import type { Updater } from 'svelte/store';
+import { deloadDialog } from '#components/singletons/dialogs/SingletonDeloadDialog/SingletonDeloadDialog.svelte';
+import { exercisePickerDialog } from '#components/singletons/dialogs/SingletonExercisePickerDialog/SingletonExercisePickerDialog.svelte';
+import mesocycleMapService from '#services/documentMapServices/MesocycleMapService/MesocycleMap.service.svelte.ts';
+import microcycleMapService from '#services/documentMapServices/MicrocycleMapService/MicrocycleMap.service.svelte.ts';
+import sessionExerciseMapService from '#services/documentMapServices/SessionExerciseMapService/SessionExerciseMap.service.svelte.ts';
+import sessionMapService from '#services/documentMapServices/SessionMapService/SessionMap.service.svelte.ts';
+import userConfigService from '#services/UserConfigService/UserConfig.service.svelte.ts';
 import { goto } from '$app/navigation';
-import { deloadDialog } from '$components/singletons/dialogs/SingletonDeloadDialog/SingletonDeloadDialog.svelte';
-import { exercisePickerDialog } from '$components/singletons/dialogs/SingletonExercisePickerDialog/SingletonExercisePickerDialog.svelte';
-import mesocycleMapService from '$services/documentMapServices/MesocycleMapService/MesocycleMap.service.svelte';
-import microcycleMapService from '$services/documentMapServices/MicrocycleMapService/MicrocycleMap.service.svelte';
-import sessionExerciseMapService from '$services/documentMapServices/SessionExerciseMapService/SessionExerciseMap.service.svelte';
-import sessionMapService from '$services/documentMapServices/SessionMapService/SessionMap.service.svelte';
-import userConfigService from '$services/UserConfigService/UserConfig.service.svelte';
-import { SessionPageExerciseCardState, SessionPageMode } from './sessionPageTypes';
+import { SessionPageExerciseCardState, SessionPageMode } from './sessionPageTypes.ts';
 import {
   deriveCardState,
   deriveCurrentExerciseIndex,
@@ -25,7 +25,7 @@ import {
   deriveMode,
   derivePreviousSessionExerciseData,
   exerciseHasAllSessionMetricsFilled
-} from './sessionPageUtils';
+} from './sessionPageUtils.ts';
 
 /**
  * Page-scoped reactive service for the SessionPage.
@@ -484,7 +484,7 @@ class SessionPageService {
     sessionMapService.addDoc(draftSession);
     this.#draftSession = null;
     const planningParam = this.#planning ? '&planningMode=true' : '';
-    await goto(`/session?sessionId=${draftSession._id}${planningParam}`, { replaceState: true });
+    await goto(`/session?sessionId=${draftSession._id}${planningParam}`, { replace: true });
   }
 }
 

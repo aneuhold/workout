@@ -24,9 +24,9 @@
   import { CycleType } from '@aneuhold/core-ts-db-lib';
   import { DateService } from '@aneuhold/core-ts-lib';
   import { untrack } from 'svelte';
-  import mesocycleMapServiceMock from '$services/documentMapServices/MesocycleMapService/MesocycleMap.service.mock';
-  import sessionMapServiceMock from '$services/documentMapServices/SessionMapService/SessionMap.service.mock';
-  import MockDataService from '$services/MockDataService/MockData.service';
+  import mesocycleMapServiceMock from '#services/documentMapServices/MesocycleMapService/MesocycleMap.service.mock.ts';
+  import sessionMapServiceMock from '#services/documentMapServices/SessionMapService/SessionMap.service.mock.ts';
+  import MockDataService from '#services/MockDataService/MockData.service.ts';
   import HomePage from '../HomePage.svelte';
 
   let { storyMode = HomePageStoryMode.Default }: { storyMode?: HomePageStoryMode } = $props();

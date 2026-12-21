@@ -1,8 +1,8 @@
 import { type Browser, expect, test } from '@playwright/test';
-import { PERF_TEST_CONSTANTS } from '$testUtils/perf/perfTestConstants';
-import perfTestUtils from '$testUtils/perf/perfTestUtils';
-import { PerfMode } from '$testUtils/perf/types';
-import { PerfMark } from '$util/perfMarks';
+import { PERF_TEST_CONSTANTS } from '#testUtils/perf/perfTestConstants.ts';
+import perfTestUtils from '#testUtils/perf/perfTestUtils.ts';
+import { PerfMode } from '#testUtils/perf/types.ts';
+import { PerfMark } from '#util/perfMarks.ts';
 
 /**
  * Runs a single cold-boot through the home page and on to the sessions list,

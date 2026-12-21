@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import mockBackendService from '$services/MockBackendService/MockBackend.service';
-import MockDataService from '$services/MockDataService/MockData.service';
-import WorkoutAPIService from '$services/WorkoutAPIService/WorkoutAPI.service';
-import mesocycleMapServiceMock from './MesocycleMap.service.mock';
-import mesocycleMapService from './MesocycleMap.service.svelte';
+import mockBackendService from '#services/MockBackendService/MockBackend.service.ts';
+import MockDataService from '#services/MockDataService/MockData.service.ts';
+import WorkoutAPIService from '#services/WorkoutAPIService/WorkoutAPI.service.ts';
+import mesocycleMapServiceMock from './MesocycleMap.service.mock.ts';
+import mesocycleMapService from './MesocycleMap.service.svelte.ts';
 
 describe('Unit Tests', () => {
   beforeEach(() => {

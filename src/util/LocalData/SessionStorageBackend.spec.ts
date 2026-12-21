@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import SessionStorageBackend from './SessionStorageBackend';
+import SessionStorageBackend from './SessionStorageBackend.ts';
 
 describe('SessionStorageBackend', () => {
   let backend: SessionStorageBackend;

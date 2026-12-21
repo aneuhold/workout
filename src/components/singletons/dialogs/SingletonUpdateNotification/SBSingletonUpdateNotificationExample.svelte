@@ -5,7 +5,7 @@
   exported imperative handle.
 -->
 <script lang="ts">
-  import Button from '$ui/Button/Button.svelte';
+  import Button from '#ui/Button/Button.svelte';
   import SingletonUpdateNotification from './SingletonUpdateNotification.svelte';
   import { updateNotificationDialog } from './SingletonUpdateNotification.svelte';
 </script>

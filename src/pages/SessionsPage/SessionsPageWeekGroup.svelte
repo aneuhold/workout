@@ -13,13 +13,13 @@
   } from '@aneuhold/core-ts-db-lib';
   import { IconChevronRight } from '@tabler/icons-svelte';
   import { slide } from 'svelte/transition';
-  import SessionCard from '$components/SessionCard/SessionCard.svelte';
-  import { SessionStatus } from '$components/SessionCard/sessionCardTypes';
-  import { getSessionStatus } from '$components/SessionCard/sessionCardUtils';
-  import StaggerItem from '$components/StaggerItem/StaggerItem.svelte';
-  import microcycleMapService from '$services/documentMapServices/MicrocycleMapService/MicrocycleMap.service.svelte';
-  import sessionMapService from '$services/documentMapServices/SessionMapService/SessionMap.service.svelte';
-  import stringFormatService from '$services/StringFormat.service';
+  import SessionCard from '#components/SessionCard/SessionCard.svelte';
+  import { SessionStatus } from '#components/SessionCard/sessionCardTypes.ts';
+  import { getSessionStatus } from '#components/SessionCard/sessionCardUtils.ts';
+  import StaggerItem from '#components/StaggerItem/StaggerItem.svelte';
+  import microcycleMapService from '#services/documentMapServices/MicrocycleMapService/MicrocycleMap.service.svelte.ts';
+  import sessionMapService from '#services/documentMapServices/SessionMapService/SessionMap.service.svelte.ts';
+  import stringFormatService from '#services/StringFormat.service.ts';
 
   let {
     microcycle,
