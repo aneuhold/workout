@@ -14,11 +14,11 @@
   "typescript": true,
   "rtl": false,
   "aliases": {
-    "components": "$components",
-    "utils": "$util/svelte-shadcn-util",
-    "ui": "$ui",
-    "lib": "$lib",
-    "hooks": "$util/hooks"
+    "components": "#components",
+    "utils": "#util/svelte-shadcn-util",
+    "ui": "#ui",
+    "lib": "#util",
+    "hooks": "#util/hooks"
   },
   "menuColor": "default",
   "menuAccent": "subtle",

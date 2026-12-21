@@ -7,8 +7,8 @@ import { fileURLToPath } from 'url';
 import { loadEnv, type UserConfig } from 'vite';
 import { nodePolyfills } from 'vite-plugin-node-polyfills';
 import { defineConfig, mergeConfig } from 'vitest/config';
-import svelteKitBuildStatsService from './scripts/commands/bundleAnalysis/SvelteKitBuildStats.service.js';
-import browserSupportService from './scripts/services/BrowserSupport.service.js';
+import svelteKitBuildStatsService from './scripts/commands/bundleAnalysis/SvelteKitBuildStats.service.ts';
+import browserSupportService from './scripts/services/BrowserSupport.service.ts';
 
 // Setup the environment file if it exists. Update the list of prefixes as needed to be used either
 // in tests or in the Vite build. The prefixes need to be specified for it to pick up stuff.
@@ -78,24 +78,7 @@ export const viteConfig: UserConfig = {
         assets: 'build',
         fallback: 'app.html',
         precompress: false
-      }),
-      // this will match a directory and its contents
-      // (`my-directory/x` resolves to `path/to/my-directory/x`)
-      // Prefix all of these with $ to avoid conflicts with built-in packages.
-      // Use a slash at the end if it doesn't automatically treat it like a
-      // directory (the built tsconfig doesn't have a dir/* alias)
-      alias: {
-        $routes: 'src/routes',
-        $components: 'src/components',
-        $ui: 'src/components/ui',
-        $util: 'src/util',
-        $actions: 'src/actions',
-        $stores: 'src/stores',
-        $services: 'src/services',
-        $pages: 'src/pages',
-        $storybook: '.storybook/',
-        $testUtils: 'testUtils/'
-      }
+      })
     }),
     // Added so that certain node packages work in the browser. The below
     // 3 are needed specifically for crypto it seems.

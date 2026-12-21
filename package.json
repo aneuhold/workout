@@ -19,8 +19,8 @@
     "test:perf": "pnpm test:perf:seed && tsx scripts/commands/perf/runPerf.ts",
     "test:perf:seed": "vitest run -c testUtils/configs/vitest.perf.config.ts",
     "check": "svelte-check && pnpm check:circular",
-    "check:circular": "madge --circular --extensions ts,svelte --ts-config tsconfig.madge.json src/",
-    "check:visual": "madge --image deps.svg --extensions ts,svelte --ts-config tsconfig.madge.json src/",
+    "check:circular": "madge --circular --extensions ts,svelte src/",
+    "check:visual": "madge --image deps.svg --extensions ts,svelte src/",
     "upgrade:core": "pnpm up '@aneuhold/*' --latest",
     "storybook": "storybook dev -p 6006",
     "sub": "pnpm sub:core-ts-api-lib && pnpm sub:core-ts-db-lib",
@@ -34,6 +34,17 @@
   },
   "packageManager": "pnpm@12.2.1",
   "type": "module",
+  "imports": {
+    "#routes/*": "./src/routes/*",
+    "#components/*": "./src/components/*",
+    "#ui/*": "./src/components/ui/*",
+    "#util/*": "./src/util/*",
+    "#stores/*": "./src/stores/*",
+    "#services/*": "./src/services/*",
+    "#pages/*": "./src/pages/*",
+    "#storybook/*": "./.storybook/*",
+    "#testUtils/*": "./testUtils/*"
+  },
   "license": "BUSL-1.1",
   "devDependencies": {
     "@aneuhold/core-ts-api-lib": "^4.0.6",
@@ -131,6 +142,12 @@
     "detectiveOptions": {
       "ts": {
         "skipTypeImports": true
+      }
+    },
+    "tsConfig": {
+      "compilerOptions": {
+        "module": "esnext",
+        "moduleResolution": "bundler"
       }
     }
   }
