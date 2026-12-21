@@ -7,16 +7,9 @@
     title: 'UI Components/Calendar',
     component: SBCalendarExample,
     argTypes: {
-      ...createInvisibleArgTypes('ref', 'value', 'placeholder', 'children'),
-      captionLayout: {
-        control: { type: 'select' },
-        options: ['dropdown', 'dropdown-months', 'dropdown-years']
-      },
+      ...createInvisibleArgTypes('ref', 'value', 'placeholder'),
       numberOfMonths: {
         control: { type: 'number', min: 1, max: 3 }
-      },
-      hideGrid: {
-        control: { type: 'boolean' }
       }
     },
     args: {

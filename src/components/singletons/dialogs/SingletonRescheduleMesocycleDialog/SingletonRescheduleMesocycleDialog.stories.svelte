@@ -1,6 +1,5 @@
 <script module lang="ts">
   import { defineMeta } from '@storybook/sveltekit';
-  import { createEnumArgType } from '#storybook/storybookUtil.ts';
   import SBSingletonRescheduleMesocycleDialogExample, {
     RescheduleMesocycleStoryMode
   } from './SBSingletonRescheduleMesocycleDialogExample.svelte';
@@ -9,9 +8,6 @@
     tags: ['!autodocs'],
     title: 'Singletons/RescheduleMesocycleDialog',
     component: SBSingletonRescheduleMesocycleDialogExample,
-    argTypes: {
-      storyMode: createEnumArgType(RescheduleMesocycleStoryMode)
-    },
     args: {
       storyMode: RescheduleMesocycleStoryMode.NoOverlap
     }

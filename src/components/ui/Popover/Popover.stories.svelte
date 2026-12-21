@@ -1,14 +1,10 @@
 <script module lang="ts">
   import { defineMeta } from '@storybook/sveltekit';
-  import { createTextArgTypes } from '#storybook/storybookUtil.ts';
   import SBPopoverExample from './SBPopoverExample.svelte';
 
   const { Story } = defineMeta({
     title: 'UI Components/Popover',
     component: SBPopoverExample,
-    argTypes: {
-      ...createTextArgTypes('triggerText', 'title', 'content')
-    },
     args: {
       triggerText: 'Open Popover',
       title: 'Popover Title',

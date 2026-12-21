@@ -1,20 +1,12 @@
 <script module lang="ts">
   import { defineMeta } from '@storybook/sveltekit';
-  import {
-    createBoolArgTypes,
-    createInvisibleArgTypes,
-    createNumberArgTypes,
-    createTextArgTypes
-  } from '#storybook/storybookUtil.ts';
+  import { createInvisibleArgTypes } from '#storybook/storybookUtil.ts';
   import ValidatedInput from './ValidatedInput.svelte';
 
   const { Story } = defineMeta({
     title: 'Components/ValidatedInput',
     component: ValidatedInput,
     argTypes: {
-      ...createTextArgTypes('placeholder'),
-      ...createBoolArgTypes('required'),
-      ...createNumberArgTypes('min', 'max', 'minlength', 'maxlength'),
       ...createInvisibleArgTypes('value'),
       type: {
         control: { type: 'select' },

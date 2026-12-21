@@ -1,14 +1,13 @@
 <script module lang="ts">
   import { defineMeta } from '@storybook/sveltekit';
-  import { createInvisibleArgTypes, createTextArgTypes } from '#storybook/storybookUtil.ts';
+  import { createInvisibleArgTypes } from '#storybook/storybookUtil.ts';
   import Textarea from './Textarea.svelte';
 
   const { Story } = defineMeta({
     title: 'UI Components/Textarea',
     component: Textarea,
     argTypes: {
-      ...createInvisibleArgTypes('ref'),
-      ...createTextArgTypes('placeholder')
+      ...createInvisibleArgTypes('ref')
     },
     args: {
       placeholder: 'Type your message here...'

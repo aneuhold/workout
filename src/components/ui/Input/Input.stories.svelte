@@ -1,6 +1,6 @@
 <script module lang="ts">
   import { defineMeta } from '@storybook/sveltekit';
-  import { createInvisibleArgTypes, createTextArgTypes } from '#storybook/storybookUtil.ts';
+  import { createInvisibleArgTypes } from '#storybook/storybookUtil.ts';
   import Input from './Input.svelte';
 
   const { Story } = defineMeta({
@@ -8,7 +8,6 @@
     component: Input,
     argTypes: {
       ...createInvisibleArgTypes('ref', 'files'),
-      ...createTextArgTypes('placeholder'),
       type: {
         control: { type: 'select' },
         options: [

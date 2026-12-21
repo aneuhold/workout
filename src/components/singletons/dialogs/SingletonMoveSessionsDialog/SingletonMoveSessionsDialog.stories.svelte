@@ -1,7 +1,6 @@
 <script module lang="ts">
   import { defineMeta } from '@storybook/sveltekit';
   import { userEvent, within } from 'storybook/test';
-  import { createEnumArgType } from '#storybook/storybookUtil.ts';
   import SBSingletonMoveSessionsDialogExample, {
     MoveSessionsStoryMode
   } from './SBSingletonMoveSessionsDialogExample.svelte';
@@ -10,9 +9,6 @@
     tags: ['!autodocs'],
     title: 'Singletons/MoveSessionsDialog',
     component: SBSingletonMoveSessionsDialogExample,
-    argTypes: {
-      storyMode: createEnumArgType(MoveSessionsStoryMode)
-    },
     args: {
       storyMode: MoveSessionsStoryMode.Late
     }

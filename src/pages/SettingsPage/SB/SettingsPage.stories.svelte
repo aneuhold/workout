@@ -2,7 +2,6 @@
   import { defineMeta } from '@storybook/sveltekit';
   import { spyOn } from 'storybook/test';
   import purchaseService from '#services/PurchaseService/Purchase.service.ts';
-  import { createBoolArgTypes } from '#storybook/storybookUtil.ts';
   import SBSettingsPageExample from './SBSettingsPageExample.svelte';
 
   const { Story } = defineMeta({
@@ -11,9 +10,6 @@
     component: SBSettingsPageExample,
     parameters: {
       layout: 'fullscreen'
-    },
-    argTypes: {
-      ...createBoolArgTypes('isSupporter')
     },
     args: {
       isSupporter: false

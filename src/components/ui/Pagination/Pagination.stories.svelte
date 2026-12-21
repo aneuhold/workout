@@ -1,23 +1,10 @@
 <script module lang="ts">
   import { defineMeta } from '@storybook/sveltekit';
-  import { createInvisibleArgTypes } from '#storybook/storybookUtil.ts';
   import SBPaginationExample from './SBPaginationExample.svelte';
 
   const { Story } = defineMeta({
     title: 'UI Components/Pagination',
     component: SBPaginationExample,
-    argTypes: {
-      ...createInvisibleArgTypes('children'),
-      totalPages: {
-        control: { type: 'number' }
-      },
-      siblingCount: {
-        control: { type: 'number' }
-      },
-      showEllipsis: {
-        control: { type: 'boolean' }
-      }
-    },
     args: {
       totalPages: 10,
       siblingCount: 1,

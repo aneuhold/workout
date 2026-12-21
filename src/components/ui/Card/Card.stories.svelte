@@ -12,11 +12,7 @@
     title: 'UI Components/Card',
     component: Card,
     argTypes: {
-      ...createInvisibleArgTypes('ref', 'children'),
-      size: {
-        control: { type: 'select' },
-        options: ['default', 'sm']
-      }
+      ...createInvisibleArgTypes('ref')
     },
     args: {
       size: 'default'

@@ -10,11 +10,7 @@
     title: 'UI Components/ButtonGroup',
     component: ButtonGroup,
     argTypes: {
-      ...createInvisibleArgTypes('ref', 'children'),
-      orientation: {
-        control: { type: 'select' },
-        options: ['horizontal', 'vertical']
-      }
+      ...createInvisibleArgTypes('ref')
     },
     args: {
       orientation: 'horizontal',

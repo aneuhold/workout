@@ -8,24 +8,8 @@
     component: Slider,
     argTypes: {
       ...createInvisibleArgTypes('ref'),
-      value: {
-        control: { type: 'object' }
-      },
-      min: {
-        control: { type: 'number' }
-      },
-      max: {
-        control: { type: 'number' }
-      },
       step: {
         control: { type: 'number' }
-      },
-      orientation: {
-        control: { type: 'select' },
-        options: ['horizontal', 'vertical']
-      },
-      disabled: {
-        control: { type: 'boolean' }
       }
     },
     args: {

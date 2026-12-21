@@ -1,6 +1,5 @@
 <script module lang="ts">
   import { defineMeta } from '@storybook/sveltekit';
-  import { createEnumArgType } from '#storybook/storybookUtil.ts';
   import SBSessionPageExample, { SessionPageStoryMode } from './SBSessionPageExample.svelte';
 
   const { Story } = defineMeta({
@@ -9,9 +8,6 @@
     component: SBSessionPageExample,
     parameters: {
       layout: 'fullscreen'
-    },
-    argTypes: {
-      storyMode: createEnumArgType(SessionPageStoryMode)
     },
     args: {
       storyMode: SessionPageStoryMode.ActiveEarly

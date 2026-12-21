@@ -9,7 +9,6 @@
     argTypes: {
       ...createInvisibleArgTypes('children'),
       size: {
-        control: { type: 'number' },
         description: 'Icon size in pixels'
       }
     },

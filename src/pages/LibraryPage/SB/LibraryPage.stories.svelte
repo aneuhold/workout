@@ -1,6 +1,5 @@
 <script module lang="ts">
   import { defineMeta } from '@storybook/sveltekit';
-  import { createBoolArgTypes } from '#storybook/storybookUtil.ts';
   import SBLibraryPageExample from './SBLibraryPageExample.svelte';
 
   const { Story } = defineMeta({
@@ -9,9 +8,6 @@
     component: SBLibraryPageExample,
     parameters: {
       layout: 'fullscreen'
-    },
-    argTypes: {
-      ...createBoolArgTypes('populateDefaultData')
     },
     args: {
       populateDefaultData: true

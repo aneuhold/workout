@@ -1,23 +1,13 @@
 <script module lang="ts">
   import { defineMeta } from '@storybook/sveltekit';
-  import { createEnumArgType, createInvisibleArgTypes } from '#storybook/storybookUtil.ts';
+  import { createInvisibleArgTypes } from '#storybook/storybookUtil.ts';
   import SBTableExample, { SBTableExampleDemoType } from './SBTableExample.svelte';
 
   const { Story } = defineMeta({
     title: 'UI Components/Table',
     component: SBTableExample,
     argTypes: {
-      ...createInvisibleArgTypes('ref', 'children'),
-      demo: createEnumArgType(SBTableExampleDemoType),
-      showCaption: {
-        control: { type: 'boolean' }
-      },
-      showFooter: {
-        control: { type: 'boolean' }
-      },
-      compact: {
-        control: { type: 'boolean' }
-      }
+      ...createInvisibleArgTypes('ref')
     },
     args: {
       demo: SBTableExampleDemoType.Invoices,

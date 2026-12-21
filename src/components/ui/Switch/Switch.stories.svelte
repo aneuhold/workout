@@ -1,14 +1,13 @@
 <script module lang="ts">
   import { defineMeta } from '@storybook/sveltekit';
-  import { createBoolArgTypes, createInvisibleArgTypes } from '#storybook/storybookUtil.ts';
+  import { createInvisibleArgTypes } from '#storybook/storybookUtil.ts';
   import Switch from './Switch.svelte';
 
   const { Story } = defineMeta({
     title: 'UI Components/Switch',
     component: Switch,
     argTypes: {
-      ...createInvisibleArgTypes('ref'),
-      ...createBoolArgTypes('checked', 'disabled')
+      ...createInvisibleArgTypes('ref')
     },
     args: {
       checked: false,

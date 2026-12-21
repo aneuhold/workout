@@ -1,6 +1,5 @@
 <script module lang="ts">
   import { defineMeta } from '@storybook/sveltekit';
-  import { createBoolArgTypes } from '#storybook/storybookUtil.ts';
   import SBExercisePageExample from './SBExercisePageExample.svelte';
 
   const { Story } = defineMeta({
@@ -9,9 +8,6 @@
     component: SBExercisePageExample,
     parameters: {
       layout: 'fullscreen'
-    },
-    argTypes: {
-      ...createBoolArgTypes('isNew', 'notFound', 'noCalibration', 'noFatigueGuess')
     },
     args: {
       isNew: false,

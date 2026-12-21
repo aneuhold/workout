@@ -8,11 +8,7 @@
     title: 'UI Components/Badge',
     component: Badge,
     argTypes: {
-      ...createInvisibleArgTypes('ref', 'children'),
-      variant: {
-        control: { type: 'select' },
-        options: ['default', 'secondary', 'destructive', 'outline', 'ghost', 'link']
-      }
+      ...createInvisibleArgTypes('ref')
     },
     args: {
       variant: 'default'

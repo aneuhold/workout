@@ -1,18 +1,13 @@
 <script module lang="ts">
   import { defineMeta } from '@storybook/sveltekit';
-  import { createEnumArgType, createInvisibleArgTypes } from '#storybook/storybookUtil.ts';
+  import { createInvisibleArgTypes } from '#storybook/storybookUtil.ts';
   import SBSeparatorExample, { SBSeparatorExampleDemoType } from './SBSeparatorExample.svelte';
 
   const { Story } = defineMeta({
     title: 'UI Components/Separator',
     component: SBSeparatorExample,
     argTypes: {
-      ...createInvisibleArgTypes('ref'),
-      orientation: {
-        control: { type: 'select' },
-        options: ['horizontal', 'vertical']
-      },
-      demo: createEnumArgType(SBSeparatorExampleDemoType)
+      ...createInvisibleArgTypes('ref')
     },
     args: {
       orientation: 'horizontal',

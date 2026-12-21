@@ -7,11 +7,7 @@
     title: 'UI Components/Select',
     component: SBSelectExample,
     argTypes: {
-      ...createInvisibleArgTypes('value'),
-      size: {
-        control: { type: 'select' },
-        options: ['default', 'sm']
-      }
+      ...createInvisibleArgTypes('value')
     },
     args: {
       options: [

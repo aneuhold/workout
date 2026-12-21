@@ -1,18 +1,10 @@
 <script module lang="ts">
   import { defineMeta } from '@storybook/sveltekit';
-  import { createTextArgTypes } from '#storybook/storybookUtil.ts';
   import SBSheetExample from './SBSheetExample.svelte';
 
   const { Story } = defineMeta({
     title: 'UI Components/Sheet',
     component: SBSheetExample,
-    argTypes: {
-      ...createTextArgTypes('title', 'description', 'triggerText'),
-      side: {
-        control: { type: 'select' },
-        options: ['top', 'right', 'bottom', 'left']
-      }
-    },
     args: {
       title: 'Sheet Title',
       description: 'This is a sheet description.',

@@ -10,11 +10,7 @@
     title: 'UI Components/Alert',
     component: Alert,
     argTypes: {
-      ...createInvisibleArgTypes('ref', 'children'),
-      variant: {
-        control: { type: 'select' },
-        options: ['default', 'destructive', 'warn']
-      }
+      ...createInvisibleArgTypes('ref')
     },
     args: {
       variant: 'default'

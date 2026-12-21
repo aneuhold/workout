@@ -9,15 +9,7 @@
     title: 'UI Components/Button',
     component: Button,
     argTypes: {
-      ...createInvisibleArgTypes('ref', 'children'),
-      variant: {
-        control: { type: 'select' },
-        options: ['default', 'outline', 'secondary', 'ghost', 'destructive', 'link']
-      },
-      size: {
-        control: { type: 'select' },
-        options: ['default', 'xs', 'sm', 'lg', 'icon', 'icon-xs', 'icon-sm', 'icon-lg']
-      }
+      ...createInvisibleArgTypes('ref')
     },
     args: {
       variant: 'default',

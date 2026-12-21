@@ -1,14 +1,10 @@
 <script module lang="ts">
   import { defineMeta } from '@storybook/sveltekit';
-  import { createNumberArgTypes } from '#storybook/storybookUtil.ts';
   import SbConfettiExample from './SBConfettiExample.svelte';
 
   const { Story } = defineMeta({
     title: 'Singletons/Confetti',
-    component: SbConfettiExample,
-    argTypes: {
-      ...createNumberArgTypes('numButtons')
-    }
+    component: SbConfettiExample
   });
 </script>
 

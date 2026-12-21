@@ -7,15 +7,7 @@
     title: 'UI Components/Tabs',
     component: SBTabsExample,
     argTypes: {
-      ...createInvisibleArgTypes('defaultValue'),
-      orientation: {
-        control: { type: 'select' },
-        options: ['horizontal', 'vertical']
-      },
-      variant: {
-        control: { type: 'select' },
-        options: ['default', 'line']
-      }
+      ...createInvisibleArgTypes('defaultValue')
     },
     args: {
       tabs: [
