@@ -29,19 +29,6 @@ const preview: Preview = {
           type: 'mobile'
         }
       }
-    },
-    options: {
-      storySort: {
-        order: [
-          'Full App',
-          'Pages',
-          'Components',
-          'Singletons',
-          'UI Components',
-          'Design System',
-          '*'
-        ]
-      }
     }
   },
   decorators: [

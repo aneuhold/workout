@@ -1,9 +1,10 @@
 <script module lang="ts">
-  import { defineMeta } from '@storybook/addon-svelte-csf';
+  import { defineMeta } from '@storybook/sveltekit';
+  import { link } from '@storybook/sveltekit/navigation.mock';
   import type { ComponentProps } from 'svelte';
   import NavBar from './NavBar.svelte';
 
-  // Shared ref so the hrefs callback can mutate the active story's args
+  // Shared ref so the link mock can mutate the active story's args
   let state: ComponentProps<typeof NavBar> = {
     currentPath: '/'
   };
@@ -12,23 +13,16 @@
     title: 'Components/NavBar',
     tags: ['!autodocs'],
     component: NavBar,
-    parameters: {
-      sveltekit_experimental: {
-        hrefs: {
-          '/.*': {
-            callback: (url: string) => {
-              state.currentPath = url;
-            },
-            asRegex: true
-          }
-        }
-      }
+    beforeEach: () => {
+      link.mockImplementation((href) => {
+        state.currentPath = href;
+      });
     }
   });
 
   /**
-   * Assigns the current story's args to a shared ref at instantiation so the hrefs callback
-   * can update them on click.
+   * Assigns the current story's args to a shared ref at instantiation so the link mock can
+   * update them on click.
    *
    * @param args - The current story's args.
    */
