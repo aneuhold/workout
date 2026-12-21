@@ -5,9 +5,9 @@ import type {
 import type { WorkoutSet } from '@aneuhold/core-ts-db-lib';
 import type { UUID } from 'crypto';
 import type { Updater } from 'svelte/store';
-import DocumentMapStoreService from '$services/DocumentMapStoreService/DocumentMapStore.service.svelte';
-import { ctoGet } from '$util/ctoGet';
-import exerciseMapService from '../ExerciseMapService/ExerciseMap.service.svelte';
+import DocumentMapStoreService from '#services/DocumentMapStoreService/DocumentMapStore.service.svelte.ts';
+import { ctoGet } from '#util/ctoGet.ts';
+import exerciseMapService from '../ExerciseMapService/ExerciseMap.service.svelte.ts';
 
 class SetDocumentMapService extends DocumentMapStoreService<WorkoutSet> {
   constructor() {

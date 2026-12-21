@@ -7,14 +7,14 @@
   } from '@aneuhold/core-ts-db-lib';
   import type { UUID } from 'crypto';
   import { untrack } from 'svelte';
-  import exerciseMapServiceMock from '$services/documentMapServices/ExerciseMapService/ExerciseMap.service.mock';
-  import { MockDefaultExercise } from '$services/documentMapServices/ExerciseMapService/ExerciseMap.service.mock.types';
-  import mesocycleMapServiceMock from '$services/documentMapServices/MesocycleMapService/MesocycleMap.service.mock';
-  import microcycleMapServiceMock from '$services/documentMapServices/MicrocycleMapService/MicrocycleMap.service.mock';
-  import sessionExerciseMapServiceMock from '$services/documentMapServices/SessionExerciseMapService/SessionExerciseMap.service.mock';
-  import sessionMapServiceMock from '$services/documentMapServices/SessionMapService/SessionMap.service.mock';
-  import setMapServiceMock from '$services/documentMapServices/SetMapService/SetMap.service.mock';
-  import MockDataService from '$services/MockDataService/MockData.service';
+  import exerciseMapServiceMock from '#services/documentMapServices/ExerciseMapService/ExerciseMap.service.mock.ts';
+  import { MockDefaultExercise } from '#services/documentMapServices/ExerciseMapService/ExerciseMap.service.mock.types.ts';
+  import mesocycleMapServiceMock from '#services/documentMapServices/MesocycleMapService/MesocycleMap.service.mock.ts';
+  import microcycleMapServiceMock from '#services/documentMapServices/MicrocycleMapService/MicrocycleMap.service.mock.ts';
+  import sessionExerciseMapServiceMock from '#services/documentMapServices/SessionExerciseMapService/SessionExerciseMap.service.mock.ts';
+  import sessionMapServiceMock from '#services/documentMapServices/SessionMapService/SessionMap.service.mock.ts';
+  import setMapServiceMock from '#services/documentMapServices/SetMapService/SetMap.service.mock.ts';
+  import MockDataService from '#services/MockDataService/MockData.service.ts';
   import WorkoutSessionCalendar from './WorkoutSessionCalendar.svelte';
 
   let {

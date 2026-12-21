@@ -5,14 +5,14 @@
   subscription includes and starts the purchase.
 -->
 <script lang="ts">
-  import SupporterSubscribeButton from '$components/SupporterSubscribeButton/SupporterSubscribeButton.svelte';
-  import Card from '$ui/Card/Card.svelte';
-  import CardContent from '$ui/Card/CardContent.svelte';
-  import CardDescription from '$ui/Card/CardDescription.svelte';
-  import CardFooter from '$ui/Card/CardFooter.svelte';
-  import CardHeader from '$ui/Card/CardHeader.svelte';
-  import CardTitle from '$ui/Card/CardTitle.svelte';
-  import sharedTextConstants from '$util/sharedTextConstants';
+  import SupporterSubscribeButton from '#components/SupporterSubscribeButton/SupporterSubscribeButton.svelte';
+  import Card from '#ui/Card/Card.svelte';
+  import CardContent from '#ui/Card/CardContent.svelte';
+  import CardDescription from '#ui/Card/CardDescription.svelte';
+  import CardFooter from '#ui/Card/CardFooter.svelte';
+  import CardHeader from '#ui/Card/CardHeader.svelte';
+  import CardTitle from '#ui/Card/CardTitle.svelte';
+  import sharedTextConstants from '#util/sharedTextConstants.ts';
 </script>
 
 <Card>

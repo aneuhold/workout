@@ -5,15 +5,15 @@ import {
   type ProjectWorkoutPrimaryEndpointOptions,
   type ProjectWorkoutPrimaryOutput
 } from '@aneuhold/core-ts-api-lib';
-import apiActivityService from '$services/ApiActivityService/ApiActivity.service.svelte';
-import LoggingService from '$services/LoggingService/Logging.service';
-import WebSocketService from '$services/WebSocket.service';
-import { currentUser } from '$stores/local/currentUser/currentUser';
-import LocalData from '$util/LocalData/LocalData';
+import apiActivityService from '#services/ApiActivityService/ApiActivity.service.svelte.ts';
+import LoggingService from '#services/LoggingService/Logging.service.ts';
+import WebSocketService from '#services/WebSocket.service.ts';
+import { currentUser } from '#stores/local/currentUser/currentUser.ts';
+import LocalData from '#util/LocalData/LocalData.ts';
 import type {
   WorkoutAPIFailedWriteHandler,
   WorkoutAPIGetOutputHandler
-} from './WorkoutAPIQueue.service.types';
+} from './WorkoutAPIQueue.service.types.ts';
 
 /**
  * Sends workout API requests one at a time. Writes (insert / update / delete)

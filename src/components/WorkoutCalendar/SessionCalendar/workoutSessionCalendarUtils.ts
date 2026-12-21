@@ -4,11 +4,11 @@ import type {
   WorkoutSessionExercise,
   WorkoutSet
 } from '@aneuhold/core-ts-db-lib';
-import workoutCalendarUtils from '../shared/workoutCalendarUtils';
+import workoutCalendarUtils from '../shared/workoutCalendarUtils.ts';
 import type {
   WorkoutSessionCalendarDayCell,
   WorkoutSessionCalendarMonthGrid
-} from './workoutSessionCalendarTypes';
+} from './workoutSessionCalendarTypes.ts';
 
 class WorkoutSessionCalendarUtils {
   /**

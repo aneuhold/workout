@@ -1,8 +1,8 @@
 <script lang="ts">
   import type { WorkoutMuscleGroup } from '@aneuhold/core-ts-db-lib';
   import { untrack } from 'svelte';
-  import muscleGroupMapServiceMock from '$services/documentMapServices/MuscleGroupMapService/MuscleGroupMap.service.mock';
-  import Button from '$ui/Button/Button.svelte';
+  import muscleGroupMapServiceMock from '#services/documentMapServices/MuscleGroupMapService/MuscleGroupMap.service.mock.ts';
+  import Button from '#ui/Button/Button.svelte';
   import { muscleGroupFormDialog } from './SingletonMuscleGroupFormDialog.svelte';
 
   let muscleGroups = $state<WorkoutMuscleGroup[]>([]);

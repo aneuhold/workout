@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Separator as SeparatorPrimitive } from 'bits-ui';
-  import Separator from '$ui/Separator/Separator.svelte';
-  import { cn } from '$util/svelte-shadcn-util.js';
+  import Separator from '#ui/Separator/Separator.svelte';
+  import { cn } from '#util/svelte-shadcn-util.ts';
 
   let {
     ref = $bindable(null),

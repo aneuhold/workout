@@ -7,16 +7,16 @@
   implementation.
 -->
 <script lang="ts">
-  import { triggerConfetti } from '$components/singletons/Confetti/Confetti.svelte';
-  import Badge from '$ui/Badge/Badge.svelte';
-  import Button from '$ui/Button/Button.svelte';
-  import Dialog from '$ui/Dialog/Dialog.svelte';
-  import DialogContent from '$ui/Dialog/DialogContent.svelte';
-  import DialogDescription from '$ui/Dialog/DialogDescription.svelte';
-  import DialogFooter from '$ui/Dialog/DialogFooter.svelte';
-  import DialogHeader from '$ui/Dialog/DialogHeader.svelte';
-  import DialogTitle from '$ui/Dialog/DialogTitle.svelte';
-  import type { PlanComparisonHighlight, PlanComparisonStat } from './planComparisonTypes';
+  import { triggerConfetti } from '#components/singletons/Confetti/Confetti.svelte';
+  import Badge from '#ui/Badge/Badge.svelte';
+  import Button from '#ui/Button/Button.svelte';
+  import Dialog from '#ui/Dialog/Dialog.svelte';
+  import DialogContent from '#ui/Dialog/DialogContent.svelte';
+  import DialogDescription from '#ui/Dialog/DialogDescription.svelte';
+  import DialogFooter from '#ui/Dialog/DialogFooter.svelte';
+  import DialogHeader from '#ui/Dialog/DialogHeader.svelte';
+  import DialogTitle from '#ui/Dialog/DialogTitle.svelte';
+  import type { PlanComparisonHighlight, PlanComparisonStat } from './planComparisonTypes.ts';
 
   let {
     open = $bindable(false),

@@ -2,8 +2,8 @@
   import { defineMeta } from '@storybook/addon-svelte-csf';
   import { IconAlertCircle, IconEdit, IconTrash } from '@tabler/icons-svelte';
   import { fn } from 'storybook/test';
-  import { createInvisibleArgTypes } from '$storybook/storybookUtil';
-  import Button from '$ui/Button/Button.svelte';
+  import { createInvisibleArgTypes } from '#storybook/storybookUtil.ts';
+  import Button from '#ui/Button/Button.svelte';
   import ButtonGroup from './ButtonGroup.svelte';
 
   const { Story } = defineMeta({

@@ -15,12 +15,12 @@
 <script lang="ts">
   import { IconBarbell, IconCalendar } from '@tabler/icons-svelte';
   import { untrack } from 'svelte';
-  import equipmentTypeMapServiceMock from '$services/documentMapServices/EquipmentTypeMapService/EquipmentTypeMap.service.mock';
-  import exerciseCalibrationMapServiceMock from '$services/documentMapServices/ExerciseCalibrationMapService/ExerciseCalibrationMap.service.mock';
-  import exerciseMapServiceMock from '$services/documentMapServices/ExerciseMapService/ExerciseMap.service.mock';
-  import muscleGroupMapServiceMock from '$services/documentMapServices/MuscleGroupMapService/MuscleGroupMap.service.mock';
-  import sessionMapServiceMock from '$services/documentMapServices/SessionMapService/SessionMap.service.mock';
-  import MockDataService from '$services/MockDataService/MockData.service';
+  import equipmentTypeMapServiceMock from '#services/documentMapServices/EquipmentTypeMapService/EquipmentTypeMap.service.mock.ts';
+  import exerciseCalibrationMapServiceMock from '#services/documentMapServices/ExerciseCalibrationMapService/ExerciseCalibrationMap.service.mock.ts';
+  import exerciseMapServiceMock from '#services/documentMapServices/ExerciseMapService/ExerciseMap.service.mock.ts';
+  import muscleGroupMapServiceMock from '#services/documentMapServices/MuscleGroupMapService/MuscleGroupMap.service.mock.ts';
+  import sessionMapServiceMock from '#services/documentMapServices/SessionMapService/SessionMap.service.mock.ts';
+  import MockDataService from '#services/MockDataService/MockData.service.ts';
   import OnboardingEmptyState from './OnboardingEmptyState.svelte';
 
   let { storyMode = OnboardingStoryMode.HomePageReady }: { storyMode?: OnboardingStoryMode } =

@@ -4,7 +4,7 @@
   A small circle with centered text, typically used for numbered indicators.
 -->
 <script lang="ts">
-  import { cn } from '$util/svelte-shadcn-util';
+  import { cn } from '#util/svelte-shadcn-util.ts';
 
   let {
     text,

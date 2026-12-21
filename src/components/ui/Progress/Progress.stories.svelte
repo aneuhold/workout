@@ -1,6 +1,6 @@
 <script module lang="ts">
   import { defineMeta } from '@storybook/addon-svelte-csf';
-  import { createInvisibleArgTypes } from '$storybook/storybookUtil';
+  import { createInvisibleArgTypes } from '#storybook/storybookUtil.ts';
   import SBProgressExample from './SBProgressExample.svelte';
 
   const { Story } = defineMeta({

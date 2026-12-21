@@ -6,12 +6,12 @@
 <script lang="ts">
   import { WorkoutSessionExerciseService } from '@aneuhold/core-ts-db-lib';
   import { IconChevronRight, IconClock } from '@tabler/icons-svelte';
-  import sessionExerciseMapService from '$services/documentMapServices/SessionExerciseMapService/SessionExerciseMap.service.svelte';
-  import stringFormatService from '$services/StringFormat.service';
-  import Card from '$ui/Card/Card.svelte';
-  import CardContent from '$ui/Card/CardContent.svelte';
-  import CardHeader from '$ui/Card/CardHeader.svelte';
-  import type { HomePageSessionBundle } from './homePageUtils';
+  import sessionExerciseMapService from '#services/documentMapServices/SessionExerciseMapService/SessionExerciseMap.service.svelte.ts';
+  import stringFormatService from '#services/StringFormat.service.ts';
+  import Card from '#ui/Card/Card.svelte';
+  import CardContent from '#ui/Card/CardContent.svelte';
+  import CardHeader from '#ui/Card/CardHeader.svelte';
+  import type { HomePageSessionBundle } from './homePageUtils.ts';
 
   let { pendingLogs }: { pendingLogs: HomePageSessionBundle[] } = $props();
 

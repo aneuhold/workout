@@ -10,8 +10,8 @@
   the rationale on the inline error pattern.
 -->
 <script lang="ts">
-  import googleAuthService from '$services/GoogleAuth.service';
-  import LoggingService from '$services/LoggingService/Logging.service';
+  import googleAuthService from '#services/GoogleAuth.service.ts';
+  import LoggingService from '#services/LoggingService/Logging.service.ts';
   import GoogleSignInButtonPresentational from './GoogleSignInButtonPresentational.svelte';
 
   const log = LoggingService.createLogger('GoogleSignInButton.svelte');

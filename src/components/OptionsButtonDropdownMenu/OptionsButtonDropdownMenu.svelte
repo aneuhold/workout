@@ -7,10 +7,10 @@
 -->
 <script lang="ts">
   import type { Snippet } from 'svelte';
-  import Button from '$ui/Button/Button.svelte';
-  import DropdownMenu from '$ui/DropdownMenu/DropdownMenu.svelte';
-  import DropdownMenuContent from '$ui/DropdownMenu/DropdownMenuContent.svelte';
-  import DropdownMenuTrigger from '$ui/DropdownMenu/DropdownMenuTrigger.svelte';
+  import Button from '#ui/Button/Button.svelte';
+  import DropdownMenu from '#ui/DropdownMenu/DropdownMenu.svelte';
+  import DropdownMenuContent from '#ui/DropdownMenu/DropdownMenuContent.svelte';
+  import DropdownMenuTrigger from '#ui/DropdownMenu/DropdownMenuTrigger.svelte';
 
   let {
     children,

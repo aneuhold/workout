@@ -8,16 +8,16 @@
 <script lang="ts">
   import { WorkoutSetService } from '@aneuhold/core-ts-db-lib';
   import { IconExternalLink } from '@tabler/icons-svelte';
-  import stringFormatService from '$services/StringFormat.service';
-  import Badge from '$ui/Badge/Badge.svelte';
-  import Button from '$ui/Button/Button.svelte';
-  import Dialog from '$ui/Dialog/Dialog.svelte';
-  import DialogContent from '$ui/Dialog/DialogContent.svelte';
-  import DialogDescription from '$ui/Dialog/DialogDescription.svelte';
-  import DialogHeader from '$ui/Dialog/DialogHeader.svelte';
-  import DialogTitle from '$ui/Dialog/DialogTitle.svelte';
-  import Separator from '$ui/Separator/Separator.svelte';
-  import type { WorkoutCalendarSession } from './workoutCalendarTypes';
+  import stringFormatService from '#services/StringFormat.service.ts';
+  import Badge from '#ui/Badge/Badge.svelte';
+  import Button from '#ui/Button/Button.svelte';
+  import Dialog from '#ui/Dialog/Dialog.svelte';
+  import DialogContent from '#ui/Dialog/DialogContent.svelte';
+  import DialogDescription from '#ui/Dialog/DialogDescription.svelte';
+  import DialogHeader from '#ui/Dialog/DialogHeader.svelte';
+  import DialogTitle from '#ui/Dialog/DialogTitle.svelte';
+  import Separator from '#ui/Separator/Separator.svelte';
+  import type { WorkoutCalendarSession } from './workoutCalendarTypes.ts';
 
   let {
     formattedDate,

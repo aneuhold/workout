@@ -8,13 +8,13 @@
 -->
 <script lang="ts">
   import { onDestroy, onMount } from 'svelte';
-  import AppMain from '$components/AppMain/AppMain.svelte';
-  import NavBar from '$components/NavBar/NavBar.svelte';
-  import TopBar from '$components/TopBar/TopBar.svelte';
-  import timerService from '$services/TimerService';
-  import { marketingPages } from '$util/navInfo';
+  import AppMain from '#components/AppMain/AppMain.svelte';
+  import NavBar from '#components/NavBar/NavBar.svelte';
+  import TopBar from '#components/TopBar/TopBar.svelte';
+  import timerService from '#services/TimerService/index.ts';
+  import { marketingPages } from '#util/navInfo.ts';
   import SBFullAppRouter from './SBFullAppRouter.svelte';
-  import routeState from './sbFullAppRouteState.svelte';
+  import routeState from './sbFullAppRouteState.svelte.ts';
 
   // Capture the original history.back function so we can restore it on destroy.
   // We override it to routeState.back to ensure the back button works correctly in the Storybook

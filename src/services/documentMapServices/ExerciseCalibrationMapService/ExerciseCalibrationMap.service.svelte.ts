@@ -3,9 +3,9 @@ import type {
   ProjectWorkoutPrimaryOutput
 } from '@aneuhold/core-ts-api-lib';
 import type { WorkoutExerciseCalibration } from '@aneuhold/core-ts-db-lib';
-import DocumentMapStoreService from '$services/DocumentMapStoreService/DocumentMapStore.service.svelte';
-import { ctoGet } from '$util/ctoGet';
-import exerciseMapService from '../ExerciseMapService/ExerciseMap.service.svelte';
+import DocumentMapStoreService from '#services/DocumentMapStoreService/DocumentMapStore.service.svelte.ts';
+import { ctoGet } from '#util/ctoGet.ts';
+import exerciseMapService from '../ExerciseMapService/ExerciseMap.service.svelte.ts';
 
 class ExerciseCalibrationDocumentMapService extends DocumentMapStoreService<WorkoutExerciseCalibration> {
   constructor() {

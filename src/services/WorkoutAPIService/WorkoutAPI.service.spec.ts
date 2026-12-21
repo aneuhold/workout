@@ -2,13 +2,13 @@ import { APIErrorCode, APIService } from '@aneuhold/core-ts-api-lib';
 import { DocumentService } from '@aneuhold/core-ts-db-lib';
 import { get } from 'svelte/store';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import apiActivityService from '$services/ApiActivityService/ApiActivity.service.svelte';
-import setMapService from '$services/documentMapServices/SetMapService/SetMap.service.svelte';
-import MockAPIBackend from '$services/MockBackendService/MockAPIBackend';
-import { currentUser } from '$stores/local/currentUser/currentUser';
-import { workoutDataReady } from '$stores/session/workoutDataReady';
-import WorkoutAPIService from './WorkoutAPI.service';
-import workoutAPIQueueService from './WorkoutAPIQueue.service';
+import apiActivityService from '#services/ApiActivityService/ApiActivity.service.svelte.ts';
+import setMapService from '#services/documentMapServices/SetMapService/SetMap.service.svelte.ts';
+import MockAPIBackend from '#services/MockBackendService/MockAPIBackend.ts';
+import { currentUser } from '#stores/local/currentUser/currentUser.ts';
+import { workoutDataReady } from '#stores/session/workoutDataReady.ts';
+import WorkoutAPIService from './WorkoutAPI.service.ts';
+import workoutAPIQueueService from './WorkoutAPIQueue.service.ts';
 
 describe('Unit Tests', () => {
   describe('WorkoutAPIService', () => {

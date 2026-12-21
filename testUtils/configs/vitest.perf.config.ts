@@ -1,5 +1,5 @@
 import { defineConfig, mergeConfig } from 'vitest/config';
-import { viteConfig } from '../../vite.config';
+import { viteConfig } from '../../vite.config.ts';
 
 /**
  * Vitest config used by the perf seed script. Reuses the base SvelteKit /

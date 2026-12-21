@@ -1,6 +1,6 @@
 import { copyFileSync, mkdirSync } from 'fs';
-import { generateCapacitorAndroidAssets } from './generate-icons-android';
-import { ASSETS_DIR, renderSvgToPng } from './generate-icons-utils';
+import { generateCapacitorAndroidAssets } from './generate-icons-android.ts';
+import { ASSETS_DIR, renderSvgToPng } from './generate-icons-utils.ts';
 
 const STATIC_DIR = 'static';
 const ICONS_DIR = `${STATIC_DIR}/icons`;

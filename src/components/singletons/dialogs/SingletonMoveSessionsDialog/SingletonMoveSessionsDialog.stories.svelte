@@ -1,7 +1,7 @@
 <script module lang="ts">
   import { defineMeta } from '@storybook/addon-svelte-csf';
   import { userEvent, within } from 'storybook/test';
-  import { createEnumArgType } from '$storybook/storybookUtil';
+  import { createEnumArgType } from '#storybook/storybookUtil.ts';
   import SBSingletonMoveSessionsDialogExample, {
     MoveSessionsStoryMode
   } from './SBSingletonMoveSessionsDialogExample.svelte';

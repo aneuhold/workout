@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import LocalData from '$util/LocalData/LocalData';
-import SessionStorageBackend from '$util/LocalData/SessionStorageBackend';
-import muscleGroupMapServiceMock from './MuscleGroupMap.service.mock';
-import { MockDefaultMuscleGroup } from './MuscleGroupMap.service.mock.types';
-import muscleGroupMapService from './MuscleGroupMap.service.svelte';
+import LocalData from '#util/LocalData/LocalData.ts';
+import SessionStorageBackend from '#util/LocalData/SessionStorageBackend.ts';
+import muscleGroupMapServiceMock from './MuscleGroupMap.service.mock.ts';
+import { MockDefaultMuscleGroup } from './MuscleGroupMap.service.mock.types.ts';
+import muscleGroupMapService from './MuscleGroupMap.service.svelte.ts';
 
 describe('Unit Tests', () => {
   describe('hydrate', () => {

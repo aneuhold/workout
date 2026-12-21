@@ -6,13 +6,13 @@
 -->
 <script lang="ts">
   import type { WorkoutSessionExercise } from '@aneuhold/core-ts-db-lib';
-  import sessionMapService from '$services/documentMapServices/SessionMapService/SessionMap.service.svelte';
-  import stringFormatService from '$services/StringFormat.service';
-  import Separator from '$ui/Separator/Separator.svelte';
-  import sharedTextConstants from '$util/sharedTextConstants';
+  import sessionMapService from '#services/documentMapServices/SessionMapService/SessionMap.service.svelte.ts';
+  import stringFormatService from '#services/StringFormat.service.ts';
+  import Separator from '#ui/Separator/Separator.svelte';
+  import sharedTextConstants from '#util/sharedTextConstants.ts';
   import SessionPageSliderField from '../SessionPageSliderField.svelte';
-  import { SessionPageSliderColorMode } from '../sessionPageTypes';
-  import { updatePreviousSoreness } from './exerciseCardUtils';
+  import { SessionPageSliderColorMode } from '../sessionPageTypes.ts';
+  import { updatePreviousSoreness } from './exerciseCardUtils.ts';
 
   let {
     previousSessionExercise

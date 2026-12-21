@@ -1,4 +1,4 @@
-import type { ILocalDataBackend } from './ILocalDataBackend';
+import type { ILocalDataBackend } from './ILocalDataBackend.ts';
 
 /**
  * `window.localStorage`-backed implementation. Used as the small-tier backend

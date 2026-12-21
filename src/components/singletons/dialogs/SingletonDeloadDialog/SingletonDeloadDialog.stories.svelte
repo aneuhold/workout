@@ -1,8 +1,8 @@
 <script module lang="ts">
   import { defineMeta } from '@storybook/addon-svelte-csf';
   import { spyOn, userEvent, within } from 'storybook/test';
-  import mesocycleMapService from '$services/documentMapServices/MesocycleMapService/MesocycleMap.service.svelte';
-  import { createEnumArgType } from '$storybook/storybookUtil';
+  import mesocycleMapService from '#services/documentMapServices/MesocycleMapService/MesocycleMap.service.svelte.ts';
+  import { createEnumArgType } from '#storybook/storybookUtil.ts';
   import SBSingletonDeloadDialogExample, {
     DeloadDialogStoryMode
   } from './SBSingletonDeloadDialogExample.svelte';

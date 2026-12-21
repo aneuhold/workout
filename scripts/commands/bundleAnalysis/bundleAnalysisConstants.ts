@@ -1,5 +1,5 @@
 import { resolve } from 'path';
-import { PROJECT_ROOT } from '../../constants/projectRoot.js';
+import { PROJECT_ROOT } from '../../constants/projectRoot.ts';
 
 const tempDir = resolve(PROJECT_ROOT, 'scripts/commands/bundleAnalysis/bundleAnalysisTemp');
 

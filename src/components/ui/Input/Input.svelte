@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { HTMLInputAttributes, HTMLInputTypeAttribute } from 'svelte/elements';
-  import { cn, type WithElementRef } from '$util/svelte-shadcn-util.js';
+  import { cn, type WithElementRef } from '#util/svelte-shadcn-util.ts';
 
   type InputType = Exclude<HTMLInputTypeAttribute, 'file'>;
 

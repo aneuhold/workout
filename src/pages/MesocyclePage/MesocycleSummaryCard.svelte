@@ -5,21 +5,21 @@
   button is disabled, the reasons are listed directly above it.
 -->
 <script lang="ts">
-  import stringFormatService from '$services/StringFormat.service';
-  import AlertDialog from '$ui/AlertDialog/AlertDialog.svelte';
-  import AlertDialogAction from '$ui/AlertDialog/AlertDialogAction.svelte';
-  import AlertDialogCancel from '$ui/AlertDialog/AlertDialogCancel.svelte';
-  import AlertDialogContent from '$ui/AlertDialog/AlertDialogContent.svelte';
-  import AlertDialogDescription from '$ui/AlertDialog/AlertDialogDescription.svelte';
-  import AlertDialogFooter from '$ui/AlertDialog/AlertDialogFooter.svelte';
-  import AlertDialogHeader from '$ui/AlertDialog/AlertDialogHeader.svelte';
-  import AlertDialogTitle from '$ui/AlertDialog/AlertDialogTitle.svelte';
-  import Button from '$ui/Button/Button.svelte';
-  import Card from '$ui/Card/Card.svelte';
-  import CardContent from '$ui/Card/CardContent.svelte';
-  import CardHeader from '$ui/Card/CardHeader.svelte';
-  import CardTitle from '$ui/Card/CardTitle.svelte';
-  import Separator from '$ui/Separator/Separator.svelte';
+  import stringFormatService from '#services/StringFormat.service.ts';
+  import AlertDialog from '#ui/AlertDialog/AlertDialog.svelte';
+  import AlertDialogAction from '#ui/AlertDialog/AlertDialogAction.svelte';
+  import AlertDialogCancel from '#ui/AlertDialog/AlertDialogCancel.svelte';
+  import AlertDialogContent from '#ui/AlertDialog/AlertDialogContent.svelte';
+  import AlertDialogDescription from '#ui/AlertDialog/AlertDialogDescription.svelte';
+  import AlertDialogFooter from '#ui/AlertDialog/AlertDialogFooter.svelte';
+  import AlertDialogHeader from '#ui/AlertDialog/AlertDialogHeader.svelte';
+  import AlertDialogTitle from '#ui/AlertDialog/AlertDialogTitle.svelte';
+  import Button from '#ui/Button/Button.svelte';
+  import Card from '#ui/Card/Card.svelte';
+  import CardContent from '#ui/Card/CardContent.svelte';
+  import CardHeader from '#ui/Card/CardHeader.svelte';
+  import CardTitle from '#ui/Card/CardTitle.svelte';
+  import Separator from '#ui/Separator/Separator.svelte';
 
   let {
     totalWeeks,

@@ -1,8 +1,8 @@
 import type { defineMeta } from '@storybook/addon-svelte-csf';
-import { FullAppScenario } from '$services/MockScenarioService/types';
-import { createEnumArgType, createInvisibleArgTypes } from '$storybook/storybookUtil';
+import { FullAppScenario } from '#services/MockScenarioService/types.ts';
+import { createEnumArgType, createInvisibleArgTypes } from '#storybook/storybookUtil.ts';
 import SBFullAppExample from './SBFullAppExample.svelte';
-import routeState from './sbFullAppRouteState.svelte';
+import routeState from './sbFullAppRouteState.svelte.ts';
 
 const sbFullAppMetaBase: Parameters<typeof defineMeta>[0] = {
   title: 'Full App',

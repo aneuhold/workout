@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import stringFormatService from './StringFormat.service';
+import stringFormatService from './StringFormat.service.ts';
 
 describe('StringFormatService', () => {
   describe('pluralize', () => {

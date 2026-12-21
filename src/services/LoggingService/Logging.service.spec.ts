@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import LoggingService from './Logging.service';
-import { type LogEntry, LogLevel } from './types';
+import LoggingService from './Logging.service.ts';
+import { type LogEntry, LogLevel } from './types.ts';
 
 /**
  * Collect the entries a logger produces through the sink.

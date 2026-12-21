@@ -12,12 +12,12 @@
     IconPlayerStop,
     IconStopwatch
   } from '@tabler/icons-svelte';
+  import InfoPopover from '#components/InfoPopover/InfoPopover.svelte';
+  import muscleGroupMapService from '#services/documentMapServices/MuscleGroupMapService/MuscleGroupMap.service.svelte.ts';
+  import stringFormatService from '#services/StringFormat.service.ts';
+  import timerService from '#services/TimerService/index.ts';
+  import Button from '#ui/Button/Button.svelte';
   import { goto } from '$app/navigation';
-  import InfoPopover from '$components/InfoPopover/InfoPopover.svelte';
-  import muscleGroupMapService from '$services/documentMapServices/MuscleGroupMapService/MuscleGroupMap.service.svelte';
-  import stringFormatService from '$services/StringFormat.service';
-  import timerService from '$services/TimerService';
-  import Button from '$ui/Button/Button.svelte';
 
   let {
     exercise

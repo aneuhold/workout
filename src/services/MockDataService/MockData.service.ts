@@ -1,14 +1,14 @@
-import equipmentTypeMapServiceMock from '$services/documentMapServices/EquipmentTypeMapService/EquipmentTypeMap.service.mock';
-import exerciseCalibrationMapServiceMock from '$services/documentMapServices/ExerciseCalibrationMapService/ExerciseCalibrationMap.service.mock';
-import exerciseMapServiceMock from '$services/documentMapServices/ExerciseMapService/ExerciseMap.service.mock';
-import mesocycleMapServiceMock from '$services/documentMapServices/MesocycleMapService/MesocycleMap.service.mock';
-import microcycleMapServiceMock from '$services/documentMapServices/MicrocycleMapService/MicrocycleMap.service.mock';
-import muscleGroupMapServiceMock from '$services/documentMapServices/MuscleGroupMapService/MuscleGroupMap.service.mock';
-import sessionExerciseMapServiceMock from '$services/documentMapServices/SessionExerciseMapService/SessionExerciseMap.service.mock';
-import sessionMapServiceMock from '$services/documentMapServices/SessionMapService/SessionMap.service.mock';
-import setMapServiceMock from '$services/documentMapServices/SetMapService/SetMap.service.mock';
-import userConfigServiceMock from '$services/UserConfigService/UserConfig.service.mock';
-import type { MockBaseData } from './types';
+import equipmentTypeMapServiceMock from '#services/documentMapServices/EquipmentTypeMapService/EquipmentTypeMap.service.mock.ts';
+import exerciseCalibrationMapServiceMock from '#services/documentMapServices/ExerciseCalibrationMapService/ExerciseCalibrationMap.service.mock.ts';
+import exerciseMapServiceMock from '#services/documentMapServices/ExerciseMapService/ExerciseMap.service.mock.ts';
+import mesocycleMapServiceMock from '#services/documentMapServices/MesocycleMapService/MesocycleMap.service.mock.ts';
+import microcycleMapServiceMock from '#services/documentMapServices/MicrocycleMapService/MicrocycleMap.service.mock.ts';
+import muscleGroupMapServiceMock from '#services/documentMapServices/MuscleGroupMapService/MuscleGroupMap.service.mock.ts';
+import sessionExerciseMapServiceMock from '#services/documentMapServices/SessionExerciseMapService/SessionExerciseMap.service.mock.ts';
+import sessionMapServiceMock from '#services/documentMapServices/SessionMapService/SessionMap.service.mock.ts';
+import setMapServiceMock from '#services/documentMapServices/SetMapService/SetMap.service.mock.ts';
+import userConfigServiceMock from '#services/UserConfigService/UserConfig.service.mock.ts';
+import type { MockBaseData } from './types.ts';
 
 /**
  * Resets the mock document map services together, and builds the base data

@@ -11,16 +11,16 @@ import {
 import type { UUID } from 'crypto';
 import { SvelteMap } from 'svelte/reactivity';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import mockBackendService from '$services/MockBackendService/MockBackend.service';
-import MockDataService from '$services/MockDataService/MockData.service';
-import { getCTOsForCalibrationIds } from '$util/exerciseCTOUtils';
-import LocalData from '$util/LocalData/LocalData';
-import SessionStorageBackend from '$util/LocalData/SessionStorageBackend';
-import MockUsers from '$util/MockUsers';
-import exerciseCalibrationMapServiceMock from '../ExerciseCalibrationMapService/ExerciseCalibrationMap.service.mock';
-import mesocycleMapServiceMock from '../MesocycleMapService/MesocycleMap.service.mock';
-import exerciseMapServiceMock from './ExerciseMap.service.mock';
-import exerciseMapService from './ExerciseMap.service.svelte';
+import mockBackendService from '#services/MockBackendService/MockBackend.service.ts';
+import MockDataService from '#services/MockDataService/MockData.service.ts';
+import { getCTOsForCalibrationIds } from '#util/exerciseCTOUtils.ts';
+import LocalData from '#util/LocalData/LocalData.ts';
+import SessionStorageBackend from '#util/LocalData/SessionStorageBackend.ts';
+import MockUsers from '#util/MockUsers.ts';
+import exerciseCalibrationMapServiceMock from '../ExerciseCalibrationMapService/ExerciseCalibrationMap.service.mock.ts';
+import mesocycleMapServiceMock from '../MesocycleMapService/MesocycleMap.service.mock.ts';
+import exerciseMapServiceMock from './ExerciseMap.service.mock.ts';
+import exerciseMapService from './ExerciseMap.service.svelte.ts';
 
 describe('exerciseMapService CTO update methods', () => {
   beforeEach(() => {

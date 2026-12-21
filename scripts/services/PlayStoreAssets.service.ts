@@ -1,7 +1,7 @@
 import { mkdirSync, unlinkSync, writeFileSync } from 'fs';
 import { dirname, join } from 'path';
-import { PROJECT_ROOT } from '../constants/projectRoot';
-import scriptCLIService from './ScriptCLI.service';
+import { PROJECT_ROOT } from '../constants/projectRoot.ts';
+import scriptCLIService from './ScriptCLI.service.ts';
 
 /**
  * Writes the Play Store listing images captured from Storybook stories: the

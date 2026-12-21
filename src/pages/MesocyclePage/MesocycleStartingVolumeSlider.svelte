@@ -9,12 +9,12 @@
   import { WorkoutVolumePlanningService } from '@aneuhold/core-ts-db-lib';
   import { IconAlertTriangle } from '@tabler/icons-svelte';
   import type { UUID } from 'crypto';
-  import muscleGroupMapService from '$services/documentMapServices/MuscleGroupMapService/MuscleGroupMap.service.svelte';
-  import stringFormatService from '$services/StringFormat.service';
-  import Alert from '$ui/Alert/Alert.svelte';
-  import AlertDescription from '$ui/Alert/AlertDescription.svelte';
-  import Button from '$ui/Button/Button.svelte';
-  import Slider from '$ui/Slider/Slider.svelte';
+  import muscleGroupMapService from '#services/documentMapServices/MuscleGroupMapService/MuscleGroupMap.service.svelte.ts';
+  import stringFormatService from '#services/StringFormat.service.ts';
+  import Alert from '#ui/Alert/Alert.svelte';
+  import AlertDescription from '#ui/Alert/AlertDescription.svelte';
+  import Button from '#ui/Button/Button.svelte';
+  import Slider from '#ui/Slider/Slider.svelte';
 
   let {
     muscleGroupId,

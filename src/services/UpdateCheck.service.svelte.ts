@@ -1,6 +1,6 @@
 import { Capacitor } from '@capacitor/core';
 import { AppUpdate, AppUpdateAvailability } from '@capawesome/capacitor-app-update';
-import appConfigService from '$services/AppConfigService/AppConfig.service';
+import appConfigService from '#services/AppConfigService/AppConfig.service.ts';
 
 /**
  * Checks whether a newer version of the app is available and exposes the

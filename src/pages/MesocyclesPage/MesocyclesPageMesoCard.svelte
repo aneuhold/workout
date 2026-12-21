@@ -11,11 +11,11 @@
     WorkoutSession
   } from '@aneuhold/core-ts-db-lib';
   import { IconCalendar, IconChevronRight } from '@tabler/icons-svelte';
+  import stringFormatService from '#services/StringFormat.service.ts';
+  import Badge from '#ui/Badge/Badge.svelte';
+  import Card from '#ui/Card/Card.svelte';
   import { goto } from '$app/navigation';
-  import stringFormatService from '$services/StringFormat.service';
-  import Badge from '$ui/Badge/Badge.svelte';
-  import Card from '$ui/Card/Card.svelte';
-  import { formatCycleType } from './mesocyclesPageUtils';
+  import { formatCycleType } from './mesocyclesPageUtils.ts';
 
   let {
     mesocycle,

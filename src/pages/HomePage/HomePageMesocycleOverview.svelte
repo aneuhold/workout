@@ -10,9 +10,9 @@
     WorkoutSession
   } from '@aneuhold/core-ts-db-lib';
   import { WorkoutMesocycleService } from '@aneuhold/core-ts-db-lib';
-  import { formatCycleType } from '$pages/MesocyclesPage/mesocyclesPageUtils';
-  import Badge from '$ui/Badge/Badge.svelte';
-  import Progress from '$ui/Progress/Progress.svelte';
+  import { formatCycleType } from '#pages/MesocyclesPage/mesocyclesPageUtils.ts';
+  import Badge from '#ui/Badge/Badge.svelte';
+  import Progress from '#ui/Progress/Progress.svelte';
 
   let {
     mesocycle,

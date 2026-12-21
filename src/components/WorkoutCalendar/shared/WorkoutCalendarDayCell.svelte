@@ -33,8 +33,8 @@
 
 <script lang="ts">
   import { IconCheck } from '@tabler/icons-svelte';
-  import { cn } from '$util/svelte-shadcn-util';
-  import type { WorkoutCalendarSession } from './workoutCalendarTypes';
+  import { cn } from '#util/svelte-shadcn-util.ts';
+  import type { WorkoutCalendarSession } from './workoutCalendarTypes.ts';
 
   let {
     dateLabel,

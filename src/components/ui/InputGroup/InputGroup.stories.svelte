@@ -1,7 +1,7 @@
 <script module lang="ts">
   import { defineMeta } from '@storybook/addon-svelte-csf';
   import { IconEye, IconLock, IconMail, IconSearch } from '@tabler/icons-svelte';
-  import { createInvisibleArgTypes } from '$storybook/storybookUtil';
+  import { createInvisibleArgTypes } from '#storybook/storybookUtil.ts';
   import InputGroupAddon from './InputGroupAddon.svelte';
   import InputGroupButton from './InputGroupButton.svelte';
   import InputGroupInput from './InputGroupInput.svelte';

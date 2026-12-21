@@ -5,7 +5,7 @@
 -->
 <script lang="ts">
   import { IconChevronRight } from '@tabler/icons-svelte';
-  import Button from '$ui/Button/Button.svelte';
+  import Button from '#ui/Button/Button.svelte';
 
   let {
     mesocycleTitle

@@ -9,19 +9,19 @@
   import type { WorkoutSession } from '@aneuhold/core-ts-db-lib';
   import { WorkoutSetService } from '@aneuhold/core-ts-db-lib';
   import { IconCalendar, IconPlus } from '@tabler/icons-svelte';
+  import SessionCard from '#components/SessionCard/SessionCard.svelte';
+  import { SessionStatus } from '#components/SessionCard/sessionCardTypes.ts';
+  import exerciseMapService from '#services/documentMapServices/ExerciseMapService/ExerciseMap.service.svelte.ts';
+  import sessionMapService from '#services/documentMapServices/SessionMapService/SessionMap.service.svelte.ts';
+  import Button from '#ui/Button/Button.svelte';
+  import Pagination from '#ui/Pagination/Pagination.svelte';
+  import PaginationContent from '#ui/Pagination/PaginationContent.svelte';
+  import PaginationEllipsis from '#ui/Pagination/PaginationEllipsis.svelte';
+  import PaginationItem from '#ui/Pagination/PaginationItem.svelte';
+  import PaginationLink from '#ui/Pagination/PaginationLink.svelte';
+  import PaginationNext from '#ui/Pagination/PaginationNext.svelte';
+  import PaginationPrevious from '#ui/Pagination/PaginationPrevious.svelte';
   import { goto } from '$app/navigation';
-  import SessionCard from '$components/SessionCard/SessionCard.svelte';
-  import { SessionStatus } from '$components/SessionCard/sessionCardTypes';
-  import exerciseMapService from '$services/documentMapServices/ExerciseMapService/ExerciseMap.service.svelte';
-  import sessionMapService from '$services/documentMapServices/SessionMapService/SessionMap.service.svelte';
-  import Button from '$ui/Button/Button.svelte';
-  import Pagination from '$ui/Pagination/Pagination.svelte';
-  import PaginationContent from '$ui/Pagination/PaginationContent.svelte';
-  import PaginationEllipsis from '$ui/Pagination/PaginationEllipsis.svelte';
-  import PaginationItem from '$ui/Pagination/PaginationItem.svelte';
-  import PaginationLink from '$ui/Pagination/PaginationLink.svelte';
-  import PaginationNext from '$ui/Pagination/PaginationNext.svelte';
-  import PaginationPrevious from '$ui/Pagination/PaginationPrevious.svelte';
 
   const PAGE_SIZE = 5;
 

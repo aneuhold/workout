@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'fs';
 import svg2vectordrawable from 'svg2vectordrawable/src/svg-to-vectordrawable';
-import { ASSETS_DIR, readThemeBackgroundColors, renderSvgToPng } from './generate-icons-utils';
+import { ASSETS_DIR, readThemeBackgroundColors, renderSvgToPng } from './generate-icons-utils.ts';
 
 /**
  * Single-source-of-truth for Android asset generation. Drives `@capacitor/assets`

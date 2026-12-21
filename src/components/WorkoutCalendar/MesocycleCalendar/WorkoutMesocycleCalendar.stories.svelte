@@ -1,6 +1,6 @@
 <script module lang="ts">
   import { defineMeta } from '@storybook/addon-svelte-csf';
-  import { createNumberArgTypes, createTextArgTypes } from '$storybook/storybookUtil';
+  import { createNumberArgTypes, createTextArgTypes } from '#storybook/storybookUtil.ts';
   import SBWorkoutMesocycleCalendarExample from './SBWorkoutMesocycleCalendarExample.svelte';
 
   const { Story } = defineMeta({

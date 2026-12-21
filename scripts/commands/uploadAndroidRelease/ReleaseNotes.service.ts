@@ -1,5 +1,5 @@
-import gitService from '../../services/Git.service';
-import type { PlayReleaseRequest } from './types';
+import gitService from '../../services/Git.service.ts';
+import type { PlayReleaseRequest } from './types.ts';
 
 /**
  * Derives what a release calls itself from the commit that triggered it.

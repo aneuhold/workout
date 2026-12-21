@@ -1,4 +1,4 @@
-import { ApiActivityState } from './types';
+import { ApiActivityState } from './types.ts';
 
 /**
  * Singleton service that tracks the current state of API activity so the UI

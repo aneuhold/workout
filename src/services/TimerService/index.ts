@@ -1,1 +1,1 @@
-export { default } from './Timer.service.svelte';
+export { default } from './Timer.service.svelte.ts';

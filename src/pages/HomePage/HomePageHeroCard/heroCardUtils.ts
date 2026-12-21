@@ -7,7 +7,7 @@ import type {
 } from '@aneuhold/core-ts-db-lib';
 import { CycleType } from '@aneuhold/core-ts-db-lib';
 import { DateService } from '@aneuhold/core-ts-lib';
-import type { HomePageSessionBundle } from '../homePageUtils';
+import type { HomePageSessionBundle } from '../homePageUtils.ts';
 
 export enum HeroCardAction {
   ContinueSession = 'ContinueSession',

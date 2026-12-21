@@ -9,11 +9,11 @@ import {
 } from '@aneuhold/core-ts-db-lib';
 import type { UUID } from 'crypto';
 import type { Updater } from 'svelte/store';
-import LoggingService from '$services/LoggingService/Logging.service';
-import WorkoutAPIService from '$services/WorkoutAPIService/WorkoutAPI.service';
-import LocalData from '$util/LocalData/LocalData';
-import AbstractDocumentMapStoreService from './AbstractDocumentMapStore.service';
-import type { DocumentInsertOrUpdateInfo, UpsertManyInfo, WorkoutApiInsertKey } from './types';
+import LoggingService from '#services/LoggingService/Logging.service.ts';
+import WorkoutAPIService from '#services/WorkoutAPIService/WorkoutAPI.service.ts';
+import LocalData from '#util/LocalData/LocalData.ts';
+import AbstractDocumentMapStoreService from './AbstractDocumentMapStore.service.ts';
+import type { DocumentInsertOrUpdateInfo, UpsertManyInfo, WorkoutApiInsertKey } from './types.ts';
 
 /**
  * A service which manages a Svelte reactive store that directly maps to a

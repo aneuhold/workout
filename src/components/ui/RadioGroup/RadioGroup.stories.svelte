@@ -1,6 +1,6 @@
 <script module lang="ts">
   import { defineMeta } from '@storybook/addon-svelte-csf';
-  import { createBoolArgTypes, createInvisibleArgTypes } from '$storybook/storybookUtil';
+  import { createBoolArgTypes, createInvisibleArgTypes } from '#storybook/storybookUtil.ts';
   import SBRadioGroupExample from './SBRadioGroupExample.svelte';
 
   const { Story } = defineMeta({

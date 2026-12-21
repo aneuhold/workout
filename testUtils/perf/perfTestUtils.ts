@@ -1,13 +1,13 @@
 import type { BrowserContext, Page } from '@playwright/test';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'fs';
 import { resolve } from 'path';
-import { PERF_TEST_CONSTANTS } from './perfTestConstants';
-import type { PerfThrottlingProfile } from './perfTestUtils.types';
-import { PerfMode, type PerfSample } from './types';
+import { PERF_TEST_CONSTANTS } from './perfTestConstants.ts';
+import type { PerfThrottlingProfile } from './perfTestUtils.types.ts';
+import { PerfMode, type PerfSample } from './types.ts';
 
 /**
  * Helpers shared between the perf seed test, Playwright spec, and orchestrator.
- * Singleton so callers can `import perfTestUtils from '$testUtils/perf/perfTestUtils'`.
+ * Singleton so callers can `import perfTestUtils from '#testUtils/perf/perfTestUtils.ts'`.
  */
 class PerfTestUtils {
   /**

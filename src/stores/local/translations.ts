@@ -1,6 +1,6 @@
 import type { Translations } from '@aneuhold/core-ts-api-lib';
 import { writable } from 'svelte/store';
-import LocalData from '$util/LocalData/LocalData';
+import LocalData from '#util/LocalData/LocalData.ts';
 
 /**
  * Creates the store for the app's translations, persisted to local data.

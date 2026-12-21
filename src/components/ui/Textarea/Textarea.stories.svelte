@@ -1,6 +1,6 @@
 <script module lang="ts">
   import { defineMeta } from '@storybook/addon-svelte-csf';
-  import { createInvisibleArgTypes, createTextArgTypes } from '$storybook/storybookUtil';
+  import { createInvisibleArgTypes, createTextArgTypes } from '#storybook/storybookUtil.ts';
   import Textarea from './Textarea.svelte';
 
   const { Story } = defineMeta({

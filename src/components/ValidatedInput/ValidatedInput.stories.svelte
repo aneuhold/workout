@@ -5,7 +5,7 @@
     createInvisibleArgTypes,
     createNumberArgTypes,
     createTextArgTypes
-  } from '$storybook/storybookUtil';
+  } from '#storybook/storybookUtil.ts';
   import ValidatedInput from './ValidatedInput.svelte';
 
   const { Story } = defineMeta({

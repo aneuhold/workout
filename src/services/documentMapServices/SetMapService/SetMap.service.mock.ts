@@ -1,7 +1,7 @@
 import { type WorkoutSet, WorkoutSetSchema } from '@aneuhold/core-ts-db-lib';
-import MockUsers from '$util/MockUsers';
-import type { AddMockSetInfo } from './SetMap.service.mock.types';
-import setMapService from './SetMap.service.svelte';
+import MockUsers from '#util/MockUsers.ts';
+import type { AddMockSetInfo } from './SetMap.service.mock.types.ts';
+import setMapService from './SetMap.service.svelte.ts';
 
 class SetMapServiceMock {
   reset(): void {

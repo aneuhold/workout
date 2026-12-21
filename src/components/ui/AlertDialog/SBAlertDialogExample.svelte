@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { ButtonVariant } from '$ui/Button/Button.svelte';
-  import Button from '$ui/Button/Button.svelte';
+  import type { ButtonVariant } from '#ui/Button/Button.svelte';
+  import Button from '#ui/Button/Button.svelte';
   import AlertDialog from './AlertDialog.svelte';
   import AlertDialogAction from './AlertDialogAction.svelte';
   import AlertDialogCancel from './AlertDialogCancel.svelte';

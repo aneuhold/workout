@@ -1,5 +1,5 @@
 import { Preferences } from '@capacitor/preferences';
-import type { ILocalDataBackend } from './ILocalDataBackend';
+import type { ILocalDataBackend } from './ILocalDataBackend.ts';
 
 /**
  * Native small-tier backend, wrapping `@capacitor/preferences`. Backed by

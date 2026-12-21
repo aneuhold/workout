@@ -1,6 +1,6 @@
 import { IDBFactory } from 'fake-indexeddb';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import IndexedDbBackend from './IndexedDbBackend';
+import IndexedDbBackend from './IndexedDbBackend.ts';
 
 describe('IndexedDbBackend', () => {
   let backend: IndexedDbBackend;

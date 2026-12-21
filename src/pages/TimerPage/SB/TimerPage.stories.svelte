@@ -1,6 +1,6 @@
 <script module lang="ts">
   import { defineMeta } from '@storybook/addon-svelte-csf';
-  import { createBoolArgTypes, createNumberArgTypes } from '$storybook/storybookUtil';
+  import { createBoolArgTypes, createNumberArgTypes } from '#storybook/storybookUtil.ts';
   import SBTimerPageExample from './SBTimerPageExample.svelte';
 
   const { Story } = defineMeta({

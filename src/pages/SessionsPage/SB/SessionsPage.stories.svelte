@@ -1,6 +1,6 @@
 <script module lang="ts">
   import { defineMeta } from '@storybook/addon-svelte-csf';
-  import { createEnumArgType } from '$storybook/storybookUtil';
+  import { createEnumArgType } from '#storybook/storybookUtil.ts';
   import SBSessionsPageExample, { SessionsPageStoryMode } from './SBSessionsPageExample.svelte';
 
   const { Story } = defineMeta({

@@ -8,9 +8,9 @@
 -->
 <script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements';
-  import { cn, type WithElementRef } from '$util/svelte-shadcn-util.js';
+  import { cn, type WithElementRef } from '#util/svelte-shadcn-util.ts';
   import ChartStyle from './ChartStyle.svelte';
-  import { type ChartConfig, setChartContext } from './ChartUtils.js';
+  import { type ChartConfig, setChartContext } from './ChartUtils.ts';
 
   const uid = $props.id();
 

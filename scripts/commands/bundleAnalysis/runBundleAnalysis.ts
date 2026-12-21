@@ -1,9 +1,9 @@
 import { mkdirSync } from 'fs';
-import { PROJECT_ROOT } from '../../constants/projectRoot.js';
-import scriptCLIService from '../../services/ScriptCLI.service.js';
-import { BUNDLE_ANALYSIS_CONSTANTS } from './bundleAnalysisConstants.js';
-import bundleComparisonReportService from './BundleComparisonReport.service.js';
-import svelteKitBuildStatsService from './SvelteKitBuildStats.service.js';
+import { PROJECT_ROOT } from '../../constants/projectRoot.ts';
+import scriptCLIService from '../../services/ScriptCLI.service.ts';
+import { BUNDLE_ANALYSIS_CONSTANTS } from './bundleAnalysisConstants.ts';
+import bundleComparisonReportService from './BundleComparisonReport.service.ts';
+import svelteKitBuildStatsService from './SvelteKitBuildStats.service.ts';
 
 const labelArg = process.argv.find((a) => a.startsWith('--label='))?.split('=')[1];
 const isCompare = process.argv.includes('--compare');

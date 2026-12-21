@@ -6,10 +6,10 @@
   Supports color coding, disabled state, and highlight ring for review mode.
 -->
 <script lang="ts">
-  import InfoPopover from '$components/InfoPopover/InfoPopover.svelte';
-  import Label from '$ui/Label/Label.svelte';
-  import Slider from '$ui/Slider/Slider.svelte';
-  import { SessionPageSliderColorMode } from './sessionPageTypes';
+  import InfoPopover from '#components/InfoPopover/InfoPopover.svelte';
+  import Label from '#ui/Label/Label.svelte';
+  import Slider from '#ui/Slider/Slider.svelte';
+  import { SessionPageSliderColorMode } from './sessionPageTypes.ts';
 
   let {
     label,

@@ -1,6 +1,6 @@
 <script lang="ts">
-  import SettingsPage from '$pages/SettingsPage/SettingsPage.svelte';
-  import { settingsPageInfo } from './pageInfo';
+  import SettingsPage from '#pages/SettingsPage/SettingsPage.svelte';
+  import { settingsPageInfo } from './pageInfo.ts';
 </script>
 
 <svelte:head>

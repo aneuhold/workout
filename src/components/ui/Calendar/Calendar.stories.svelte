@@ -1,6 +1,6 @@
 <script module lang="ts">
   import { defineMeta } from '@storybook/addon-svelte-csf';
-  import { createInvisibleArgTypes } from '$storybook/storybookUtil';
+  import { createInvisibleArgTypes } from '#storybook/storybookUtil.ts';
   import SBCalendarExample from './SBCalendarExample.svelte';
 
   const { Story } = defineMeta({

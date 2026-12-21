@@ -8,7 +8,7 @@ import {
 } from '@aneuhold/core-ts-db-lib';
 import type { UUID } from 'crypto';
 import { describe, expect, it } from 'vitest';
-import { shouldShowOnboardingChecklist } from './onboardingEmptyStateUtils';
+import { shouldShowOnboardingChecklist } from './onboardingEmptyStateUtils.ts';
 
 const userId: UUID = DocumentService.generateID();
 

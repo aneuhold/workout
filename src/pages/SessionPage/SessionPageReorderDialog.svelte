@@ -8,14 +8,14 @@
   import { IconGripVertical } from '@tabler/icons-svelte';
   import type { UUID } from 'crypto';
   import { type DndEvent, dragHandle, dragHandleZone } from 'svelte-dnd-action';
-  import Button from '$ui/Button/Button.svelte';
-  import { buttonVariants } from '$ui/Button/Button.svelte';
-  import Dialog from '$ui/Dialog/Dialog.svelte';
-  import DialogClose from '$ui/Dialog/DialogClose.svelte';
-  import DialogContent from '$ui/Dialog/DialogContent.svelte';
-  import DialogFooter from '$ui/Dialog/DialogFooter.svelte';
-  import DialogHeader from '$ui/Dialog/DialogHeader.svelte';
-  import DialogTitle from '$ui/Dialog/DialogTitle.svelte';
+  import Button from '#ui/Button/Button.svelte';
+  import { buttonVariants } from '#ui/Button/Button.svelte';
+  import Dialog from '#ui/Dialog/Dialog.svelte';
+  import DialogClose from '#ui/Dialog/DialogClose.svelte';
+  import DialogContent from '#ui/Dialog/DialogContent.svelte';
+  import DialogFooter from '#ui/Dialog/DialogFooter.svelte';
+  import DialogHeader from '#ui/Dialog/DialogHeader.svelte';
+  import DialogTitle from '#ui/Dialog/DialogTitle.svelte';
 
   type ExerciseReorderInfo = { id: UUID; name: string };
 

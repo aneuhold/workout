@@ -6,8 +6,8 @@ import {
 } from '@revenuecat/purchases-capacitor';
 import { ErrorCode, Purchases as WebPurchases, PurchasesError } from '@revenuecat/purchases-js';
 import type { UUID } from 'crypto';
-import appConfigService from '$services/AppConfigService/AppConfig.service';
-import type { IPurchaseBackend } from './IPurchaseBackend';
+import appConfigService from '#services/AppConfigService/AppConfig.service.ts';
+import type { IPurchaseBackend } from './IPurchaseBackend.ts';
 
 /**
  * The RevenueCat {@link IPurchaseBackend}. Wraps `@revenuecat/purchases-capacitor`

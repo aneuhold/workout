@@ -1,4 +1,4 @@
-import timerSoundSynthService from './TimerSoundSynth.service';
+import timerSoundSynthService from './TimerSoundSynth.service.ts';
 
 /**
  * In-browser audio cues for the timer. Builds AudioBuffers from the shared

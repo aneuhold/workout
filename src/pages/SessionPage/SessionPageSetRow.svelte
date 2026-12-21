@@ -7,10 +7,10 @@
 <script lang="ts">
   import { type WorkoutSet, WorkoutSetSchema } from '@aneuhold/core-ts-db-lib';
   import { IconMinus, IconPencil } from '@tabler/icons-svelte';
-  import { editSetDialog } from '$components/singletons/dialogs/SingletonEditSetDialog/SingletonEditSetDialog.svelte';
-  import Button from '$ui/Button/Button.svelte';
-  import Input from '$ui/Input/Input.svelte';
-  import { SessionPageMode, SessionPageSetState } from './sessionPageTypes';
+  import { editSetDialog } from '#components/singletons/dialogs/SingletonEditSetDialog/SingletonEditSetDialog.svelte';
+  import Button from '#ui/Button/Button.svelte';
+  import Input from '#ui/Input/Input.svelte';
+  import { SessionPageMode, SessionPageSetState } from './sessionPageTypes.ts';
 
   let {
     set,

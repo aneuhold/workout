@@ -1,6 +1,6 @@
 import { type WorkoutEntitlement, WorkoutUserConfigSchema } from '@aneuhold/core-ts-db-lib';
-import MockUsers from '$util/MockUsers';
-import userConfigService from './UserConfig.service.svelte';
+import MockUsers from '#util/MockUsers.ts';
+import userConfigService from './UserConfig.service.svelte.ts';
 
 class UserConfigServiceMock {
   /**

@@ -1,10 +1,10 @@
 <script lang="ts">
   import type { UUID } from 'crypto';
   import { untrack } from 'svelte';
-  import muscleGroupMapService from '$services/documentMapServices/MuscleGroupMapService/MuscleGroupMap.service.svelte';
-  import MockDataService from '$services/MockDataService/MockData.service';
-  import Button from '$ui/Button/Button.svelte';
-  import { WorkoutDocumentType } from '$util/WorkoutDocumentType';
+  import muscleGroupMapService from '#services/documentMapServices/MuscleGroupMapService/MuscleGroupMap.service.svelte.ts';
+  import MockDataService from '#services/MockDataService/MockData.service.ts';
+  import Button from '#ui/Button/Button.svelte';
+  import { WorkoutDocumentType } from '#util/WorkoutDocumentType.ts';
   import { deleteDialog } from './SingletonDeleteDialog.svelte';
 
   let exercises = $state<{ _id: UUID; exerciseName: string }[]>([]);

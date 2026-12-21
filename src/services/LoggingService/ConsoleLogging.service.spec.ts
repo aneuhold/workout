@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import ConsoleLoggingService from './ConsoleLogging.service';
-import { type LogEntry, LogLevel } from './types';
+import ConsoleLoggingService from './ConsoleLogging.service.ts';
+import { type LogEntry, LogLevel } from './types.ts';
 
 const buildEntry = (level: LogLevel, tag = 'WorkoutAPIService.ts'): LogEntry => ({
   level,

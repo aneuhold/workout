@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import exerciseMapService from '$services/documentMapServices/ExerciseMapService/ExerciseMap.service.svelte';
-import { currentUser } from '$stores/local/currentUser/currentUser';
-import LocalData from '$util/LocalData/LocalData';
-import SessionStorageBackend from '$util/LocalData/SessionStorageBackend';
-import demoModeService from './DemoMode.service.svelte';
+import exerciseMapService from '#services/documentMapServices/ExerciseMapService/ExerciseMap.service.svelte.ts';
+import { currentUser } from '#stores/local/currentUser/currentUser.ts';
+import LocalData from '#util/LocalData/LocalData.ts';
+import SessionStorageBackend from '#util/LocalData/SessionStorageBackend.ts';
+import demoModeService from './DemoMode.service.svelte.ts';
 
 describe('DemoModeService', () => {
   beforeEach(() => {

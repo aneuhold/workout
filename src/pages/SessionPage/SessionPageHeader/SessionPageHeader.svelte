@@ -8,17 +8,17 @@
 <script lang="ts">
   import type { WorkoutSession } from '@aneuhold/core-ts-db-lib';
   import type { UUID } from 'crypto';
+  import BackButton from '#components/BackButton/BackButton.svelte';
+  import OptionsButtonDropdownMenu from '#components/OptionsButtonDropdownMenu/OptionsButtonDropdownMenu.svelte';
+  import exerciseMapService from '#services/documentMapServices/ExerciseMapService/ExerciseMap.service.svelte.ts';
+  import sessionExerciseMapService from '#services/documentMapServices/SessionExerciseMapService/SessionExerciseMap.service.svelte.ts';
+  import stringFormatService from '#services/StringFormat.service.ts';
+  import Button from '#ui/Button/Button.svelte';
+  import DropdownMenuItem from '#ui/DropdownMenu/DropdownMenuItem.svelte';
   import { goto } from '$app/navigation';
-  import BackButton from '$components/BackButton/BackButton.svelte';
-  import OptionsButtonDropdownMenu from '$components/OptionsButtonDropdownMenu/OptionsButtonDropdownMenu.svelte';
-  import exerciseMapService from '$services/documentMapServices/ExerciseMapService/ExerciseMap.service.svelte';
-  import sessionExerciseMapService from '$services/documentMapServices/SessionExerciseMapService/SessionExerciseMap.service.svelte';
-  import stringFormatService from '$services/StringFormat.service';
-  import Button from '$ui/Button/Button.svelte';
-  import DropdownMenuItem from '$ui/DropdownMenu/DropdownMenuItem.svelte';
-  import sessionPageService from '../SessionPage.service.svelte';
+  import sessionPageService from '../SessionPage.service.svelte.ts';
   import SessionPageReorderDialog from '../SessionPageReorderDialog.svelte';
-  import { SessionPageMode } from '../sessionPageTypes';
+  import { SessionPageMode } from '../sessionPageTypes.ts';
   import SessionPageHeaderChangeStartDateDialog from './SessionPageHeaderChangeStartDateDialog.svelte';
   import SessionPageHeaderDeleteDialog from './SessionPageHeaderDeleteDialog.svelte';
   import SessionPageHeaderRenameDialog from './SessionPageHeaderRenameDialog.svelte';

@@ -1,5 +1,5 @@
-import appConfigService from '$services/AppConfigService/AppConfig.service';
-import ConsoleLoggingService from '$services/LoggingService/ConsoleLogging.service';
+import appConfigService from '#services/AppConfigService/AppConfig.service.ts';
+import ConsoleLoggingService from '#services/LoggingService/ConsoleLogging.service.ts';
 import {
   type LogAttributes,
   type LogAttributeValue,
@@ -7,7 +7,7 @@ import {
   LogLevel,
   type LogSink,
   type TaggedLogger
-} from '$services/LoggingService/types';
+} from '#services/LoggingService/types.ts';
 
 /**
  * Hands out tagged loggers, filters entries by level, then forwards each surviving entry to

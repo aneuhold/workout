@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import mockBackendService from '$services/MockBackendService/MockBackend.service';
-import MockDataService from '$services/MockDataService/MockData.service';
-import sessionMapService from './SessionMap.service.svelte';
+import mockBackendService from '#services/MockBackendService/MockBackend.service.ts';
+import MockDataService from '#services/MockDataService/MockData.service.ts';
+import sessionMapService from './SessionMap.service.svelte.ts';
 
 describe('Unit Tests', () => {
   beforeEach(() => {

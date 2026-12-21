@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Tabs as TabsPrimitive } from 'bits-ui';
-  import { cn } from '$util/svelte-shadcn-util.js';
+  import { cn } from '#util/svelte-shadcn-util.ts';
 
   type Variant = 'default' | 'line';
 

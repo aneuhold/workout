@@ -14,7 +14,7 @@
 <script lang="ts">
   import { DateService } from '@aneuhold/core-ts-lib';
   import { getLocalTimeZone } from '@internationalized/date';
-  import Button from '$ui/Button/Button.svelte';
+  import Button from '#ui/Button/Button.svelte';
   import { rescheduleMesocycleDialog } from './SingletonRescheduleMesocycleDialog.svelte';
 
   let {

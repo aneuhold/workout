@@ -10,8 +10,8 @@ import type {
 } from '@aneuhold/core-ts-db-lib';
 import type { UUID } from 'crypto';
 import { SvelteSet } from 'svelte/reactivity';
-import DocumentMapStoreService from '$services/DocumentMapStoreService/DocumentMapStore.service.svelte';
-import LocalData from '$util/LocalData/LocalData';
+import DocumentMapStoreService from '#services/DocumentMapStoreService/DocumentMapStore.service.svelte.ts';
+import LocalData from '#util/LocalData/LocalData.ts';
 
 class MuscleGroupDocumentMapService extends DocumentMapStoreService<WorkoutMuscleGroup> {
   /** Keyed by muscle group ID (same as the CTO's `_id`). */

@@ -9,8 +9,8 @@
   import { CycleType } from '@aneuhold/core-ts-db-lib';
   import { DateService } from '@aneuhold/core-ts-lib';
   import { untrack } from 'svelte';
-  import mesocycleMapServiceMock from '$services/documentMapServices/MesocycleMapService/MesocycleMap.service.mock';
-  import MockDataService from '$services/MockDataService/MockData.service';
+  import mesocycleMapServiceMock from '#services/documentMapServices/MesocycleMapService/MesocycleMap.service.mock.ts';
+  import MockDataService from '#services/MockDataService/MockData.service.ts';
   import MesocyclesPage from '../MesocyclesPage.svelte';
 
   let { storyMode = MesocyclesPageStoryMode.Default }: { storyMode?: MesocyclesPageStoryMode } =

@@ -1,7 +1,7 @@
 import type { UUID } from 'crypto';
 import { type Updater, writable } from 'svelte/store';
-import LocalData from '$util/LocalData/LocalData';
-import type { CurrentUser } from './types';
+import LocalData from '#util/LocalData/LocalData.ts';
+import type { CurrentUser } from './types.ts';
 
 /**
  * Creates the store for the signed-in user, persisted to local data.

@@ -2,7 +2,7 @@
   import { defineMeta } from '@storybook/addon-svelte-csf';
   import { IconChevronRight, IconLoader, IconMail } from '@tabler/icons-svelte';
   import { fn } from 'storybook/test';
-  import { createInvisibleArgTypes } from '$storybook/storybookUtil';
+  import { createInvisibleArgTypes } from '#storybook/storybookUtil.ts';
   import Button from './Button.svelte';
 
   const { Story } = defineMeta({

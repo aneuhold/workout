@@ -3,7 +3,7 @@
   import {
     PLAY_STORE_VIEWPORTS,
     playStoreViewportStoryConfig
-  } from '../../../scripts/constants/playStoreViewport';
+  } from '../../../scripts/constants/playStoreViewport.ts';
   import SBPlayStoreFeatureGraphic from './SBPlayStoreFeatureGraphic.svelte';
 
   const viewportConfig = playStoreViewportStoryConfig(PLAY_STORE_VIEWPORTS.featureGraphic);

@@ -1,8 +1,8 @@
 <script lang="ts">
   import { IconChevronLeft } from '@tabler/icons-svelte';
   import { Pagination as PaginationPrimitive } from 'bits-ui';
-  import { buttonVariants } from '$ui/Button/Button.svelte';
-  import { cn } from '$util/svelte-shadcn-util.js';
+  import { buttonVariants } from '#ui/Button/Button.svelte';
+  import { cn } from '#util/svelte-shadcn-util.ts';
 
   let {
     ref = $bindable(null),

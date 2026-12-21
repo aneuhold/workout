@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { ComponentProps } from 'svelte';
-  import Textarea from '$ui/Textarea/Textarea.svelte';
-  import { cn } from '$util/svelte-shadcn-util.js';
+  import Textarea from '#ui/Textarea/Textarea.svelte';
+  import { cn } from '#util/svelte-shadcn-util.ts';
 
   let {
     ref = $bindable(null),

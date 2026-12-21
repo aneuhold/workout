@@ -1,5 +1,5 @@
 import { APIService } from '@aneuhold/core-ts-api-lib';
-import LoggingService from '$services/LoggingService/Logging.service';
+import LoggingService from '#services/LoggingService/Logging.service.ts';
 
 const log = LoggingService.createLogger('localOverride.ts');
 

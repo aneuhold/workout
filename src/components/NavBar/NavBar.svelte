@@ -15,9 +15,9 @@
     IconList,
     IconStopwatch
   } from '@tabler/icons-svelte';
-  import mesocycleMapService from '$services/documentMapServices/MesocycleMapService/MesocycleMap.service.svelte';
-  import sessionMapService from '$services/documentMapServices/SessionMapService/SessionMap.service.svelte';
-  import { navBarItems } from '$util/navInfo';
+  import mesocycleMapService from '#services/documentMapServices/MesocycleMapService/MesocycleMap.service.svelte.ts';
+  import sessionMapService from '#services/documentMapServices/SessionMapService/SessionMap.service.svelte.ts';
+  import { navBarItems } from '#util/navInfo.ts';
 
   let { currentPath }: { currentPath: string } = $props();
 

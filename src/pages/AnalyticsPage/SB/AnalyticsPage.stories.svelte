@@ -1,8 +1,8 @@
 <script module lang="ts">
   import { defineMeta } from '@storybook/addon-svelte-csf';
   import { spyOn, userEvent, within } from 'storybook/test';
-  import purchaseService from '$services/PurchaseService/Purchase.service';
-  import { createBoolArgTypes } from '$storybook/storybookUtil';
+  import purchaseService from '#services/PurchaseService/Purchase.service.ts';
+  import { createBoolArgTypes } from '#storybook/storybookUtil.ts';
   import SBAnalyticsPageExample from './SBAnalyticsPageExample.svelte';
 
   const { Story } = defineMeta({

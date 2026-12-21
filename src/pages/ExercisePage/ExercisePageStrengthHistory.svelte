@@ -12,11 +12,11 @@
     WorkoutExerciseCalibrationService,
     type WorkoutSet
   } from '@aneuhold/core-ts-db-lib';
-  import { calibrationFormDialog } from '$components/singletons/dialogs/SingletonCalibrationFormDialog/SingletonCalibrationFormDialog.svelte';
-  import exerciseCalibrationMapService from '$services/documentMapServices/ExerciseCalibrationMapService/ExerciseCalibrationMap.service.svelte';
-  import stringFormatService from '$services/StringFormat.service';
-  import Badge from '$ui/Badge/Badge.svelte';
-  import Button from '$ui/Button/Button.svelte';
+  import { calibrationFormDialog } from '#components/singletons/dialogs/SingletonCalibrationFormDialog/SingletonCalibrationFormDialog.svelte';
+  import exerciseCalibrationMapService from '#services/documentMapServices/ExerciseCalibrationMapService/ExerciseCalibrationMap.service.svelte.ts';
+  import stringFormatService from '#services/StringFormat.service.ts';
+  import Badge from '#ui/Badge/Badge.svelte';
+  import Button from '#ui/Button/Button.svelte';
 
   type StrengthEntry = {
     date: Date;

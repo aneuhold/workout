@@ -1,14 +1,14 @@
 import { type WorkoutSession, WorkoutSessionSchema } from '@aneuhold/core-ts-db-lib';
 import type { UUID } from 'crypto';
-import { type MockBaseData } from '$services/MockDataService/types';
-import MockUsers from '$util/MockUsers';
-import sessionExerciseMapServiceMock from '../SessionExerciseMapService/SessionExerciseMap.service.mock';
-import setMapServiceMock from '../SetMapService/SetMap.service.mock';
+import { type MockBaseData } from '#services/MockDataService/types.ts';
+import MockUsers from '#util/MockUsers.ts';
+import sessionExerciseMapServiceMock from '../SessionExerciseMapService/SessionExerciseMap.service.mock.ts';
+import setMapServiceMock from '../SetMapService/SetMap.service.mock.ts';
 import type {
   AddMockFreeFormSessionInfo,
   AddMockSessionInfo
-} from './SessionMap.service.mock.types';
-import sessionMapService from './SessionMap.service.svelte';
+} from './SessionMap.service.mock.types.ts';
+import sessionMapService from './SessionMap.service.svelte.ts';
 
 class SessionMapServiceMock {
   reset(): void {

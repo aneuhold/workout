@@ -9,10 +9,10 @@
     WorkoutMesocyclePlanningSettingsSchema,
     WorkoutRecoverySessionBehavior
   } from '@aneuhold/core-ts-db-lib';
-  import userConfigService from '$services/UserConfigService/UserConfig.service.svelte';
-  import Label from '$ui/Label/Label.svelte';
-  import RadioGroup from '$ui/RadioGroup/RadioGroup.svelte';
-  import RadioGroupItem from '$ui/RadioGroup/RadioGroupItem.svelte';
+  import userConfigService from '#services/UserConfigService/UserConfig.service.svelte.ts';
+  import Label from '#ui/Label/Label.svelte';
+  import RadioGroup from '#ui/RadioGroup/RadioGroup.svelte';
+  import RadioGroupItem from '#ui/RadioGroup/RadioGroupItem.svelte';
 
   const recoverySessionBehaviorOptions = [
     {

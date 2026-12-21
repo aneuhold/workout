@@ -15,16 +15,16 @@
     type WorkoutSet
   } from '@aneuhold/core-ts-db-lib';
   import { IconChevronRight } from '@tabler/icons-svelte';
+  import MesocycleCalendar from '#components/WorkoutCalendar/MesocycleCalendar/WorkoutMesocycleCalendar.svelte';
+  import Badge from '#ui/Badge/Badge.svelte';
+  import Card from '#ui/Card/Card.svelte';
+  import CardContent from '#ui/Card/CardContent.svelte';
+  import CardDescription from '#ui/Card/CardDescription.svelte';
+  import CardHeader from '#ui/Card/CardHeader.svelte';
+  import CardTitle from '#ui/Card/CardTitle.svelte';
+  import Progress from '#ui/Progress/Progress.svelte';
   import { goto } from '$app/navigation';
-  import MesocycleCalendar from '$components/WorkoutCalendar/MesocycleCalendar/WorkoutMesocycleCalendar.svelte';
-  import Badge from '$ui/Badge/Badge.svelte';
-  import Card from '$ui/Card/Card.svelte';
-  import CardContent from '$ui/Card/CardContent.svelte';
-  import CardDescription from '$ui/Card/CardDescription.svelte';
-  import CardHeader from '$ui/Card/CardHeader.svelte';
-  import CardTitle from '$ui/Card/CardTitle.svelte';
-  import Progress from '$ui/Progress/Progress.svelte';
-  import { formatCycleType } from './mesocyclesPageUtils';
+  import { formatCycleType } from './mesocyclesPageUtils.ts';
 
   let {
     mesocycle,

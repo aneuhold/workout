@@ -11,12 +11,12 @@
   } from '@aneuhold/core-ts-db-lib';
   import { WorkoutSessionExerciseService } from '@aneuhold/core-ts-db-lib';
   import { IconChevronRight } from '@tabler/icons-svelte';
-  import stringFormatService from '$services/StringFormat.service';
-  import Badge from '$ui/Badge/Badge.svelte';
-  import Card from '$ui/Card/Card.svelte';
-  import Progress from '$ui/Progress/Progress.svelte';
-  import { SessionStatus } from './sessionCardTypes';
-  import { computeSessionRsmTotal, countCompletedSets } from './sessionCardUtils';
+  import stringFormatService from '#services/StringFormat.service.ts';
+  import Badge from '#ui/Badge/Badge.svelte';
+  import Card from '#ui/Card/Card.svelte';
+  import Progress from '#ui/Progress/Progress.svelte';
+  import { SessionStatus } from './sessionCardTypes.ts';
+  import { computeSessionRsmTotal, countCompletedSets } from './sessionCardUtils.ts';
 
   let {
     session,

@@ -25,7 +25,7 @@
   import { Dialog as SheetPrimitive } from 'bits-ui';
   import type { Snippet } from 'svelte';
   import type { ComponentProps } from 'svelte';
-  import { cn, type WithoutChildrenOrChild } from '$util/svelte-shadcn-util.js';
+  import { cn, type WithoutChildrenOrChild } from '#util/svelte-shadcn-util.ts';
   import SheetOverlay from './SheetOverlay.svelte';
   import SheetPortal from './SheetPortal.svelte';
 

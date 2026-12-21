@@ -6,13 +6,13 @@
   rather than another way to do it.
 -->
 <script lang="ts">
-  import Button from '$ui/Button/Button.svelte';
-  import Card from '$ui/Card/Card.svelte';
-  import CardContent from '$ui/Card/CardContent.svelte';
-  import CardDescription from '$ui/Card/CardDescription.svelte';
-  import CardHeader from '$ui/Card/CardHeader.svelte';
-  import CardTitle from '$ui/Card/CardTitle.svelte';
-  import navInfo from '$util/navInfo';
+  import Button from '#ui/Button/Button.svelte';
+  import Card from '#ui/Card/Card.svelte';
+  import CardContent from '#ui/Card/CardContent.svelte';
+  import CardDescription from '#ui/Card/CardDescription.svelte';
+  import CardHeader from '#ui/Card/CardHeader.svelte';
+  import CardTitle from '#ui/Card/CardTitle.svelte';
+  import navInfo from '#util/navInfo.ts';
 </script>
 
 <Card class="w-full max-w-sm">

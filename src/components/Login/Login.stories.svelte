@@ -2,10 +2,10 @@
   import { APIErrorCode, APIService } from '@aneuhold/core-ts-api-lib';
   import { defineMeta } from '@storybook/addon-svelte-csf';
   import { spyOn, userEvent, within } from 'storybook/test';
-  import googleAuthService from '$services/GoogleAuth.service';
-  import { currentUser } from '$stores/local/currentUser/currentUser';
-  import type { CurrentUser } from '$stores/local/currentUser/types';
-  import { LoginState, loginState } from '$stores/session/loginState';
+  import googleAuthService from '#services/GoogleAuth.service.ts';
+  import { currentUser } from '#stores/local/currentUser/currentUser.ts';
+  import type { CurrentUser } from '#stores/local/currentUser/types.ts';
+  import { LoginState, loginState } from '#stores/session/loginState.ts';
   import Login from './Login.svelte';
 
   const { Story } = defineMeta({

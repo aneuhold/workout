@@ -1,8 +1,8 @@
 <script lang="ts">
   import { IconChevronRight } from '@tabler/icons-svelte';
   import { Calendar as CalendarPrimitive } from 'bits-ui';
-  import { type ButtonVariant, buttonVariants } from '$ui/Button/Button.svelte';
-  import { cn } from '$util/svelte-shadcn-util.js';
+  import { type ButtonVariant, buttonVariants } from '#ui/Button/Button.svelte';
+  import { cn } from '#util/svelte-shadcn-util.ts';
 
   let {
     ref = $bindable(null),

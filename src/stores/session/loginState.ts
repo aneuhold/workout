@@ -1,14 +1,14 @@
 import { APIService } from '@aneuhold/core-ts-api-lib';
 import { writable } from 'svelte/store';
+import appConfigService from '#services/AppConfigService/AppConfig.service.ts';
+import LoggingService from '#services/LoggingService/Logging.service.ts';
+import purchaseService from '#services/PurchaseService/Purchase.service.ts';
+import WebSocketService from '#services/WebSocket.service.ts';
+import WorkoutAPIService from '#services/WorkoutAPIService/WorkoutAPI.service.ts';
+import { currentUser } from '#stores/local/currentUser/currentUser.ts';
+import { sessionExpired } from '#stores/session/sessionExpired.ts';
+import { createLazyModuleGetter } from '#util/createLazyModuleGetter.ts';
 import { browser } from '$app/env';
-import appConfigService from '$services/AppConfigService/AppConfig.service';
-import LoggingService from '$services/LoggingService/Logging.service';
-import purchaseService from '$services/PurchaseService/Purchase.service';
-import WebSocketService from '$services/WebSocket.service';
-import WorkoutAPIService from '$services/WorkoutAPIService/WorkoutAPI.service';
-import { currentUser } from '$stores/local/currentUser/currentUser';
-import { sessionExpired } from '$stores/session/sessionExpired';
-import { createLazyModuleGetter } from '$util/createLazyModuleGetter';
 
 const log = LoggingService.createLogger('loginState.ts');
 

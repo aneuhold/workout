@@ -8,19 +8,19 @@
 -->
 <script lang="ts">
   import { IconTrash } from '@tabler/icons-svelte';
-  import authService from '$services/Auth.service';
-  import LoggingService from '$services/LoggingService/Logging.service';
-  import { currentUser } from '$stores/local/currentUser/currentUser';
-  import AlertDialog from '$ui/AlertDialog/AlertDialog.svelte';
-  import AlertDialogAction from '$ui/AlertDialog/AlertDialogAction.svelte';
-  import AlertDialogCancel from '$ui/AlertDialog/AlertDialogCancel.svelte';
-  import AlertDialogContent from '$ui/AlertDialog/AlertDialogContent.svelte';
-  import AlertDialogDescription from '$ui/AlertDialog/AlertDialogDescription.svelte';
-  import AlertDialogFooter from '$ui/AlertDialog/AlertDialogFooter.svelte';
-  import AlertDialogHeader from '$ui/AlertDialog/AlertDialogHeader.svelte';
-  import AlertDialogTitle from '$ui/AlertDialog/AlertDialogTitle.svelte';
-  import Button from '$ui/Button/Button.svelte';
-  import Input from '$ui/Input/Input.svelte';
+  import authService from '#services/Auth.service.ts';
+  import LoggingService from '#services/LoggingService/Logging.service.ts';
+  import { currentUser } from '#stores/local/currentUser/currentUser.ts';
+  import AlertDialog from '#ui/AlertDialog/AlertDialog.svelte';
+  import AlertDialogAction from '#ui/AlertDialog/AlertDialogAction.svelte';
+  import AlertDialogCancel from '#ui/AlertDialog/AlertDialogCancel.svelte';
+  import AlertDialogContent from '#ui/AlertDialog/AlertDialogContent.svelte';
+  import AlertDialogDescription from '#ui/AlertDialog/AlertDialogDescription.svelte';
+  import AlertDialogFooter from '#ui/AlertDialog/AlertDialogFooter.svelte';
+  import AlertDialogHeader from '#ui/AlertDialog/AlertDialogHeader.svelte';
+  import AlertDialogTitle from '#ui/AlertDialog/AlertDialogTitle.svelte';
+  import Button from '#ui/Button/Button.svelte';
+  import Input from '#ui/Input/Input.svelte';
 
   const log = LoggingService.createLogger('SettingsPageDeleteAccountButton.svelte');
 

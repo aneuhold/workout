@@ -1,6 +1,6 @@
 <script module lang="ts">
   import { defineMeta } from '@storybook/addon-svelte-csf';
-  import { createBoolArgTypes } from '$storybook/storybookUtil';
+  import { createBoolArgTypes } from '#storybook/storybookUtil.ts';
   import SBExercisePageExample from './SBExercisePageExample.svelte';
 
   const { Story } = defineMeta({

@@ -12,12 +12,12 @@
     WorkoutSessionExercise,
     WorkoutSet
   } from '@aneuhold/core-ts-db-lib';
-  import MesocycleProgression from '$components/MesocycleProgression/MesocycleProgression.svelte';
-  import Card from '$ui/Card/Card.svelte';
-  import CardContent from '$ui/Card/CardContent.svelte';
-  import CardDescription from '$ui/Card/CardDescription.svelte';
-  import CardHeader from '$ui/Card/CardHeader.svelte';
-  import CardTitle from '$ui/Card/CardTitle.svelte';
+  import MesocycleProgression from '#components/MesocycleProgression/MesocycleProgression.svelte';
+  import Card from '#ui/Card/Card.svelte';
+  import CardContent from '#ui/Card/CardContent.svelte';
+  import CardDescription from '#ui/Card/CardDescription.svelte';
+  import CardHeader from '#ui/Card/CardHeader.svelte';
+  import CardTitle from '#ui/Card/CardTitle.svelte';
 
   let {
     microcycles,

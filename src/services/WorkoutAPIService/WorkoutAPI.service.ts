@@ -2,13 +2,13 @@ import type {
   ProjectWorkoutPrimaryEndpointOptions,
   ProjectWorkoutPrimaryOutput
 } from '@aneuhold/core-ts-api-lib';
-import type AbstractDocumentMapStoreService from '$services/DocumentMapStoreService/AbstractDocumentMapStore.service';
-import LoggingService from '$services/LoggingService/Logging.service';
-import updateCheckService from '$services/UpdateCheck.service.svelte';
-import { currentUser } from '$stores/local/currentUser/currentUser';
-import { workoutDataReady } from '$stores/session/workoutDataReady';
-import { PerfMark } from '$util/perfMarks';
-import workoutAPIQueueService from './WorkoutAPIQueue.service';
+import type AbstractDocumentMapStoreService from '#services/DocumentMapStoreService/AbstractDocumentMapStore.service.ts';
+import LoggingService from '#services/LoggingService/Logging.service.ts';
+import updateCheckService from '#services/UpdateCheck.service.svelte.ts';
+import { currentUser } from '#stores/local/currentUser/currentUser.ts';
+import { workoutDataReady } from '#stores/session/workoutDataReady.ts';
+import { PerfMark } from '#util/perfMarks.ts';
+import workoutAPIQueueService from './WorkoutAPIQueue.service.ts';
 
 export default class WorkoutAPIService {
   static readonly #log = LoggingService.createLogger('WorkoutAPIService.ts');

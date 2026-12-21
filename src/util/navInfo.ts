@@ -1,15 +1,15 @@
-import { analyticsPageInfo } from '$routes/(app)/analytics/pageInfo';
-import { exercisePageInfo } from '$routes/(app)/exercise/pageInfo';
-import { libraryPageInfo } from '$routes/(app)/library/pageInfo';
-import { mesocycleNewPageInfo } from '$routes/(app)/mesocycle/new/pageInfo';
-import { mesocyclePageInfo } from '$routes/(app)/mesocycle/pageInfo';
-import { mesocyclesPageInfo } from '$routes/(app)/mesocycles/pageInfo';
-import { homePageInfo } from '$routes/(app)/pageInfo';
-import { sessionPageInfo } from '$routes/(app)/session/pageInfo';
-import { sessionsPageInfo } from '$routes/(app)/sessions/pageInfo';
-import { settingsPageInfo } from '$routes/(app)/settings/pageInfo';
-import { timerPageInfo } from '$routes/(app)/timer/pageInfo';
-import { privacyPageInfo } from '$routes/(marketing)/privacy/pageInfo';
+import { analyticsPageInfo } from '#routes/(app)/analytics/pageInfo.ts';
+import { exercisePageInfo } from '#routes/(app)/exercise/pageInfo.ts';
+import { libraryPageInfo } from '#routes/(app)/library/pageInfo.ts';
+import { mesocycleNewPageInfo } from '#routes/(app)/mesocycle/new/pageInfo.ts';
+import { mesocyclePageInfo } from '#routes/(app)/mesocycle/pageInfo.ts';
+import { mesocyclesPageInfo } from '#routes/(app)/mesocycles/pageInfo.ts';
+import { homePageInfo } from '#routes/(app)/pageInfo.ts';
+import { sessionPageInfo } from '#routes/(app)/session/pageInfo.ts';
+import { sessionsPageInfo } from '#routes/(app)/sessions/pageInfo.ts';
+import { settingsPageInfo } from '#routes/(app)/settings/pageInfo.ts';
+import { timerPageInfo } from '#routes/(app)/timer/pageInfo.ts';
+import { privacyPageInfo } from '#routes/(marketing)/privacy/pageInfo.ts';
 
 export interface PageInfo {
   /**

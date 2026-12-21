@@ -1,6 +1,6 @@
 <script module lang="ts">
   import { defineMeta } from '@storybook/addon-svelte-csf';
-  import { createNumberArgTypes } from '$storybook/storybookUtil';
+  import { createNumberArgTypes } from '#storybook/storybookUtil.ts';
   import SbConfettiExample from './SBConfettiExample.svelte';
 
   const { Story } = defineMeta({

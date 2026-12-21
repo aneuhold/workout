@@ -6,10 +6,10 @@
 -->
 <script lang="ts">
   import { IconStopwatch } from '@tabler/icons-svelte';
-  import stringFormatService from '$services/StringFormat.service';
-  import timerService from '$services/TimerService';
-  import Button from '$ui/Button/Button.svelte';
-  import Progress from '$ui/Progress/Progress.svelte';
+  import stringFormatService from '#services/StringFormat.service.ts';
+  import timerService from '#services/TimerService/index.ts';
+  import Button from '#ui/Button/Button.svelte';
+  import Progress from '#ui/Progress/Progress.svelte';
 
   const presets = [
     { label: '0:30', seconds: 30 },

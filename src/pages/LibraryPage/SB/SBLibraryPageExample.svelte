@@ -1,10 +1,10 @@
 <script lang="ts">
   import { type DocumentMap, type WorkoutExerciseCalibration } from '@aneuhold/core-ts-db-lib';
   import { untrack } from 'svelte';
-  import exerciseCalibrationMapService from '$services/documentMapServices/ExerciseCalibrationMapService/ExerciseCalibrationMap.service.svelte';
-  import { MockDefaultExercise } from '$services/documentMapServices/ExerciseMapService/ExerciseMap.service.mock.types';
-  import exerciseMapService from '$services/documentMapServices/ExerciseMapService/ExerciseMap.service.svelte';
-  import MockDataService from '$services/MockDataService/MockData.service';
+  import exerciseCalibrationMapService from '#services/documentMapServices/ExerciseCalibrationMapService/ExerciseCalibrationMap.service.svelte.ts';
+  import { MockDefaultExercise } from '#services/documentMapServices/ExerciseMapService/ExerciseMap.service.mock.types.ts';
+  import exerciseMapService from '#services/documentMapServices/ExerciseMapService/ExerciseMap.service.svelte.ts';
+  import MockDataService from '#services/MockDataService/MockData.service.ts';
   import LibraryPage from '../LibraryPage.svelte';
 
   let { populateDefaultData = true }: { populateDefaultData?: boolean } = $props();

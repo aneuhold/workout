@@ -1,13 +1,13 @@
 <script lang="ts">
   import { WorkoutEquipmentTypeService } from '@aneuhold/core-ts-db-lib';
   import { IconPlus, IconX } from '@tabler/icons-svelte';
-  import Button from '$ui/Button/Button.svelte';
-  import Input from '$ui/Input/Input.svelte';
-  import Label from '$ui/Label/Label.svelte';
-  import Tabs from '$ui/Tabs/Tabs.svelte';
-  import TabsContent from '$ui/Tabs/TabsContent.svelte';
-  import TabsList from '$ui/Tabs/TabsList.svelte';
-  import TabsTrigger from '$ui/Tabs/TabsTrigger.svelte';
+  import Button from '#ui/Button/Button.svelte';
+  import Input from '#ui/Input/Input.svelte';
+  import Label from '#ui/Label/Label.svelte';
+  import Tabs from '#ui/Tabs/Tabs.svelte';
+  import TabsContent from '#ui/Tabs/TabsContent.svelte';
+  import TabsList from '#ui/Tabs/TabsList.svelte';
+  import TabsTrigger from '#ui/Tabs/TabsTrigger.svelte';
 
   let {
     onGenerate,

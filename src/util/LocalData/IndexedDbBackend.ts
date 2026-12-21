@@ -1,5 +1,5 @@
 import { type IDBPDatabase, openDB } from 'idb';
-import type { ILocalDataBackend } from './ILocalDataBackend';
+import type { ILocalDataBackend } from './ILocalDataBackend.ts';
 
 /**
  * Web large-tier backend, wrapping IndexedDB through `idb`. Stores serialized

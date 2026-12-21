@@ -2,7 +2,7 @@
   import { IconCheck, IconMinus } from '@tabler/icons-svelte';
   import { DropdownMenu as DropdownMenuPrimitive } from 'bits-ui';
   import type { Snippet } from 'svelte';
-  import { cn, type WithoutChildrenOrChild } from '$util/svelte-shadcn-util.js';
+  import { cn, type WithoutChildrenOrChild } from '#util/svelte-shadcn-util.ts';
 
   let {
     ref = $bindable(null),

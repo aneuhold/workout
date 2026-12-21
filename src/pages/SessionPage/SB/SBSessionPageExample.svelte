@@ -25,13 +25,13 @@
   import { DateService } from '@aneuhold/core-ts-lib';
   import type { UUID } from 'crypto';
   import { untrack } from 'svelte';
-  import exerciseMapServiceMock from '$services/documentMapServices/ExerciseMapService/ExerciseMap.service.mock';
-  import mesocycleMapServiceMock from '$services/documentMapServices/MesocycleMapService/MesocycleMap.service.mock';
-  import { type MockGeneratedMesocycleData } from '$services/documentMapServices/MesocycleMapService/MesocycleMap.service.mock.types';
-  import sessionMapServiceMock from '$services/documentMapServices/SessionMapService/SessionMap.service.mock';
-  import MockDataService from '$services/MockDataService/MockData.service';
-  import { type MockBaseData } from '$services/MockDataService/types';
-  import timerService from '$services/TimerService';
+  import exerciseMapServiceMock from '#services/documentMapServices/ExerciseMapService/ExerciseMap.service.mock.ts';
+  import mesocycleMapServiceMock from '#services/documentMapServices/MesocycleMapService/MesocycleMap.service.mock.ts';
+  import { type MockGeneratedMesocycleData } from '#services/documentMapServices/MesocycleMapService/MesocycleMap.service.mock.types.ts';
+  import sessionMapServiceMock from '#services/documentMapServices/SessionMapService/SessionMap.service.mock.ts';
+  import MockDataService from '#services/MockDataService/MockData.service.ts';
+  import { type MockBaseData } from '#services/MockDataService/types.ts';
+  import timerService from '#services/TimerService/index.ts';
   import SessionPage from '../SessionPage.svelte';
 
   let {

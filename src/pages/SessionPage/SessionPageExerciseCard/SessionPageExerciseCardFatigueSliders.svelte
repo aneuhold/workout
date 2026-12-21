@@ -7,13 +7,13 @@
 -->
 <script lang="ts">
   import type { WorkoutSessionExercise } from '@aneuhold/core-ts-db-lib';
-  import InfoPopover from '$components/InfoPopover/InfoPopover.svelte';
-  import sharedTextConstants from '$util/sharedTextConstants';
-  import sessionPageService from '../SessionPage.service.svelte';
+  import InfoPopover from '#components/InfoPopover/InfoPopover.svelte';
+  import sharedTextConstants from '#util/sharedTextConstants.ts';
+  import sessionPageService from '../SessionPage.service.svelte.ts';
   import SessionPageDeferredField from '../SessionPageDeferredField.svelte';
   import SessionPageSliderField from '../SessionPageSliderField.svelte';
-  import { SessionPageMode, SessionPageSliderColorMode } from '../sessionPageTypes';
-  import { updateFatigue } from './exerciseCardUtils';
+  import { SessionPageMode, SessionPageSliderColorMode } from '../sessionPageTypes.ts';
+  import { updateFatigue } from './exerciseCardUtils.ts';
 
   let { sessionExercise }: { sessionExercise: WorkoutSessionExercise } = $props();
 </script>

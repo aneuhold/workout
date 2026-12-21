@@ -7,7 +7,7 @@
 <script lang="ts">
   import { WorkoutEntitlement } from '@aneuhold/core-ts-db-lib';
   import { untrack } from 'svelte';
-  import userConfigServiceMock from '$services/UserConfigService/UserConfig.service.mock';
+  import userConfigServiceMock from '#services/UserConfigService/UserConfig.service.mock.ts';
   import AnalyticsPage from '../AnalyticsPage.svelte';
 
   let { isSupporter = true }: { isSupporter?: boolean } = $props();

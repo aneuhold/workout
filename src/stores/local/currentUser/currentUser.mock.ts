@@ -1,6 +1,6 @@
-import MockUsers from '$util/MockUsers';
-import { currentUser } from './currentUser';
-import type { CurrentUser } from './types';
+import MockUsers from '#util/MockUsers.ts';
+import { currentUser } from './currentUser.ts';
+import type { CurrentUser } from './types.ts';
 
 /**
  * A mock provider for the CurrentUser store. This depends on the backend API

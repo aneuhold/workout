@@ -4,8 +4,8 @@
   Progress bar showing completed sets count and percentage.
 -->
 <script lang="ts">
-  import stringFormatService from '$services/StringFormat.service';
-  import Progress from '$ui/Progress/Progress.svelte';
+  import stringFormatService from '#services/StringFormat.service.ts';
+  import Progress from '#ui/Progress/Progress.svelte';
 
   let {
     completed,

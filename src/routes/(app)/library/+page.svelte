@@ -1,7 +1,7 @@
 <script lang="ts">
+  import LibraryPage from '#pages/LibraryPage/LibraryPage.svelte';
   import { page } from '$app/state';
-  import LibraryPage from '$pages/LibraryPage/LibraryPage.svelte';
-  import { libraryPageInfo } from './pageInfo';
+  import { libraryPageInfo } from './pageInfo.ts';
 
   let initialTab = $derived(page.url.searchParams.get('tab'));
 </script>

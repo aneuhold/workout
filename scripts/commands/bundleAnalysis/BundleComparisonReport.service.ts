@@ -1,15 +1,15 @@
 import { readFileSync, writeFileSync } from 'fs';
 import { posix } from 'path';
 import type { WebpackStatsFiltered } from 'rollup-plugin-webpack-stats/transform';
-import { BUNDLE_ANALYSIS_CONSTANTS } from './bundleAnalysisConstants.js';
-import bundleReportHtmlService from './BundleReportHtml.service.js';
-import svelteKitBuildStatsService from './SvelteKitBuildStats.service.js';
+import { BUNDLE_ANALYSIS_CONSTANTS } from './bundleAnalysisConstants.ts';
+import bundleReportHtmlService from './BundleReportHtml.service.ts';
+import svelteKitBuildStatsService from './SvelteKitBuildStats.service.ts';
 import type {
   BundleAnalysisBuild,
   BundleAnalysisLoadSize,
   BundleAnalysisPageComparison,
   BundleAnalysisSizeChange
-} from './types.js';
+} from './types.ts';
 
 /**
  * Compares the base and head builds per prerendered page and writes the

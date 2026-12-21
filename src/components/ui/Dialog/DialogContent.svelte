@@ -3,7 +3,7 @@
   import { Dialog as DialogPrimitive } from 'bits-ui';
   import type { Snippet } from 'svelte';
   import type { ComponentProps } from 'svelte';
-  import { cn, type WithoutChildrenOrChild } from '$util/svelte-shadcn-util.js';
+  import { cn, type WithoutChildrenOrChild } from '#util/svelte-shadcn-util.ts';
   import DialogOverlay from './DialogOverlay.svelte';
   import DialogPortal from './DialogPortal.svelte';
 

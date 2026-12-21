@@ -1,4 +1,4 @@
-import { BumpKind } from './types';
+import { BumpKind } from './types.ts';
 
 /**
  * Applies semver bumps to a version string.

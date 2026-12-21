@@ -7,18 +7,18 @@
 <script lang="ts">
   import { IconLogout, IconSettings, IconStopwatch, IconUser } from '@tabler/icons-svelte';
   import { mode } from 'mode-watcher';
+  import authService from '#services/Auth.service.ts';
+  import stringFormatService from '#services/StringFormat.service.ts';
+  import timerService from '#services/TimerService/index.ts';
+  import Avatar from '#ui/Avatar/Avatar.svelte';
+  import AvatarFallback from '#ui/Avatar/AvatarFallback.svelte';
+  import Button from '#ui/Button/Button.svelte';
+  import DropdownMenu from '#ui/DropdownMenu/DropdownMenu.svelte';
+  import DropdownMenuContent from '#ui/DropdownMenu/DropdownMenuContent.svelte';
+  import DropdownMenuItem from '#ui/DropdownMenu/DropdownMenuItem.svelte';
+  import DropdownMenuSeparator from '#ui/DropdownMenu/DropdownMenuSeparator.svelte';
+  import DropdownMenuTrigger from '#ui/DropdownMenu/DropdownMenuTrigger.svelte';
   import { goto } from '$app/navigation';
-  import authService from '$services/Auth.service';
-  import stringFormatService from '$services/StringFormat.service';
-  import timerService from '$services/TimerService';
-  import Avatar from '$ui/Avatar/Avatar.svelte';
-  import AvatarFallback from '$ui/Avatar/AvatarFallback.svelte';
-  import Button from '$ui/Button/Button.svelte';
-  import DropdownMenu from '$ui/DropdownMenu/DropdownMenu.svelte';
-  import DropdownMenuContent from '$ui/DropdownMenu/DropdownMenuContent.svelte';
-  import DropdownMenuItem from '$ui/DropdownMenu/DropdownMenuItem.svelte';
-  import DropdownMenuSeparator from '$ui/DropdownMenu/DropdownMenuSeparator.svelte';
-  import DropdownMenuTrigger from '$ui/DropdownMenu/DropdownMenuTrigger.svelte';
   import SyncIndicator from './SyncIndicator.svelte';
 
   let { username = '', currentPath = '' }: { username?: string; currentPath?: string } = $props();

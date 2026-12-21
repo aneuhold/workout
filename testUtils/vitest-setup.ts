@@ -1,7 +1,7 @@
 import 'fake-indexeddb/auto';
 import { cleanup } from '@testing-library/svelte';
 import { afterEach, beforeEach } from 'vitest';
-import mockBackendService from '$services/MockBackendService/MockBackend.service';
+import mockBackendService from '#services/MockBackendService/MockBackend.service.ts';
 
 // Run global setup before each test
 beforeEach(() => {

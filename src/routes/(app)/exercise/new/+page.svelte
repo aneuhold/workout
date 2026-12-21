@@ -1,6 +1,6 @@
 <script lang="ts">
-  import ExercisePage from '$pages/ExercisePage/ExercisePage.svelte';
-  import { exercisePageInfo } from '../pageInfo';
+  import ExercisePage from '#pages/ExercisePage/ExercisePage.svelte';
+  import { exercisePageInfo } from '../pageInfo.ts';
 </script>
 
 <svelte:head>

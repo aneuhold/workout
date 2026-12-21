@@ -1,6 +1,6 @@
 <script module lang="ts">
   import { defineMeta } from '@storybook/addon-svelte-csf';
-  import { createTextArgTypes } from '$storybook/storybookUtil';
+  import { createTextArgTypes } from '#storybook/storybookUtil.ts';
   import SBPopoverExample from './SBPopoverExample.svelte';
 
   const { Story } = defineMeta({

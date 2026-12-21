@@ -6,12 +6,12 @@ import {
 } from '@aneuhold/core-ts-db-lib';
 import { DateService } from '@aneuhold/core-ts-lib';
 import { beforeEach, describe, expect, it } from 'vitest';
-import mockBackendService from '$services/MockBackendService/MockBackend.service';
-import LocalData from '$util/LocalData/LocalData';
-import SessionStorageBackend from '$util/LocalData/SessionStorageBackend';
-import MockUsers from '$util/MockUsers';
-import userConfigServiceMock from './UserConfig.service.mock';
-import userConfigService from './UserConfig.service.svelte';
+import mockBackendService from '#services/MockBackendService/MockBackend.service.ts';
+import LocalData from '#util/LocalData/LocalData.ts';
+import SessionStorageBackend from '#util/LocalData/SessionStorageBackend.ts';
+import MockUsers from '#util/MockUsers.ts';
+import userConfigServiceMock from './UserConfig.service.mock.ts';
+import userConfigService from './UserConfig.service.svelte.ts';
 
 describe('Unit Tests', () => {
   beforeEach(() => {

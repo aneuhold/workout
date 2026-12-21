@@ -6,12 +6,12 @@
   Reads all state from SessionPageService.
 -->
 <script lang="ts">
-  import { triggerConfetti } from '$components/singletons/Confetti/Confetti.svelte';
-  import Button from '$ui/Button/Button.svelte';
-  import Card from '$ui/Card/Card.svelte';
-  import CardContent from '$ui/Card/CardContent.svelte';
-  import sessionPageService from './SessionPage.service.svelte';
-  import { SessionPageMode } from './sessionPageTypes';
+  import { triggerConfetti } from '#components/singletons/Confetti/Confetti.svelte';
+  import Button from '#ui/Button/Button.svelte';
+  import Card from '#ui/Card/Card.svelte';
+  import CardContent from '#ui/Card/CardContent.svelte';
+  import sessionPageService from './SessionPage.service.svelte.ts';
+  import { SessionPageMode } from './sessionPageTypes.ts';
 
   let setsComplete = $derived(sessionPageService.completedCount >= sessionPageService.totalSets);
   let canComplete = $derived(

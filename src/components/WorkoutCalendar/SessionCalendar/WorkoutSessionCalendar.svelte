@@ -13,14 +13,14 @@
     WorkoutSet
   } from '@aneuhold/core-ts-db-lib';
   import { CalendarDate, type DateValue, getLocalTimeZone, today } from '@internationalized/date';
-  import stringFormatService from '$services/StringFormat.service';
-  import Calendar from '$ui/Calendar/Calendar.svelte';
+  import stringFormatService from '#services/StringFormat.service.ts';
+  import Calendar from '#ui/Calendar/Calendar.svelte';
   import type { WorkoutCalendarDayCellVisual } from '../shared/WorkoutCalendarDayCell.svelte';
   import WorkoutCalendarDayCell from '../shared/WorkoutCalendarDayCell.svelte';
   import WorkoutCalendarDayDetailDialog from '../shared/WorkoutCalendarDayDetailDialog.svelte';
   import WorkoutCalendarDayHeaders from '../shared/WorkoutCalendarDayHeaders.svelte';
-  import type { WorkoutSessionCalendarDayCell } from './workoutSessionCalendarTypes';
-  import workoutSessionCalendarUtils from './workoutSessionCalendarUtils';
+  import type { WorkoutSessionCalendarDayCell } from './workoutSessionCalendarTypes.ts';
+  import workoutSessionCalendarUtils from './workoutSessionCalendarUtils.ts';
 
   let {
     sessions,

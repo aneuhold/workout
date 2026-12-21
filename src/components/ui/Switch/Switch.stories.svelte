@@ -1,6 +1,6 @@
 <script module lang="ts">
   import { defineMeta } from '@storybook/addon-svelte-csf';
-  import { createBoolArgTypes, createInvisibleArgTypes } from '$storybook/storybookUtil';
+  import { createBoolArgTypes, createInvisibleArgTypes } from '#storybook/storybookUtil.ts';
   import Switch from './Switch.svelte';
 
   const { Story } = defineMeta({

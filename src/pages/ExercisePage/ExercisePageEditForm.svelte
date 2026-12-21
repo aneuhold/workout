@@ -14,26 +14,26 @@
   import type { UUID } from 'crypto';
   import { untrack } from 'svelte';
   import { SvelteSet } from 'svelte/reactivity';
+  import InfoPopover from '#components/InfoPopover/InfoPopover.svelte';
+  import TipBox from '#components/TipBox/TipBox.svelte';
+  import equipmentTypeMapService from '#services/documentMapServices/EquipmentTypeMapService/EquipmentTypeMap.service.svelte.ts';
+  import exerciseMapService from '#services/documentMapServices/ExerciseMapService/ExerciseMap.service.svelte.ts';
+  import muscleGroupMapService from '#services/documentMapServices/MuscleGroupMapService/MuscleGroupMap.service.svelte.ts';
+  import { currentUserId } from '#stores/derived/currentUserId.ts';
+  import Badge from '#ui/Badge/Badge.svelte';
+  import Button from '#ui/Button/Button.svelte';
+  import Input from '#ui/Input/Input.svelte';
+  import Label from '#ui/Label/Label.svelte';
+  import Select from '#ui/Select/Select.svelte';
+  import SelectContent from '#ui/Select/SelectContent.svelte';
+  import SelectItem from '#ui/Select/SelectItem.svelte';
+  import SelectTrigger from '#ui/Select/SelectTrigger.svelte';
+  import Separator from '#ui/Separator/Separator.svelte';
+  import Slider from '#ui/Slider/Slider.svelte';
+  import Textarea from '#ui/Textarea/Textarea.svelte';
+  import sharedTextConstants from '#util/sharedTextConstants.ts';
+  import { cn } from '#util/svelte-shadcn-util.ts';
   import { goto } from '$app/navigation';
-  import InfoPopover from '$components/InfoPopover/InfoPopover.svelte';
-  import TipBox from '$components/TipBox/TipBox.svelte';
-  import equipmentTypeMapService from '$services/documentMapServices/EquipmentTypeMapService/EquipmentTypeMap.service.svelte';
-  import exerciseMapService from '$services/documentMapServices/ExerciseMapService/ExerciseMap.service.svelte';
-  import muscleGroupMapService from '$services/documentMapServices/MuscleGroupMapService/MuscleGroupMap.service.svelte';
-  import { currentUserId } from '$stores/derived/currentUserId';
-  import Badge from '$ui/Badge/Badge.svelte';
-  import Button from '$ui/Button/Button.svelte';
-  import Input from '$ui/Input/Input.svelte';
-  import Label from '$ui/Label/Label.svelte';
-  import Select from '$ui/Select/Select.svelte';
-  import SelectContent from '$ui/Select/SelectContent.svelte';
-  import SelectItem from '$ui/Select/SelectItem.svelte';
-  import SelectTrigger from '$ui/Select/SelectTrigger.svelte';
-  import Separator from '$ui/Separator/Separator.svelte';
-  import Slider from '$ui/Slider/Slider.svelte';
-  import Textarea from '$ui/Textarea/Textarea.svelte';
-  import sharedTextConstants from '$util/sharedTextConstants';
-  import { cn } from '$util/svelte-shadcn-util';
 
   let {
     exercise,

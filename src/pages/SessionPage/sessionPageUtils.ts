@@ -9,10 +9,10 @@ import {
 } from '@aneuhold/core-ts-db-lib';
 import type { UUID } from 'crypto';
 import { SvelteMap, SvelteSet } from 'svelte/reactivity';
-import microcycleMapService from '$services/documentMapServices/MicrocycleMapService/MicrocycleMap.service.svelte';
-import sessionExerciseMapService from '$services/documentMapServices/SessionExerciseMapService/SessionExerciseMap.service.svelte';
-import sessionMapService from '$services/documentMapServices/SessionMapService/SessionMap.service.svelte';
-import { SessionPageExerciseCardState, SessionPageMode } from './sessionPageTypes';
+import microcycleMapService from '#services/documentMapServices/MicrocycleMapService/MicrocycleMap.service.svelte.ts';
+import sessionExerciseMapService from '#services/documentMapServices/SessionExerciseMapService/SessionExerciseMap.service.svelte.ts';
+import sessionMapService from '#services/documentMapServices/SessionMapService/SessionMap.service.svelte.ts';
+import { SessionPageExerciseCardState, SessionPageMode } from './sessionPageTypes.ts';
 
 /**
  * Returns whether all session metrics (mid and late) have been filled for a session exercise.

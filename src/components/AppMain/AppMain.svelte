@@ -7,9 +7,9 @@
 -->
 <script lang="ts">
   import type { Snippet } from 'svelte';
-  import { timerPageInfo } from '$routes/(app)/timer/pageInfo';
-  import timerService from '$services/TimerService';
-  import { cn } from '$util/svelte-shadcn-util';
+  import { timerPageInfo } from '#routes/(app)/timer/pageInfo.ts';
+  import timerService from '#services/TimerService/index.ts';
+  import { cn } from '#util/svelte-shadcn-util.ts';
 
   let {
     currentPath,

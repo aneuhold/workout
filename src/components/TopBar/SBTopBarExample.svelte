@@ -1,8 +1,8 @@
 <script lang="ts">
   import { onDestroy } from 'svelte';
-  import apiActivityService from '$services/ApiActivityService/ApiActivity.service.svelte';
-  import { ApiActivityState } from '$services/ApiActivityService/types';
-  import timerService from '$services/TimerService';
+  import apiActivityService from '#services/ApiActivityService/ApiActivity.service.svelte.ts';
+  import { ApiActivityState } from '#services/ApiActivityService/types.ts';
+  import timerService from '#services/TimerService/index.ts';
   import TopBar from './TopBar.svelte';
 
   let {

@@ -7,7 +7,7 @@
   component is rendered.
 -->
 <script lang="ts">
-  import { marketingPages } from '$util/navInfo';
+  import { marketingPages } from '#util/navInfo.ts';
 
   const links = Object.values(marketingPages);
 </script>

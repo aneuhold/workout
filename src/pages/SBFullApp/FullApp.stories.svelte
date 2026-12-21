@@ -1,7 +1,7 @@
 <script module lang="ts">
   import { defineMeta } from '@storybook/addon-svelte-csf';
-  import { FullAppScenario } from '$services/MockScenarioService/types';
-  import sbFullAppMetaBase from './FullApp.stories.base';
+  import { FullAppScenario } from '#services/MockScenarioService/types.ts';
+  import sbFullAppMetaBase from './FullApp.stories.base.ts';
 
   const { Story } = defineMeta({
     ...sbFullAppMetaBase,

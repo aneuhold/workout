@@ -1,12 +1,12 @@
 <script module lang="ts">
   import { defineMeta } from '@storybook/addon-svelte-csf';
-  import { ApiActivityState } from '$services/ApiActivityService/types';
+  import { ApiActivityState } from '#services/ApiActivityService/types.ts';
   import {
     createBoolArgTypes,
     createEnumArgType,
     createNumberArgTypes,
     createTextArgTypes
-  } from '$storybook/storybookUtil';
+  } from '#storybook/storybookUtil.ts';
   import SBTopBarExample from './SBTopBarExample.svelte';
 
   const { Story } = defineMeta({

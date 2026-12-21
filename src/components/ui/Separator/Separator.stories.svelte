@@ -1,6 +1,6 @@
 <script module lang="ts">
   import { defineMeta } from '@storybook/addon-svelte-csf';
-  import { createEnumArgType, createInvisibleArgTypes } from '$storybook/storybookUtil';
+  import { createEnumArgType, createInvisibleArgTypes } from '#storybook/storybookUtil.ts';
   import SBSeparatorExample, { SBSeparatorExampleDemoType } from './SBSeparatorExample.svelte';
 
   const { Story } = defineMeta({

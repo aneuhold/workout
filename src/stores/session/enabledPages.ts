@@ -1,6 +1,6 @@
 import { writable } from 'svelte/store';
-import navInfo, { type PageInfo } from '$util/navInfo';
-import { currentUser } from '../local/currentUser/currentUser';
+import navInfo, { type PageInfo } from '#util/navInfo.ts';
+import { currentUser } from '../local/currentUser/currentUser.ts';
 
 function createEnabledPagesStore() {
   const { subscribe, set } = writable<PageInfo[]>(Object.values(navInfo));

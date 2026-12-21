@@ -6,8 +6,8 @@
 -->
 <script lang="ts">
   import { IconBarbell } from '@tabler/icons-svelte';
+  import OnboardingEmptyState from '#components/OnboardingEmptyState/OnboardingEmptyState.svelte';
   import { goto } from '$app/navigation';
-  import OnboardingEmptyState from '$components/OnboardingEmptyState/OnboardingEmptyState.svelte';
 </script>
 
 <OnboardingEmptyState

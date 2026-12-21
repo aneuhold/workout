@@ -1,8 +1,8 @@
 import { APIService, type WorkoutWebSocketServerToClientEvents } from '@aneuhold/core-ts-api-lib';
 import { DateService } from '@aneuhold/core-ts-lib';
 import { io, Socket } from 'socket.io-client';
-import LoggingService from '$services/LoggingService/Logging.service';
-import { currentUser } from '$stores/local/currentUser/currentUser';
+import LoggingService from '#services/LoggingService/Logging.service.ts';
+import { currentUser } from '#stores/local/currentUser/currentUser.ts';
 
 /**
  * A service for handling WebSocket connections used in the application.

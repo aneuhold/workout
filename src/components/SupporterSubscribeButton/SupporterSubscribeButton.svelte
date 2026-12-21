@@ -7,9 +7,9 @@
 <script lang="ts">
   import { WorkoutEntitlement } from '@aneuhold/core-ts-db-lib';
   import { IconLoader2 } from '@tabler/icons-svelte';
-  import LoggingService from '$services/LoggingService/Logging.service';
-  import purchaseService from '$services/PurchaseService/Purchase.service';
-  import Button from '$ui/Button/Button.svelte';
+  import LoggingService from '#services/LoggingService/Logging.service.ts';
+  import purchaseService from '#services/PurchaseService/Purchase.service.ts';
+  import Button from '#ui/Button/Button.svelte';
 
   const log = LoggingService.createLogger('SupporterSubscribeButton.svelte');
 

@@ -34,24 +34,24 @@
 
 <script lang="ts">
   import { IconPlus, IconSearch, IconX } from '@tabler/icons-svelte';
+  import CircleWithText from '#components/CircleWithText/CircleWithText.svelte';
+  import equipmentTypeMapService from '#services/documentMapServices/EquipmentTypeMapService/EquipmentTypeMap.service.svelte.ts';
+  import exerciseMapService from '#services/documentMapServices/ExerciseMapService/ExerciseMap.service.svelte.ts';
+  import muscleGroupMapService from '#services/documentMapServices/MuscleGroupMapService/MuscleGroupMap.service.svelte.ts';
+  import stringFormatService from '#services/StringFormat.service.ts';
+  import Badge from '#ui/Badge/Badge.svelte';
+  import Button from '#ui/Button/Button.svelte';
+  import Dialog from '#ui/Dialog/Dialog.svelte';
+  import DialogContent from '#ui/Dialog/DialogContent.svelte';
+  import DialogFooter from '#ui/Dialog/DialogFooter.svelte';
+  import DialogHeader from '#ui/Dialog/DialogHeader.svelte';
+  import DialogTitle from '#ui/Dialog/DialogTitle.svelte';
+  import InputGroupAddon from '#ui/InputGroup/InputGroupAddon.svelte';
+  import InputGroupButton from '#ui/InputGroup/InputGroupButton.svelte';
+  import InputGroupInput from '#ui/InputGroup/InputGroupInput.svelte';
+  import InputGroupRoot from '#ui/InputGroup/InputGroupRoot.svelte';
+  import { cn } from '#util/svelte-shadcn-util.ts';
   import { goto } from '$app/navigation';
-  import CircleWithText from '$components/CircleWithText/CircleWithText.svelte';
-  import equipmentTypeMapService from '$services/documentMapServices/EquipmentTypeMapService/EquipmentTypeMap.service.svelte';
-  import exerciseMapService from '$services/documentMapServices/ExerciseMapService/ExerciseMap.service.svelte';
-  import muscleGroupMapService from '$services/documentMapServices/MuscleGroupMapService/MuscleGroupMap.service.svelte';
-  import stringFormatService from '$services/StringFormat.service';
-  import Badge from '$ui/Badge/Badge.svelte';
-  import Button from '$ui/Button/Button.svelte';
-  import Dialog from '$ui/Dialog/Dialog.svelte';
-  import DialogContent from '$ui/Dialog/DialogContent.svelte';
-  import DialogFooter from '$ui/Dialog/DialogFooter.svelte';
-  import DialogHeader from '$ui/Dialog/DialogHeader.svelte';
-  import DialogTitle from '$ui/Dialog/DialogTitle.svelte';
-  import InputGroupAddon from '$ui/InputGroup/InputGroupAddon.svelte';
-  import InputGroupButton from '$ui/InputGroup/InputGroupButton.svelte';
-  import InputGroupInput from '$ui/InputGroup/InputGroupInput.svelte';
-  import InputGroupRoot from '$ui/InputGroup/InputGroupRoot.svelte';
-  import { cn } from '$util/svelte-shadcn-util';
 
   let exercises = $derived(
     exerciseMapService.allDocs.filter((e) => !excludeExerciseIds.has(e._id))

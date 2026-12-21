@@ -7,10 +7,10 @@
   import type { WorkoutSet } from '@aneuhold/core-ts-db-lib';
   import { IconPlus } from '@tabler/icons-svelte';
   import type { UUID } from 'crypto';
-  import Button from '$ui/Button/Button.svelte';
+  import Button from '#ui/Button/Button.svelte';
   import SessionPageSetRow from '../SessionPageSetRow.svelte';
-  import { SessionPageMode } from '../sessionPageTypes';
-  import { getSetState } from './exerciseCardUtils';
+  import { SessionPageMode } from '../sessionPageTypes.ts';
+  import { getSetState } from './exerciseCardUtils.ts';
 
   let {
     sets,

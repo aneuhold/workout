@@ -2,9 +2,9 @@ import {
   type WorkoutSessionExercise,
   WorkoutSessionExerciseSchema
 } from '@aneuhold/core-ts-db-lib';
-import MockUsers from '$util/MockUsers';
-import type { AddMockSessionExerciseInfo } from './SessionExerciseMap.service.mock.types';
-import sessionExerciseMapService from './SessionExerciseMap.service.svelte';
+import MockUsers from '#util/MockUsers.ts';
+import type { AddMockSessionExerciseInfo } from './SessionExerciseMap.service.mock.types.ts';
+import sessionExerciseMapService from './SessionExerciseMap.service.svelte.ts';
 
 class SessionExerciseMapServiceMock {
   reset(): void {

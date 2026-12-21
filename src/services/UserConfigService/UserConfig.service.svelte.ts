@@ -9,11 +9,11 @@ import {
   WorkoutUserConfigSchema
 } from '@aneuhold/core-ts-db-lib';
 import type { Updater } from 'svelte/store';
-import AbstractDocumentMapStoreService from '$services/DocumentMapStoreService/AbstractDocumentMapStore.service';
-import LoggingService from '$services/LoggingService/Logging.service';
-import WorkoutAPIService from '$services/WorkoutAPIService/WorkoutAPI.service';
-import { currentUser } from '$stores/local/currentUser/currentUser';
-import LocalData from '$util/LocalData/LocalData';
+import AbstractDocumentMapStoreService from '#services/DocumentMapStoreService/AbstractDocumentMapStore.service.ts';
+import LoggingService from '#services/LoggingService/Logging.service.ts';
+import WorkoutAPIService from '#services/WorkoutAPIService/WorkoutAPI.service.ts';
+import { currentUser } from '#stores/local/currentUser/currentUser.ts';
+import LocalData from '#util/LocalData/LocalData.ts';
 
 /**
  * Holds the signed-in user's {@link WorkoutUserConfig}, persisted to local

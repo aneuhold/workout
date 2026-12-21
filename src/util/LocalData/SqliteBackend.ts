@@ -3,7 +3,7 @@ import {
   SQLiteConnection,
   type SQLiteDBConnection
 } from '@capacitor-community/sqlite';
-import type { ILocalDataBackend } from './ILocalDataBackend';
+import type { ILocalDataBackend } from './ILocalDataBackend.ts';
 
 /**
  * Native large-tier backend, wrapping `@capacitor-community/sqlite`. Stores

@@ -1,7 +1,7 @@
 <script module lang="ts">
   import { defineMeta } from '@storybook/addon-svelte-csf';
   import { IconAlertCircle, IconAlertTriangle, IconInfoCircle } from '@tabler/icons-svelte';
-  import { createInvisibleArgTypes } from '$storybook/storybookUtil';
+  import { createInvisibleArgTypes } from '#storybook/storybookUtil.ts';
   import Alert from './Alert.svelte';
   import AlertDescription from './AlertDescription.svelte';
   import AlertTitle from './AlertTitle.svelte';

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Slider as SliderPrimitive } from 'bits-ui';
-  import { cn, type WithoutChildrenOrChild } from '$util/svelte-shadcn-util.js';
+  import { cn, type WithoutChildrenOrChild } from '#util/svelte-shadcn-util.ts';
 
   let {
     ref = $bindable(null),

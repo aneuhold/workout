@@ -38,17 +38,17 @@
 
 <script lang="ts">
   import { WorkoutSetSchema } from '@aneuhold/core-ts-db-lib';
-  import Alert from '$ui/Alert/Alert.svelte';
-  import AlertDescription from '$ui/Alert/AlertDescription.svelte';
-  import AlertDialog from '$ui/AlertDialog/AlertDialog.svelte';
-  import AlertDialogAction from '$ui/AlertDialog/AlertDialogAction.svelte';
-  import AlertDialogCancel from '$ui/AlertDialog/AlertDialogCancel.svelte';
-  import AlertDialogContent from '$ui/AlertDialog/AlertDialogContent.svelte';
-  import AlertDialogDescription from '$ui/AlertDialog/AlertDialogDescription.svelte';
-  import AlertDialogFooter from '$ui/AlertDialog/AlertDialogFooter.svelte';
-  import AlertDialogHeader from '$ui/AlertDialog/AlertDialogHeader.svelte';
-  import AlertDialogTitle from '$ui/AlertDialog/AlertDialogTitle.svelte';
-  import Input from '$ui/Input/Input.svelte';
+  import Alert from '#ui/Alert/Alert.svelte';
+  import AlertDescription from '#ui/Alert/AlertDescription.svelte';
+  import AlertDialog from '#ui/AlertDialog/AlertDialog.svelte';
+  import AlertDialogAction from '#ui/AlertDialog/AlertDialogAction.svelte';
+  import AlertDialogCancel from '#ui/AlertDialog/AlertDialogCancel.svelte';
+  import AlertDialogContent from '#ui/AlertDialog/AlertDialogContent.svelte';
+  import AlertDialogDescription from '#ui/AlertDialog/AlertDialogDescription.svelte';
+  import AlertDialogFooter from '#ui/AlertDialog/AlertDialogFooter.svelte';
+  import AlertDialogHeader from '#ui/AlertDialog/AlertDialogHeader.svelte';
+  import AlertDialogTitle from '#ui/AlertDialog/AlertDialogTitle.svelte';
+  import Input from '#ui/Input/Input.svelte';
 
   let repsValid = $derived(WorkoutSetSchema.shape.actualReps.safeParse(editReps).success);
   let canSave = $derived(

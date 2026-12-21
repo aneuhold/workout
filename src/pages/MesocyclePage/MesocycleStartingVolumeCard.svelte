@@ -7,12 +7,12 @@
 <script lang="ts">
   import { type WorkoutExerciseCTO, WorkoutExerciseService } from '@aneuhold/core-ts-db-lib';
   import type { UUID } from 'crypto';
-  import Card from '$ui/Card/Card.svelte';
-  import CardContent from '$ui/Card/CardContent.svelte';
-  import CardDescription from '$ui/Card/CardDescription.svelte';
-  import CardHeader from '$ui/Card/CardHeader.svelte';
-  import CardTitle from '$ui/Card/CardTitle.svelte';
-  import Separator from '$ui/Separator/Separator.svelte';
+  import Card from '#ui/Card/Card.svelte';
+  import CardContent from '#ui/Card/CardContent.svelte';
+  import CardDescription from '#ui/Card/CardDescription.svelte';
+  import CardHeader from '#ui/Card/CardHeader.svelte';
+  import CardTitle from '#ui/Card/CardTitle.svelte';
+  import Separator from '#ui/Separator/Separator.svelte';
   import MesocycleStartingVolumeSlider from './MesocycleStartingVolumeSlider.svelte';
 
   let {

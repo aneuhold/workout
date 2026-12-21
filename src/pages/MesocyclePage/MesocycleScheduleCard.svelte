@@ -12,13 +12,13 @@
     WorkoutSessionExercise,
     WorkoutSet
   } from '@aneuhold/core-ts-db-lib';
-  import MesocycleCalendar from '$components/WorkoutCalendar/MesocycleCalendar/WorkoutMesocycleCalendar.svelte';
-  import stringFormatService from '$services/StringFormat.service';
-  import Card from '$ui/Card/Card.svelte';
-  import CardContent from '$ui/Card/CardContent.svelte';
-  import CardDescription from '$ui/Card/CardDescription.svelte';
-  import CardHeader from '$ui/Card/CardHeader.svelte';
-  import CardTitle from '$ui/Card/CardTitle.svelte';
+  import MesocycleCalendar from '#components/WorkoutCalendar/MesocycleCalendar/WorkoutMesocycleCalendar.svelte';
+  import stringFormatService from '#services/StringFormat.service.ts';
+  import Card from '#ui/Card/Card.svelte';
+  import CardContent from '#ui/Card/CardContent.svelte';
+  import CardDescription from '#ui/Card/CardDescription.svelte';
+  import CardHeader from '#ui/Card/CardHeader.svelte';
+  import CardTitle from '#ui/Card/CardTitle.svelte';
 
   let {
     mesocycle,

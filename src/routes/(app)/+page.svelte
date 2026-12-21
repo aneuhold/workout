@@ -1,6 +1,6 @@
 <script lang="ts">
-  import HomePage from '$pages/HomePage/HomePage.svelte';
-  import { homePageInfo } from './pageInfo';
+  import HomePage from '#pages/HomePage/HomePage.svelte';
+  import { homePageInfo } from './pageInfo.ts';
 </script>
 
 <svelte:head>

@@ -6,12 +6,12 @@
 -->
 <script lang="ts">
   import type { WorkoutSessionExercise } from '@aneuhold/core-ts-db-lib';
-  import sharedTextConstants from '$util/sharedTextConstants';
-  import sessionPageService from '../SessionPage.service.svelte';
+  import sharedTextConstants from '#util/sharedTextConstants.ts';
+  import sessionPageService from '../SessionPage.service.svelte.ts';
   import SessionPageDeferredField from '../SessionPageDeferredField.svelte';
   import SessionPageSliderField from '../SessionPageSliderField.svelte';
-  import { SessionPageMode, SessionPageSliderColorMode } from '../sessionPageTypes';
-  import { updateSoreness } from './exerciseCardUtils';
+  import { SessionPageMode, SessionPageSliderColorMode } from '../sessionPageTypes.ts';
+  import { updateSoreness } from './exerciseCardUtils.ts';
 
   let { sessionExercise }: { sessionExercise: WorkoutSessionExercise } = $props();
 </script>

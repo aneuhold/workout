@@ -1,7 +1,7 @@
 import { type WorkoutMicrocycle, WorkoutMicrocycleSchema } from '@aneuhold/core-ts-db-lib';
-import MockUsers from '$util/MockUsers';
-import type { AddMockMicrocycleInfo } from './MicrocycleMap.service.mock.types';
-import microcycleMapService from './MicrocycleMap.service.svelte';
+import MockUsers from '#util/MockUsers.ts';
+import type { AddMockMicrocycleInfo } from './MicrocycleMap.service.mock.types.ts';
+import microcycleMapService from './MicrocycleMap.service.svelte.ts';
 
 class MicrocycleMapServiceMock {
   reset(): void {

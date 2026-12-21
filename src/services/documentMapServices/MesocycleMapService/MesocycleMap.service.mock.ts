@@ -6,19 +6,19 @@ import {
   type WorkoutSessionExercise
 } from '@aneuhold/core-ts-db-lib';
 import type { UUID } from 'crypto';
-import { type MockBaseData } from '$services/MockDataService/types';
-import userConfigService from '$services/UserConfigService/UserConfig.service.svelte';
-import MockUsers from '$util/MockUsers';
-import microcycleMapServiceMock from '../MicrocycleMapService/MicrocycleMap.service.mock';
-import sessionExerciseMapServiceMock from '../SessionExerciseMapService/SessionExerciseMap.service.mock';
-import sessionMapServiceMock from '../SessionMapService/SessionMap.service.mock';
-import setMapServiceMock from '../SetMapService/SetMap.service.mock';
+import { type MockBaseData } from '#services/MockDataService/types.ts';
+import userConfigService from '#services/UserConfigService/UserConfig.service.svelte.ts';
+import MockUsers from '#util/MockUsers.ts';
+import microcycleMapServiceMock from '../MicrocycleMapService/MicrocycleMap.service.mock.ts';
+import sessionExerciseMapServiceMock from '../SessionExerciseMapService/SessionExerciseMap.service.mock.ts';
+import sessionMapServiceMock from '../SessionMapService/SessionMap.service.mock.ts';
+import setMapServiceMock from '../SetMapService/SetMap.service.mock.ts';
 import type {
   AddMockMesocycleInfo,
   MockGeneratedMesocycleData,
   MockGenerateFullMesocycleConfig
-} from './MesocycleMap.service.mock.types';
-import mesocycleMapService from './MesocycleMap.service.svelte';
+} from './MesocycleMap.service.mock.types.ts';
+import mesocycleMapService from './MesocycleMap.service.svelte.ts';
 
 class MesocycleMapServiceMock {
   reset(): void {
