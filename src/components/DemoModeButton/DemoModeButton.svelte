@@ -11,7 +11,7 @@
 </script>
 
 <Button
-  class="[view-transition-name:match-element] animate-fade-in-up fixed bottom-bottom-nav left-0 z-40 m-4 bg-warning text-background hover:bg-warning/80 md:bottom-0"
+  class="[view-transition-name:match-element] animate-fade-in-up fixed-safe top-auto right-auto bottom-[calc(var(--spacing-bottom-nav)+var(--spacing-safe-bottom))] z-40 m-4 bg-warning text-background hover:bg-warning/80 md:bottom-safe-bottom"
   title="Exit demo mode"
   onclick={() => demoModeService.exit()}
 >

@@ -47,7 +47,7 @@
  Android have an absolute wrecked UI. -->
 <header
   class="[view-transition-name:match-element] backface-hidden z-40 flex h-top-nav items-center bg-sidebar text-sidebar-foreground
-    {showTimerHighlight ? 'fixed inset-x-0 top-0' : 'md:fixed md:inset-x-0 md:top-0'}"
+    {showTimerHighlight ? 'fixed-safe bottom-auto' : 'md:fixed-safe md:bottom-auto'}"
 >
   <!-- Logo: always sits in the sidebar bg -->
   <img src={logoSrc} alt="MesoPro logo" class="h-7 pr-1 pl-4" />

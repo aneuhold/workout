@@ -3,9 +3,10 @@ import { spawn } from 'child_process';
 
 /**
  * Hard-coded list of devices/emulators we develop against. Keep in sync with
- * the AVD names registered locally (run `adb devices -l` to confirm).
+ * the AVD names registered locally (run `adb devices -l` to confirm or just open android studio
+ * device manager).
  */
-const DEVICES = ['Pixel 10 Pro XL', 'OnePlus IN2025', 'Pixel 6'];
+const DEVICES = ['Pixel 10 Pro', 'OnePlus IN2025'];
 
 const target = await select({
   message: 'Select Android device/emulator for live-reload',

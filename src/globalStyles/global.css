@@ -58,6 +58,12 @@
 
   --radius: 0.625rem;
 
+  /* Space taken up by the status bar, gesture bar, and camera cutout. */
+  --spacing-safe-top: env(safe-area-inset-top);
+  --spacing-safe-right: env(safe-area-inset-right);
+  --spacing-safe-bottom: env(safe-area-inset-bottom);
+  --spacing-safe-left: env(safe-area-inset-left);
+
   --spacing-top-nav: 3rem;
   --spacing-bottom-nav: 4rem;
 
@@ -152,6 +158,13 @@
   --color-sidebar-ring: oklch(0.552 0.016 285.938);
 }
 
+/* Use instead of `fixed`, which ignores the safe area. Fills the safe area until a side is overridden. */
+@utility fixed-safe {
+  position: fixed;
+  inset: var(--spacing-safe-top) var(--spacing-safe-right) var(--spacing-safe-bottom)
+    var(--spacing-safe-left);
+}
+
 /* Add here if there are custom properties that depend on other custom properties 
   Link to docs: https://tailwindcss.com/docs/theme#referencing-other-variables
 */
@@ -169,8 +182,12 @@
   * {
     @apply border-border outline-ring/50;
   }
+  /* Colors the area behind the status bar to match the TopBar */
+  body::before {
+    @apply [view-transition-name:match-element] fixed inset-x-0 top-0 z-40 h-safe-top bg-sidebar content-[''];
+  }
   body {
-    @apply font-sans bg-background text-foreground;
+    @apply flex min-h-dvh flex-col font-sans bg-background text-foreground pt-safe-top pr-safe-right pb-safe-bottom pl-safe-left;
   }
   html {
     @apply font-sans;

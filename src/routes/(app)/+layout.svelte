@@ -32,9 +32,9 @@
   let { children }: { children?: Snippet } = $props();
 </script>
 
-<div class="app">
+<div class="app flex grow flex-col">
   {#if $loginState === LoginState.Initializing || ($loginState === LoginState.LoggedIn && !$workoutDataReady)}
-    <div class="flex h-dvh items-center justify-center">
+    <div class="flex grow items-center justify-center">
       <p class="animate-pulse text-muted-foreground">Loading...</p>
     </div>
   {:else if $loginState === LoginState.ProcessingCredentials || $loginState === LoginState.LoggedOut}

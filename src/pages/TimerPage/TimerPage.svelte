@@ -29,7 +29,7 @@
 {#if timerService.isActive}
   <!-- Active state -->
   <div
-    class="bg-primary text-primary-foreground animate-timer-pulse flex min-h-[calc(100vh-var(--spacing-top-nav)-var(--spacing-bottom-nav))] flex-col items-center justify-center gap-8 px-4 md:min-h-[calc(100svh-var(--spacing-top-nav))]"
+    class="bg-primary text-primary-foreground animate-timer-pulse flex min-h-[calc(100vh-var(--spacing-safe-top)-var(--spacing-top-nav)-var(--spacing-bottom-nav)-var(--spacing-safe-bottom))] flex-col items-center justify-center gap-8 px-4 md:min-h-[calc(100svh-var(--spacing-safe-top)-var(--spacing-top-nav)-var(--spacing-safe-bottom))]"
   >
     <span class="font-mono text-8xl font-bold tabular-nums sm:text-9xl">
       {stringFormatService.formatTime(timerService.remainingSeconds)}
