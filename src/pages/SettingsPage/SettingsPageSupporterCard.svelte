@@ -7,6 +7,7 @@
 <script lang="ts">
   import { WorkoutEntitlement } from '@aneuhold/core-ts-db-lib';
   import { IconHeartFilled } from '@tabler/icons-svelte';
+  import { onMount } from 'svelte';
   import SupporterSubscribeButton from '#components/SupporterSubscribeButton/SupporterSubscribeButton.svelte';
   import LoggingService from '#services/LoggingService/Logging.service.ts';
   import purchaseService from '#services/PurchaseService/Purchase.service.ts';
@@ -29,6 +30,10 @@
   let expiresAt = $derived(
     userConfigService.config.entitlements[WorkoutEntitlement.Supporter]?.expiresAt
   );
+
+  onMount(() => {
+    void purchaseService.preloadHeavyPurchaseProvider();
+  });
 
   $effect(() => {
     if (isSupporter) {
