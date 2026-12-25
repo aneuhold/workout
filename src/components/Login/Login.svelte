@@ -74,10 +74,7 @@
   }
 </script>
 
-<form
-  class="flex min-h-screen flex-col items-center justify-center gap-6 p-4"
-  onsubmit={handleSubmit}
->
+<form class="flex grow flex-col items-center justify-center gap-6 p-4" onsubmit={handleSubmit}>
   <Card class="w-full max-w-sm">
     <CardHeader>
       <CardTitle>Login</CardTitle>
