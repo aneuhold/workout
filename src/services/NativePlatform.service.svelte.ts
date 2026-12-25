@@ -1,5 +1,5 @@
 import { App } from '@capacitor/app';
-import { Capacitor } from '@capacitor/core';
+import { Capacitor, SystemBars, SystemBarsStyle } from '@capacitor/core';
 import { SplashScreen } from '@capacitor/splash-screen';
 import { StatusBar, Style } from '@capacitor/status-bar';
 import { mode } from 'mode-watcher';
@@ -31,6 +31,11 @@ class NativePlatformService {
       $effect(() => {
         const isDark = mode.current === 'dark';
         StatusBar.setStyle({ style: isDark ? Style.Dark : Style.Light });
+        // Also covers the navigation bar icons, which StatusBar doesn't
+        SystemBars.setStyle({ style: isDark ? SystemBarsStyle.Dark : SystemBarsStyle.Light });
+        // Only applies on Android 14 and older. Newer versions show the page behind the status bar
+        // which is handled by CSS in body::before.
+        // Link to docs: https://capacitorjs.com/docs/apis/status-bar#android-16-behavior-change
         StatusBar.setBackgroundColor({
           color: isDark
             ? NativePlatformService.#statusBarBackgroundDark
