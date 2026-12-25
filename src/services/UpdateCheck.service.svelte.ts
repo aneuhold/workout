@@ -19,10 +19,12 @@ class UpdateCheckService {
 
   /**
    * Sets `updateAvailable` to `true` if a newer version is available. Skips in
-   * dev (placeholder not yet replaced). Errors are swallowed silently.
+   * dev (placeholder not yet replaced) and outside production, where reloading
+   * can't bring in the deployed version. Errors are swallowed silently.
    */
   async checkForUpdate(): Promise<void> {
     if (UpdateCheckService.#currentVersion.includes('DEV.VERSION')) return;
+    if (!appConfigService.isProduction) return;
 
     try {
       this.#updateAvailable = Capacitor.isNativePlatform()
