@@ -184,7 +184,7 @@
   }
   /* Colors the area behind the status bar to match the TopBar */
   body::before {
-    @apply fixed inset-x-0 top-0 z-40 h-safe-top bg-sidebar content-[''];
+    @apply [view-transition-name:match-element] fixed inset-x-0 top-0 z-40 h-safe-top bg-sidebar content-[''];
   }
   body {
     @apply font-sans bg-background text-foreground pt-safe-top pr-safe-right pb-safe-bottom pl-safe-left;
