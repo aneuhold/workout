@@ -18,9 +18,7 @@ const config: CapacitorConfig = {
       launchAutoHide: false
     },
     StatusBar: {
-      overlaysWebView: false,
-      // Matches `--sidebar` (dark) from global.css; runtime updates this on mode change.
-      backgroundColor: '#18181b',
+      overlaysWebView: true,
       style: 'DARK'
     },
     SocialLogin: {

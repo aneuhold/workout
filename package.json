@@ -1,6 +1,6 @@
 {
   "name": "workout",
-  "version": "2.2.6",
+  "version": "2.2.7",
   "scripts": {
     "dev": "vite dev",
     "dev:android": "tsx scripts/commands/dev-android.ts",
