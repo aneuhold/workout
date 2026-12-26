@@ -38,7 +38,7 @@ function createLoginStateStore() {
       const { username, userId } = currentUser.get();
       getSentry()?.setUser({ username });
       sessionExpired.set(false);
-      void purchaseService.init(userId);
+      purchaseService.setUser(userId);
     }
 
     handleLoginStateChangeForWebSocket(newState);

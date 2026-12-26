@@ -2,6 +2,7 @@ import { FileSystemService } from '@aneuhold/core-ts-lib/node';
 import { spawnSync } from 'child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'fs';
 import { extname, resolve } from 'path';
+import { brotliCompressSync, constants } from 'zlib';
 import { PERF_TEST_CONSTANTS } from '#testUtils/perf/perfTestConstants.ts';
 import {
   type PerfAggregatedMode,
@@ -49,7 +50,7 @@ if (isCompare) {
 } else if (labelArg === 'pr' || labelArg === 'main') {
   // CI per-build flow: measure the currently-staged build and write the
   // aggregated medians to a labeled file for the compare step to read back.
-  runPlaywrightSuite();
+  await runPlaywrightSuite();
   const path =
     labelArg === 'pr' ? PERF_TEST_CONSTANTS.prResultsPath : PERF_TEST_CONSTANTS.mainResultsPath;
   writeResultsFile(path, aggregateRawSamples());
@@ -60,7 +61,7 @@ if (isCompare) {
   // Local flow: measure, compare to the committed `localBaseline.json`, then
   // refresh it so `git diff` surfaces the change for the dev to review and
   // commit.
-  runPlaywrightSuite();
+  await runPlaywrightSuite();
   const latest = aggregateRawSamples();
   const baseline = readResultsFile(PERF_TEST_CONSTANTS.localBaselinePath);
   reportComparison(latest, baseline);
@@ -104,15 +105,36 @@ async function findMissingMarks(): Promise<PerfMark[]> {
 }
 
 /**
- * Wipes any prior raw samples and runs the perf spec under Playwright with
- * `REPEAT_EACH` repetitions per mode.
+ * Writes a `.br` version next to each text file in `./build/`. `sirv` doesn't
+ * compress responses itself, but it sends these versions when they exist, as a
+ * host that compresses would.
  */
-function runPlaywrightSuite(): void {
+async function compressBuild(): Promise<void> {
+  const compressibleExtensions = new Set(['.css', '.html', '.js', '.json', '.svg']);
+  for (const file of await FileSystemService.getAllFilePaths(resolve('build'))) {
+    if (!compressibleExtensions.has(extname(file).toLowerCase())) continue;
+    const compressed = brotliCompressSync(readFileSync(file), {
+      // Produces sizes close to what Netlify sends for the live site
+      params: { [constants.BROTLI_PARAM_QUALITY]: 5 }
+    });
+    writeFileSync(`${file}.br`, compressed);
+  }
+}
+
+/**
+ * Wipes any prior raw samples and runs the perf spec under Playwright with
+ * `REPEAT_EACH` repetitions per mode, against the compressed build. Passing
+ * `--headed` to this script shows the browser window.
+ */
+async function runPlaywrightSuite(): Promise<void> {
   if (existsSync(PERF_TEST_CONSTANTS.rawResultsDir)) {
     rmSync(PERF_TEST_CONSTANTS.rawResultsDir, { recursive: true, force: true });
   }
   mkdirSync(PERF_TEST_CONSTANTS.rawResultsDir, { recursive: true });
-  const result = spawnSync('pnpm', ['exec', 'playwright', 'test', `--repeat-each=${REPEAT_EACH}`], {
+  await compressBuild();
+  const playwrightArgs = ['exec', 'playwright', 'test', `--repeat-each=${REPEAT_EACH}`];
+  if (process.argv.includes('--headed')) playwrightArgs.push('--headed');
+  const result = spawnSync('pnpm', playwrightArgs, {
     stdio: 'inherit',
     shell: false
   });
