@@ -27,15 +27,23 @@ class PurchaseService {
   }
 
   /**
-   * Sets the signed-in user and identifies them with the purchase provider.
-   * Errors are logged rather than thrown, and the next purchase call retries.
+   * Sets the signed-in user, who is identified with the purchase provider on
+   * its next use.
    *
    * @param userId The signed-in user's ID.
    */
-  async init(userId: UUID): Promise<void> {
-    if (this.#disabled) return;
+  setUser(userId: UUID): void {
     this.#userId = userId;
     this.#identifyPromise = null;
+  }
+
+  /**
+   * Loads the purchase provider and identifies the signed-in user ahead of a
+   * purchase, so the purchase starts without that wait. Errors are logged
+   * rather than thrown, and the next purchase call retries.
+   */
+  async preloadHeavyPurchaseProvider(): Promise<void> {
+    if (this.#disabled) return;
     try {
       await this.#ensureIdentified();
     } catch (e) {

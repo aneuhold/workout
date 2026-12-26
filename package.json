@@ -17,6 +17,7 @@
     "lint": "eslint --cache",
     "test": "vitest run",
     "test:perf": "pnpm test:perf:seed && tsx scripts/commands/perf/runPerf.ts",
+    "test:perf:headed": "pnpm test:perf --headed",
     "test:perf:seed": "vitest run -c testUtils/configs/vitest.perf.config.ts",
     "check": "svelte-kit sync && svelte-check && pnpm check:circular",
     "check:circular": "madge --circular --extensions ts,svelte src/",
